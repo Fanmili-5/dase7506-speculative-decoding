@@ -1,0 +1,284 @@
+{
+  "conditions": [
+    {
+      "task": "humanevalfix",
+      "k": 8,
+      "four": {
+        "n": 48,
+        "prompts": 24,
+        "speed": 0.8764644100877894,
+        "ci": [
+          0.8221478186303373,
+          0.9300107257877965
+        ],
+        "exact": 46,
+        "equal_speed": 0.8920801545685785,
+        "tok": 9876,
+        "e2e_tps": 87.94610415803415,
+        "decode_tps": 91.07099662860733,
+        "median_ttft_ms": 89.2630210146308,
+        "wall_s": 112.2960487511009,
+        "proposed": 9676,
+        "accepted": 8390,
+        "acceptance": 0.8670938404299298,
+        "wins": 10,
+        "repeat_exact_wins": [
+          "Python/107",
+          "Python/124"
+        ],
+        "engine_tokens": 9892,
+        "baseline_engine_tokens": 9892,
+        "baseline_wall_s": 98.42349012382329,
+        "speed_by_pass": [
+          0.8564970437783075,
+          0.8968286836074573
+        ]
+      },
+      "nine": {
+        "n": 48,
+        "prompts": 24,
+        "speed": 1.1838384520692788,
+        "ci": [
+          1.1162649402761624,
+          1.2512083829892047
+        ],
+        "exact": 46,
+        "equal_speed": 1.1883130421286983,
+        "tok": 9678,
+        "e2e_tps": 79.66827639555896,
+        "decode_tps": 82.8649899466681,
+        "median_ttft_ms": 105.75380409136415,
+        "wall_s": 121.47871697321534,
+        "proposed": 9620,
+        "accepted": 8194,
+        "acceptance": 0.8517671517671518,
+        "wins": 42,
+        "repeat_exact_wins": [
+          "Python/1",
+          "Python/107",
+          "Python/121",
+          "Python/124",
+          "Python/126",
+          "Python/144",
+          "Python/147",
+          "Python/148",
+          "Python/155",
+          "Python/25",
+          "Python/36",
+          "Python/44",
+          "Python/5",
+          "Python/58",
+          "Python/63",
+          "Python/67",
+          "Python/69",
+          "Python/7",
+          "Python/76",
+          "Python/80",
+          "Python/9"
+        ],
+        "engine_tokens": 9694,
+        "baseline_engine_tokens": 9692,
+        "baseline_wall_s": 143.81117626093328,
+        "speed_by_pass": [
+          1.1858312600463619,
+          1.1818423645160463
+        ]
+      },
+      "relative": 1.3506976877140988,
+      "relative_ci": [
+        1.294884382674127,
+        1.410741998203952
+      ]
+    },
+    {
+      "task": "humanevalfix",
+      "k": 16,
+      "four": {
+        "n": 48,
+        "prompts": 24,
+        "speed": 0.9662232366768242,
+        "ci": [
+          0.8758810529133789,
+          1.0632653751962442
+        ],
+        "exact": 42,
+        "equal_speed": 1.0306005612571947,
+        "tok": 9884,
+        "e2e_tps": 97.03121134293254,
+        "decode_tps": 100.8352871585357,
+        "median_ttft_ms": 88.22615724056959,
+        "wall_s": 101.86413075961173,
+        "proposed": 11664,
+        "accepted": 8858,
+        "acceptance": 0.7594307270233196,
+        "wins": 24,
+        "repeat_exact_wins": [
+          "Python/1",
+          "Python/107",
+          "Python/124",
+          "Python/126",
+          "Python/148",
+          "Python/58",
+          "Python/63",
+          "Python/67",
+          "Python/69",
+          "Python/7",
+          "Python/80",
+          "Python/9"
+        ],
+        "engine_tokens": 9900,
+        "baseline_engine_tokens": 9892,
+        "baseline_wall_s": 98.42349012382329,
+        "speed_by_pass": [
+          0.957432665422268,
+          0.9749419445770705
+        ]
+      },
+      "nine": {
+        "n": 48,
+        "prompts": 24,
+        "speed": 1.3071291073247773,
+        "ci": [
+          1.2019662436622918,
+          1.4160500126975664
+        ],
+        "exact": 44,
+        "equal_speed": 1.315305342270009,
+        "tok": 9678,
+        "e2e_tps": 87.96531555889729,
+        "decode_tps": 91.9458173090948,
+        "median_ttft_ms": 105.37261003628373,
+        "wall_s": 110.02063641231507,
+        "proposed": 11574,
+        "accepted": 8656,
+        "acceptance": 0.7478831864523933,
+        "wins": 45,
+        "repeat_exact_wins": [
+          "Python/1",
+          "Python/107",
+          "Python/121",
+          "Python/124",
+          "Python/126",
+          "Python/144",
+          "Python/148",
+          "Python/155",
+          "Python/25",
+          "Python/36",
+          "Python/44",
+          "Python/5",
+          "Python/58",
+          "Python/63",
+          "Python/67",
+          "Python/69",
+          "Python/7",
+          "Python/76",
+          "Python/80",
+          "Python/9"
+        ],
+        "engine_tokens": 9694,
+        "baseline_engine_tokens": 9692,
+        "baseline_wall_s": 143.81117626093328,
+        "speed_by_pass": [
+          1.3155456434531667,
+          1.298778080164101
+        ]
+      },
+      "relative": 1.352823092746606,
+      "relative_ci": [
+        1.2649505776459724,
+        1.447882912944933
+      ]
+    },
+    {
+      "task": "gsm8k",
+      "k": 8,
+      "four": {
+        "n": 64,
+        "prompts": 32,
+        "speed": 0.6158832275245186,
+        "ci": [
+          0.5793993619892764,
+          0.6536266516619029
+        ],
+        "exact": 58,
+        "equal_speed": 0.6182089500803363,
+        "tok": 9606,
+        "e2e_tps": 61.98689818368171,
+        "decode_tps": 64.26504263505707,
+        "median_ttft_ms": 79.87816818058491,
+        "wall_s": 154.96823169849813,
+        "proposed": 11654,
+        "accepted": 7366,
+        "acceptance": 0.6320576626051141,
+        "wins": 0,
+        "repeat_exact_wins": [],
+        "engine_tokens": 9606,
+        "baseline_engine_tokens": 9606,
+        "baseline_wall_s": 95.44233470223844,
+        "speed_by_pass": [
+          0.6175466462173445,
+          0.6142099594008713
+        ],
+        "baseline_correct": [
+          27,
+          27
+        ],
+        "assisted_correct": [
+          27,
+          27
+        ]
+      },
+      "nine": {
+        "n": 64,
+        "prompts": 32,
+        "speed": 0.7171971322242017,
+        "ci": [
+          0.5811000028138908,
+          0.8551876677104207
+        ],
+        "exact": 62,
+        "equal_speed": 0.7164743055530792,
+        "tok": 11446,
+        "e2e_tps": 46.995071737461714,
+        "decode_tps": 50.05877254798381,
+        "median_ttft_ms": 92.89700258523226,
+        "wall_s": 243.55745351221412,
+        "proposed": 13804,
+        "accepted": 8780,
+        "acceptance": 0.6360475224572588,
+        "wins": 9,
+        "repeat_exact_wins": [
+          "gsm8k:test:127",
+          "gsm8k:test:317",
+          "gsm8k:test:597",
+          "gsm8k:test:728"
+        ],
+        "engine_tokens": 11446,
+        "baseline_engine_tokens": 11446,
+        "baseline_wall_s": 174.67870719078928,
+        "speed_by_pass": [
+          0.6624128172235983,
+          0.7804825848972765
+        ],
+        "baseline_correct": [
+          26,
+          26
+        ],
+        "assisted_correct": [
+          26,
+          26
+        ]
+      },
+      "relative": 1.164501808414079,
+      "relative_ci": [
+        0.9476313161195188,
+        1.3918168263914978
+      ]
+    }
+  ],
+  "standalone_ms_per_token": {
+    "0.8B": 4.3249521484375,
+    "4B": 9.503549804687498,
+    "9B": 14.465414062500003
+  }
+}

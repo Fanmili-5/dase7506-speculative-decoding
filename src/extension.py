@@ -49,11 +49,17 @@ def main():
     for name in ["server","target","draft","data-dir","out"]:
         p.add_argument("--"+name,required=True,type=Path)
     p.add_argument("--port",type=int,default=18742)
-    p.add_argument("--code-holdout",action="store_true",
+    cohort=p.add_mutually_exclusive_group()
+    cohort.add_argument("--code-holdout",action="store_true",
                    help="Test draft length 16 on 24 different Python repair prompts.")
+    cohort.add_argument("--math-only",action="store_true",
+                        help="Compare ordinary decoding and an eight-token draft on the original 32 math questions.")
     args=p.parse_args()
     rows=load(args.data_dir,args.code_holdout)
     schedule = [[0,8,16],[16,8,0]] if args.code_holdout else [[0,4,8],[8,4,0]]
+    if args.math_only:
+        rows=[row for row in rows if row["task"]=="gsm8k"]
+        schedule=[[0,8],[8,0]]
     args.out.mkdir(parents=True,exist_ok=True)
     for rep,order in enumerate(schedule):
         for k in order:

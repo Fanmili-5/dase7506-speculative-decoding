@@ -1,14 +1,16 @@
 # Can a small draft model speed up a larger language model?
 
-DASE7506 course project on whether a smaller language model can help a larger one finish the same response sooner. The experiments reported here use Qwen3.5-0.8B to propose tokens for Qwen3.5-4B and compare request times and outputs with Qwen3.5-4B generating alone. Both models run on the same NVIDIA A100 PCIe 40 GB. The experiment uses text-only BF16 GGUF weights, one active request and native NVIDIA CUDA kernels in llama.cpp.
+DASE7506 course project on whether a smaller language model can help a larger one finish the same response sooner. Qwen3.5-0.8B proposes tokens for two targets, Qwen3.5-4B and Qwen3.5-9B. We compare each assisted configuration with the same target generating alone. All three checkpoints run on the same NVIDIA A100 PCIe 40 GB. The experiment uses text-only BF16 GGUF weights, one active request and native NVIDIA CUDA kernels in llama.cpp.
 
 ## Results
 
-The completed study covers **three public benchmarks and 120 distinct natural prompts**: 32 translation/summarization prompts from Spec-Bench, 32 GSM8K arithmetic questions, and 56 Python repairs from HumanEvalFix (32 initial and 24 disjoint follow-up prompts). These produced **1,040 timed natural requests**. A further 24 copying-control requests and eight pilot requests are reported separately.
+The completed study covers **three public benchmarks and 120 distinct natural prompts**: 32 translation/summarization prompts from Spec-Bench, 32 GSM8K arithmetic questions, and 56 Python repairs from HumanEvalFix (32 initial and 24 disjoint follow-up prompts). These produced **1,312 timed natural requests**: 1,040 with the 4B target and 272 with the 9B target. The 9B round reuses 56 of the same prompts. An additional 24 copying-control requests, 48 standalone timing controls and eight pilot requests are separate.
 
-The clearest genuine gain occurred on the disjoint code repairs. With a 16-token draft, **12/24 questions finished sooner in both timing passes with exactly the same output**; the largest such speedup was 1.346×. Across all 24, pooled speedup was 0.966× (95% prompt-bootstrap interval 0.876–1.063). The result supports prompt-specific acceleration; it does not establish a reliable aggregate speedup. [Held-out measurements](results/holdout-summary.json) · [Full per-request data](results/holdout-analysis/paired.csv).
+On the 24 Python repairs, the same 16-token draft reached **1.307×** pooled speedup for 9B (95% prompt-bootstrap interval **1.202–1.416**), versus **0.966×** for 4B (0.876–1.063). The 9B workload fell from 143.81 to 110.02 seconds. Twenty of 24 questions finished faster with exact outputs in both passes, versus 12/24 for 4B. The 9B result on the 44/48 token-identical pairs was 1.315×. [Target comparison](results/target-comparison.json) · [Paired code requests](results/9b-code-analysis/paired.csv).
 
-On the 32 translation and summarization prompts, all 384 assisted requests took longer than their matched target-only baseline. The wall-time ratio below is baseline time divided by assisted time. The baseline took 108.86 seconds over 128 timed requests.
+On the same 32 GSM8K arithmetic questions, the eight-token draft yielded 0.717× (95% interval 0.581–0.855) for 9B and 0.616× for 4B. Both 9B modes scored 26/32 in both passes. The separate fixed-length control measured 4.32, 9.50 and 14.47 ms per generated token with 0.8B, 4B and 9B running alone. At a 16-token draft limit, code acceptance was 75.9% for 4B and 74.8% for 9B.
+
+With the 4B target on the 32 translation and summarization prompts, all 384 assisted requests took longer than their matched target-only baseline. The wall-time ratio below is baseline time divided by assisted time. The baseline took 108.86 seconds over 128 timed requests.
 
 | Maximum draft tokens | End-to-end speedup (95% prompt bootstrap) | Draft acceptance | Exact token matches | Post-first-token throughput |
 |---:|---:|---:|---:|---:|
@@ -94,3 +96,30 @@ python3 src/prefix_audit.py runs/extension runs/extension-prefix.csv
 On the independent tests the runner also hashes the delivered UTF-8 text. If the number of streamed token IDs differs from the engine count, a non-streaming replay after the timing interval retrieves the full IDs. Its text must match the original request byte for byte and its token count must agree; otherwise the block fails. The raw field `audited_replay` identifies these cases. The 512 primary observations all had matching streamed and engine counts.
 
 A prespecified follow-up after the first code-repair pass uses the next 24 Python task IDs in the same hash order (ranks 33–56), with no overlap with the first 32. It asks whether doubling the draft length to 16 improves on 8 and on unassisted generation. Run the same extension command with `--code-holdout --out runs/code-holdout`. The 256-token cap, A100, BF16 engines, prompt template, warm-up and reversed-order timing scheme remain identical. This adds 144 measured requests. It is a separate holdout, not part of the original Spec-Bench estimate.
+
+## Compare 4B and 9B targets with the same 0.8B draft
+
+Keep the original GPU, BF16 weights, engine binary, context length, prompt template, sampler and 256-token output cap. Use the original 24 held-out code repairs at draft limits 8 and 16 and the original 32 arithmetic problems at limit 8. Each target has its own unassisted baseline. Each setting runs twice, with the server order reversed in the second pass. This adds 272 timed requests on the same 56 prompts. Target sizes are measured in separate sessions. A different target can generate a different continuation even on the same prompt. Output equality is therefore evaluated within each target. The comparison script also checks prompt-token hashes across targets.
+
+Run the original setup, including the independent test data, then download the extra [text-only BF16 GGUF](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/main/Qwen3.5-9B-BF16.gguf). Allow an additional 18 GB of disk space. From the repository root, run these commands in Bash.
+
+```bash
+curl -fL --retry 3 https://www.modelscope.cn/models/unsloth/Qwen3.5-9B-GGUF/resolve/master/Qwen3.5-9B-BF16.gguf -o models/Qwen3.5-9B-BF16.gguf
+sha256sum --check data/9b-checksum.txt
+args=(--server build/bin/llama-server --target models/Qwen3.5-9B-BF16.gguf --draft models/Qwen3.5-0.8B-BF16.gguf --data-dir data)
+python3 src/extension.py "${args[@]}" --code-holdout --out runs/9b-code
+python3 src/extension.py "${args[@]}" --math-only --out runs/9b-math
+python3 src/standalone.py --server build/bin/llama-server --models models --data-dir data --out runs/standalone
+```
+
+The separate standalone control measures the engine decode time of each model on the first four questions in each selected cohort. It forces 64 generated tokens per request and reverses model order on the second pass. The 48 control requests are excluded from the workload results. The control estimates the single-model cost of a generation step. It does not measure target verification inside an assisted request.
+
+To regenerate the comparison from the published raw rows, run:
+
+```bash
+python3 src/analyze.py results/9b-code results/9b-code-analysis
+python3 src/analyze.py results/9b-math results/9b-math-analysis
+python3 src/compare_targets.py results results/target-comparison.json paper/targets-table.tex
+```
+
+For a new run, substitute `runs` for the input root after generating all four paired cohorts in `runs/code-holdout`, `runs/extension`, `runs/9b-code` and `runs/9b-math`, plus the standalone control. The cross-target interval resamples the same question IDs jointly and keeps both repetitions. It quantifies prompt variation under these two sessions on this machine.

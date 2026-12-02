@@ -1,0 +1,8 @@
+{"rep": 1, "model": "4B", "qid": "gsm8k:test:1059", "task": "gsm8k", "input_tokens": 75, "output_tokens": 64, "engine_decode_ms": 619.168}
+{"rep": 1, "model": "4B", "qid": "Python/69", "task": "humanevalfix", "input_tokens": 285, "output_tokens": 64, "engine_decode_ms": 612.073}
+{"rep": 1, "model": "4B", "qid": "gsm8k:test:26", "task": "gsm8k", "input_tokens": 107, "output_tokens": 64, "engine_decode_ms": 611.781}
+{"rep": 1, "model": "4B", "qid": "gsm8k:test:317", "task": "gsm8k", "input_tokens": 76, "output_tokens": 64, "engine_decode_ms": 611.4}
+{"rep": 1, "model": "4B", "qid": "Python/28", "task": "humanevalfix", "input_tokens": 114, "output_tokens": 64, "engine_decode_ms": 618.866}
+{"rep": 1, "model": "4B", "qid": "Python/7", "task": "humanevalfix", "input_tokens": 155, "output_tokens": 64, "engine_decode_ms": 623.124}
+{"rep": 1, "model": "4B", "qid": "gsm8k:test:632", "task": "gsm8k", "input_tokens": 109, "output_tokens": 64, "engine_decode_ms": 613.627}
+{"rep": 1, "model": "4B", "qid": "Python/67", "task": "humanevalfix", "input_tokens": 314, "output_tokens": 64, "engine_decode_ms": 611.781}
