@@ -1,0 +1,41 @@
+# Can a 0.8B language model accelerate a 4B language model?
+
+DASE7506 course project. We compare ordinary greedy decoding of Qwen3.5-4B with independent Qwen3.5-0.8B drafting. Both models run on the same NVIDIA A100 PCIe 40 GB. The experiment uses text-only BF16 GGUF weights, one active request and native NVIDIA CUDA kernels in llama.cpp.
+
+## Reproduce the measurements
+
+The reference machine has Ubuntu 22.04, CUDA Toolkit 12.8, driver 595.71.05 and Python 3.12.3. Install Git, curl, CMake, a C++ compiler, the CUDA toolkit with nvcc, and Python 3. The benchmark uses only the Python standard library. Reserve about 20 GB of disk space plus temporary build space. From the repository root run:
+
+```bash
+export PATH=/usr/local/cuda/bin:$PATH
+bash src/setup.sh
+python3 src/benchmark.py --server build/bin/llama-server \
+  --target models/Qwen3.5-4B-BF16.gguf --draft models/Qwen3.5-0.8B-BF16.gguf \
+  --data data/questions.jsonl --out runs/main
+```
+
+For the eight-request compatibility check, add `--pilot` and change the output directory to `runs/pilot`. An interrupted block must be archived before that block is rerun. Completed blocks are skipped on restart. Use an idle GPU and keep its device configuration constant throughout.
+
+The setup script downloads the pinned [llama.cpp source](https://github.com/ggml-org/llama.cpp/tree/7d58ebd90fb169f49ef5c55c953ef8c8e1413096), the [Spec-Bench questions](https://github.com/hemingkx/Spec-Bench/blob/fd2c1cd7d2201ef71db4c5f4e455008f017967bf/data/spec_bench/question.jsonl), and the [0.8B](https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF) and [4B](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) text GGUFs from the Unsloth ModelScope mirrors. SHA-256 values in `data/checksums.txt` identify the exact files. For restricted networks, transfer those same files from an accessible mirror and verify their hashes. Reuse of upstream data and models is governed by their original licenses.
+
+## What is timed
+
+Within each of the translation and summarization tasks, take the 20 shortest and 20 longest first-turn prompts by Unicode string length. A deterministic hash picks eight per pool, giving 32 unique prompts. Token counts are measured at runtime. Each prompt is timed with output caps of 64 and 256, natural end-of-generation stopping, no-thinking chat formatting, greedy decoding, a fixed context capacity of 4096, and no prompt cache. Each method processes the same token IDs. The two repetitions reverse the order of the four server configurations. Prompt order is shuffled within each repetition and held constant across configurations.
+
+The client times a streamed, pretokenized request over loopback to the final completion event. Tokenization, model loading and health checks occur outside this interval. Time to first token ends at the first token-ID event. Post-first-token throughput counts streamed IDs after the first, divided by the elapsed time between the first and last token events. Speculative acceptance is the sum of accepted draft tokens divided by the sum proposed. Per-request SHA-256 of generated token IDs permits exact output comparison without copying benchmark texts into the repository. GPU-level memory is sampled every 500 ms with nvidia-smi. It measures device memory usage, including resident models, workspaces and KV/recurrent state.
+
+## Reproduce the analysis and the paper
+
+The released JSONL files contain one row per timed request and the accompanying CSV traces contain device-wide memory, clocks, power and utilization samples. To regenerate the aggregate tables from the published observations:
+
+```bash
+python3 src/analyze.py results/raw results/analysis
+python3 -m pip install reportlab
+python3 src/make_figures.py results/analysis/summary.json paper/speedup.pdf
+cd paper
+tectonic main.tex
+```
+
+Replace `results/raw` with `runs/main` to analyze a new execution. Confidence intervals resample the 32 distinct prompts within the four task/prompt-length strata and keep both caps and timing repetitions together. The exact-match comparison pairs outputs with the ordinary decoder for the same prompt, cap and repetition. Timing repetitions measure stability on this instance; they are not independent model or device samples.
+
+The paper source accepts optional `paper/team.tex` (redefine `\teamname`) and `paper/contributions.tex` (add a contribution statement with each member's actual work).

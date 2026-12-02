@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+external/
+models/
+build/
+data/questions.jsonl
+runs/
+*.private
+*.log
+*.aux
+paper/*.out
