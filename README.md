@@ -32,6 +32,7 @@ The released JSONL files contain one row per timed request and the accompanying 
 python3 src/analyze.py results/raw results/analysis
 python3 -m pip install reportlab
 python3 src/make_figures.py results/analysis/summary.json paper/speedup.pdf
+python3 src/make_tables.py results/analysis/summary.json paper/measurements.tex
 cd paper
 tectonic main.tex
 ```
@@ -40,4 +41,4 @@ Replace `results/raw` with `runs/main` to analyze a new execution. Confidence in
 
 The paper source accepts optional `paper/team.tex` (redefine `\teamname`) and `paper/contributions.tex` (add a contribution statement with each member's actual work).
 
-The secondary copy diagnostic uses four generated prompts consisting of repeated words, numbers or delimiters. Its entire text generator is in `src/benchmark.py`. It was added after the pilot to test the high-agreement case, and is analyzed separately from the 32 benchmark prompts. To rerun it, pass `--diagnostic` and set `--out runs/diagnostic`. It measures 24 requests at a 128-token cap (four prompts, three policies and two timing passes). Use `python3 src/prefix_audit.py runs/main audit.csv` after a fresh execution to recover the first divergence from private local token dumps. The released prefix audit contains lengths only.
+The secondary copy diagnostic uses four generated prompts consisting of repeated words, numbers or delimiters. Its entire text generator is in `src/benchmark.py`. It was added after the pilot to test the high-agreement case, and is analyzed separately from the 32 benchmark prompts. To rerun it, pass `--diagnostic` and set `--out runs/diagnostic`. It measures 24 requests at a 128-token cap (four prompts, three policies and two timing passes). Use `python3 src/prefix_audit.py runs/main audit.csv` after a fresh execution to recover the first divergence from private local token dumps. The released prefix audit contains sequence lengths, common-prefix lengths and edit distances. Token edit similarity equals one minus Levenshtein distance divided by the longer sequence length. This measures fidelity to the target decoder rather than correctness against a human reference.
