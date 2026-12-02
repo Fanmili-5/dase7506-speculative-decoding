@@ -26,7 +26,7 @@ def main(folder, output):
     if not runs:
         raise ValueError("No local token sequences found")
     with output.open("w",newline="") as f:
-        writer=csv.writer(f)
+        writer=csv.writer(f, lineterminator="\n")
         writer.writerow(["k","rep","qid","cap","baseline_ids","assisted_ids","common_prefix","exact",
                          "token_edit_distance","token_edit_similarity"])
         for (k,rep,qid,cap),tokens in sorted(runs.items()):
