@@ -60,9 +60,9 @@ class Client:
             raise RuntimeError(f"{path} HTTP {response.status}: {response.read()[:600]}")
         return response
 
-    def tokenize(self, text):
+    def tokenize(self, text, template=chat):
         return json.load(self.request("POST", "/tokenize", {
-            "content": chat(text), "parse_special": True, "add_special": False}))["tokens"]
+            "content": template(text), "parse_special": True, "add_special": False}))["tokens"]
 
     def complete(self, prompt, cap, text_buffer=None):
         body = {"prompt": prompt, "n_predict": cap, "temperature": 0, "seed": 23,

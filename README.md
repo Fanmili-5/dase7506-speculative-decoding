@@ -1,14 +1,18 @@
 # Can a small draft model speed up a larger language model?
 
-DASE7506 course project on whether a smaller language model can help a larger one finish the same response sooner. Qwen3.5-0.8B proposes tokens for two targets, Qwen3.5-4B and Qwen3.5-9B. We compare each assisted configuration with the same target generating alone. All three checkpoints run on the same NVIDIA A100 PCIe 40 GB. The experiment uses text-only BF16 GGUF weights, one active request and native NVIDIA CUDA kernels in llama.cpp.
+DASE7506 course project on whether a smaller language model can help a larger one finish the same response sooner. Qwen3.5-0.8B proposes tokens for two targets, Qwen3.5-4B and Qwen3.5-9B. We compare each assisted configuration with the same target generating alone. The cross-family check uses Llama 3.2 1B Instruct to draft for Llama 3.1 8B Instruct. All checkpoints run on the same NVIDIA A100 PCIe 40 GB. The experiment uses text-only BF16 GGUF weights, one active request and native NVIDIA CUDA kernels in llama.cpp.
 
 ## Results
 
-The completed study covers **three public benchmarks and 120 distinct natural prompts**: 32 translation/summarization prompts from Spec-Bench, 32 GSM8K arithmetic questions, and 56 Python repairs from HumanEvalFix (32 initial and 24 disjoint follow-up prompts). These produced **1,312 timed natural requests**: 1,040 with the 4B target and 272 with the 9B target. The 9B round reuses 56 of the same prompts. An additional 24 copying-control requests, 48 standalone timing controls and eight pilot requests are separate.
+The completed study covers **three public benchmarks and 144 distinct natural prompts**: 32 translation/summarization prompts from Spec-Bench, 32 GSM8K arithmetic questions, and 80 Python repairs from HumanEvalFix (32 initial and two disjoint groups of 24). We recorded **1,680 timed natural requests**: 1,040 with Qwen3.5-4B, 368 with Qwen3.5-9B, and 272 with Llama 3.1 8B. We recorded 24 additional copy requests, 80 fixed-length standalone timings and 11 pilot requests.
 
 On the 24 Python repairs, the same 16-token draft reached **1.307×** pooled speedup for 9B (95% prompt-bootstrap interval **1.202–1.416**), versus **0.966×** for 4B (0.876–1.063). The 9B workload fell from 143.81 to 110.02 seconds. Twenty of 24 questions finished faster with exact outputs in both passes, versus 12/24 for 4B. The 9B result on the 44/48 token-identical pairs was 1.315×. [Target comparison](results/target-comparison.json) · [Paired code requests](results/9b-code-analysis/paired.csv).
 
+In a further 24 Python repairs selected before timing, the 16-token 9B configuration reached **1.350×** (95% interval **1.247–1.452**). Total time fell from 136.88 to 101.38 seconds. All 48 paired outputs were identical and 22/24 questions won in both timing passes. [Independent 9B requests](results/9b-code-confirmation-analysis/paired.csv).
+
 On the same 32 GSM8K arithmetic questions, the eight-token draft yielded 0.717× (95% interval 0.581–0.855) for 9B and 0.616× for 4B. Both 9B modes scored 26/32 in both passes. The separate fixed-length control measured 4.32, 9.50 and 14.47 ms per generated token with 0.8B, 4B and 9B running alone. At a 16-token draft limit, code acceptance was 75.9% for 4B and 74.8% for 9B.
+
+With Llama 1B drafting, the 8B target reached **1.749×** on the same code cohort with an eight-token draft (95% interval **1.641–1.866**). The exact-output subset reached 1.764×. On the math sample the point estimate was 1.269×, with a 95% interval of 0.874–1.775. Both Llama configurations scored 28/32 in both passes. [Cross-family results](results/transfer-replication.json).
 
 With the 4B target on the 32 translation and summarization prompts, all 384 assisted requests took longer than their matched target-only baseline. The wall-time ratio below is baseline time divided by assisted time. The baseline took 108.86 seconds over 128 timed requests.
 
@@ -101,7 +105,7 @@ A prespecified follow-up after the first code-repair pass uses the next 24 Pytho
 
 Keep the original GPU, BF16 weights, engine binary, context length, prompt template, sampler and 256-token output cap. Use the original 24 held-out code repairs at draft limits 8 and 16 and the original 32 arithmetic problems at limit 8. Each target has its own unassisted baseline. Each setting runs twice, with the server order reversed in the second pass. This adds 272 timed requests on the same 56 prompts. Target sizes are measured in separate sessions. A different target can generate a different continuation even on the same prompt. Output equality is therefore evaluated within each target. The comparison script also checks prompt-token hashes across targets.
 
-Run the original setup, including the independent test data, then download the extra [text-only BF16 GGUF](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/main/Qwen3.5-9B-BF16.gguf). Allow an additional 18 GB of disk space. From the repository root, run these commands in Bash.
+Run the original setup and fetch the independent test data, then download the extra [text-only BF16 GGUF](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/main/Qwen3.5-9B-BF16.gguf). Allow an additional 18 GB of disk space. From the repository root, run these commands in Bash.
 
 ```bash
 curl -fL --retry 3 https://www.modelscope.cn/models/unsloth/Qwen3.5-9B-GGUF/resolve/master/Qwen3.5-9B-BF16.gguf -o models/Qwen3.5-9B-BF16.gguf
@@ -123,3 +127,24 @@ python3 src/compare_targets.py results results/target-comparison.json paper/targ
 ```
 
 For a new run, substitute `runs` for the input root after generating all four paired cohorts in `runs/code-holdout`, `runs/extension`, `runs/9b-code` and `runs/9b-math`, plus the standalone control. The cross-target interval resamples the same question IDs jointly and keeps both repetitions. It quantifies prompt variation under these two sessions on this machine.
+
+## Independent Qwen confirmation and cross-family Llama replication
+
+The Qwen confirmation runs Qwen3.5-9B with no draft and with a 16-token limit, on HumanEvalFix Python hash ranks 57–80. These 24 questions are disjoint from both earlier Python cohorts. The Llama replication keeps the original 24 code prompts and 32 math prompts and repeats exactly the same configuration grid as the 9B run. It uses Llama 3.2 1B Instruct to draft for Llama 3.1 8B Instruct. Both use their published BF16 GGUF files. Source questions are shared across families. Prompts are formatted with each family's own instruction delimiters. Each assisted request has a paired baseline of the same target model and the same input token sequence.
+
+```bash
+qwen=(--server build/bin/llama-server --target models/Qwen3.5-9B-BF16.gguf --draft models/Qwen3.5-0.8B-BF16.gguf --data-dir data)
+python3 src/extension.py "${qwen[@]}" --code-confirmation --out runs/9b-code-confirmation
+for model in Llama-3.2-1B-Instruct Llama-3.1-8B-Instruct; do
+    file="$model-BF16.gguf"
+    curl -fL --retry 3 "https://huggingface.co/unsloth/$model-GGUF/resolve/main/$file" -o "models/$file"
+done
+sha256sum --check data/llama-checksums.txt
+llama=(--server build/bin/llama-server --target models/Llama-3.1-8B-Instruct-BF16.gguf --draft models/Llama-3.2-1B-Instruct-BF16.gguf --data-dir data --chat-template llama)
+python3 src/extension.py "${llama[@]}" --code-holdout --out runs/llama-code
+python3 src/extension.py "${llama[@]}" --math-only --out runs/llama-math
+python3 src/standalone.py --llama --server build/bin/llama-server --models models --data-dir data --out runs/llama-standalone
+python3 src/check_transfer.py results results/transfer-replication.json paper/llama-table.tex
+```
+
+Use the published [Llama 3.1 and 3.2 instruction format](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama3_1). Reserve about 19 GB of additional disk space for the two Llama files. The optional `--smoke-test` schedules one code prompt in each setting and needs a separate output directory. The two Llama checkpoints also use the same fixed-64-token standalone workload as Qwen, with 32 timing requests. To regenerate per-request comparisons from complete runs, pass each run directory to `src/analyze.py` as described above.

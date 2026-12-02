@@ -1,0 +1,235 @@
+{
+  "qwen_confirmation": {
+    "n": 48,
+    "prompts": 24,
+    "speed": 1.3501522542755264,
+    "ci": [
+      1.2468306961039646,
+      1.452277295977834
+    ],
+    "exact": 48,
+    "equal_speed": 1.3501522542755264,
+    "tok": 9096,
+    "e2e_tps": 89.722275295561,
+    "decode_tps": 94.32974386952708,
+    "median_ttft_ms": 104.78203184902668,
+    "wall_s": 101.37950659450144,
+    "proposed": 10510,
+    "accepted": 8204,
+    "acceptance": 0.7805899143672693,
+    "wins": 44,
+    "repeat_exact_wins": [
+      "Python/116",
+      "Python/118",
+      "Python/122",
+      "Python/13",
+      "Python/131",
+      "Python/135",
+      "Python/152",
+      "Python/153",
+      "Python/21",
+      "Python/22",
+      "Python/42",
+      "Python/43",
+      "Python/46",
+      "Python/49",
+      "Python/50",
+      "Python/55",
+      "Python/60",
+      "Python/66",
+      "Python/72",
+      "Python/75",
+      "Python/81",
+      "Python/95"
+    ],
+    "engine_tokens": 9104,
+    "baseline_engine_tokens": 9104,
+    "baseline_wall_s": 136.87776936590672,
+    "speed_by_pass": [
+      1.3605283132149513,
+      1.3398184712230627
+    ]
+  },
+  "transfer": [
+    {
+      "task": "humanevalfix",
+      "k": 8,
+      "llama": {
+        "n": 48,
+        "prompts": 24,
+        "speed": 1.7492107216947397,
+        "ci": [
+          1.6411400461751804,
+          1.8661154411519427
+        ],
+        "exact": 44,
+        "equal_speed": 1.763730372832282,
+        "tok": 11436,
+        "e2e_tps": 131.34948931673537,
+        "decode_tps": 134.38166848324926,
+        "median_ttft_ms": 47.365796752274036,
+        "wall_s": 87.06543176900595,
+        "proposed": 13854,
+        "accepted": 9640,
+        "acceptance": 0.6958279197343727,
+        "wins": 48,
+        "repeat_exact_wins": [
+          "Python/1",
+          "Python/107",
+          "Python/121",
+          "Python/124",
+          "Python/126",
+          "Python/138",
+          "Python/144",
+          "Python/147",
+          "Python/148",
+          "Python/155",
+          "Python/19",
+          "Python/36",
+          "Python/44",
+          "Python/5",
+          "Python/58",
+          "Python/63",
+          "Python/67",
+          "Python/69",
+          "Python/7",
+          "Python/76",
+          "Python/80",
+          "Python/9"
+        ],
+        "engine_tokens": 11452,
+        "baseline_engine_tokens": 11446,
+        "baseline_wall_s": 152.295786739327,
+        "speed_by_pass": [
+          1.746980130052526,
+          1.7514506281727802
+        ]
+      }
+    },
+    {
+      "task": "humanevalfix",
+      "k": 16,
+      "llama": {
+        "n": 48,
+        "prompts": 24,
+        "speed": 1.5806296533219593,
+        "ci": [
+          1.4112163640383404,
+          1.7750831824829671
+        ],
+        "exact": 42,
+        "equal_speed": 1.6015412310150994,
+        "tok": 11426,
+        "e2e_tps": 118.5868289959268,
+        "decode_tps": 121.12474469427329,
+        "median_ttft_ms": 47.291625291109085,
+        "wall_s": 96.35134101100266,
+        "proposed": 19436,
+        "accepted": 10124,
+        "acceptance": 0.5208890718254785,
+        "wins": 43,
+        "repeat_exact_wins": [
+          "Python/1",
+          "Python/107",
+          "Python/121",
+          "Python/126",
+          "Python/144",
+          "Python/147",
+          "Python/148",
+          "Python/155",
+          "Python/19",
+          "Python/36",
+          "Python/44",
+          "Python/58",
+          "Python/63",
+          "Python/67",
+          "Python/69",
+          "Python/7",
+          "Python/76",
+          "Python/80",
+          "Python/9"
+        ],
+        "engine_tokens": 11442,
+        "baseline_engine_tokens": 11446,
+        "baseline_wall_s": 152.295786739327,
+        "speed_by_pass": [
+          1.5797091069024727,
+          1.5815527605189479
+        ]
+      }
+    },
+    {
+      "task": "gsm8k",
+      "k": 8,
+      "llama": {
+        "n": 64,
+        "prompts": 32,
+        "speed": 1.2691844009893043,
+        "ci": [
+          0.8744551455714906,
+          1.7752832301249781
+        ],
+        "exact": 62,
+        "equal_speed": 1.2563819987706137,
+        "tok": 7402,
+        "e2e_tps": 90.27763623180881,
+        "decode_tps": 94.78681975038525,
+        "median_ttft_ms": 31.227711588144302,
+        "wall_s": 81.99151316937059,
+        "proposed": 9904,
+        "accepted": 6112,
+        "acceptance": 0.617124394184168,
+        "wins": 60,
+        "repeat_exact_wins": [
+          "gsm8k:test:1059",
+          "gsm8k:test:1095",
+          "gsm8k:test:1186",
+          "gsm8k:test:1190",
+          "gsm8k:test:1256",
+          "gsm8k:test:127",
+          "gsm8k:test:1270",
+          "gsm8k:test:1286",
+          "gsm8k:test:1307",
+          "gsm8k:test:189",
+          "gsm8k:test:194",
+          "gsm8k:test:236",
+          "gsm8k:test:243",
+          "gsm8k:test:26",
+          "gsm8k:test:300",
+          "gsm8k:test:317",
+          "gsm8k:test:405",
+          "gsm8k:test:455",
+          "gsm8k:test:583",
+          "gsm8k:test:597",
+          "gsm8k:test:632",
+          "gsm8k:test:659",
+          "gsm8k:test:728",
+          "gsm8k:test:791",
+          "gsm8k:test:873",
+          "gsm8k:test:878",
+          "gsm8k:test:902",
+          "gsm8k:test:992"
+        ],
+        "engine_tokens": 7410,
+        "baseline_engine_tokens": 7448,
+        "baseline_wall_s": 104.06234952807426,
+        "speed_by_pass": [
+          1.4904404522367583,
+          1.0918096690219619
+        ],
+        "baseline_correct": [
+          28,
+          28
+        ],
+        "assisted_correct": [
+          28,
+          28
+        ]
+      }
+    }
+  ],
+  "llama_standalone_ms_per_token": {
+    "1B": 3.216876953125,
+    "8B": 16.115591796874998
+  }
+}

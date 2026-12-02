@@ -41,8 +41,9 @@ def target_result(rows, task, k, count):
                 r["prompt_n"] != r["input_tokens"] for r in (a, b)
             ):
                 raise ValueError("Input tokens changed or predicted prompt was cached")
-            if not (a["proposed"] > 0 and b["proposed"] == 0 and a["n_engine"] >= a["n_stream"]):
-                raise ValueError("Missing draft proposals or invalid token count")
+            if not (0 <= a["accepted"] <= a["proposed"] and b["proposed"] == 0
+                    and a["n_engine"] >= a["n_stream"]):
+                raise ValueError("Invalid draft or output token count")
             group.append(dict(a, base=b, equal=b["output_sha256"] == a["output_sha256"]))
         if all(r["equal"] and r["wall_s"] < r["base"]["wall_s"] for r in group):
             repeat_wins.append(q)
@@ -51,6 +52,8 @@ def target_result(rows, task, k, count):
                           for baseline in (True, False))
     # Use the original acquisition order for the marginal bootstrap, as in analyze.py.
     paired = [paired_by_key[key] for key in assisted]
+    if not any(r["proposed"] for r in paired):
+        raise ValueError("Speculative mode did not propose any tokens in the cohort")
     summary = summarize(paired)
     summary.update(repeat_exact_wins=repeat_wins, engine_tokens=sum(r["n_engine"] for r in paired),
                    baseline_engine_tokens=sum(b["n_engine"] for b in base.values()),
@@ -79,15 +82,15 @@ def relative_interval(left, right):
     return [draws[75], draws[2925]]
 
 
-def calibrate(folder):
+def calibrate(folder, models=("0.8B", "4B", "9B")):
     rows = [json.loads(line) for f in sorted(folder.glob("standalone-*.jsonl"))
             for line in f.read_text().splitlines()]
     groups = defaultdict(list)
     for r in rows:
         groups[r["model"]].append(r)
-    if set(groups) != {"0.8B", "4B", "9B"}:
+    if set(groups) != set(models):
         raise ValueError("Missing standalone model")
-    reference = {(r["qid"], r["rep"], r["input_tokens"]) for r in groups["4B"]}
+    reference = {(r["qid"], r["rep"], r["input_tokens"]) for r in groups[models[-1]]}
     if len(reference) != 16:
         raise ValueError("Incomplete fixed-length control")
     result = {}

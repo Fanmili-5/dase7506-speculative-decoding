@@ -1,0 +1,14 @@
+\section{Independent and cross-family replication}
+\paragraph{New Python questions.} For a new test of the 9B result, we fixed the next 24 code repairs in hash order (ranks 57--80) before running the new cohort. Both earlier code samples end before rank 57. We compared ordinary greedy decoding with $K=16$ at the same 256-token cap and ran two passes with reversed order, for 96 timed requests.
+
+The total request time fell from 136.88 to 101.38\,s, a $1.350\times$ speedup (95\% interval $1.247$--$1.452$). Both passes showed a gain ($1.361\times$ and $1.340\times$). All 48 assisted responses exactly matched their paired target-only token sequences, and 22/24 questions finished faster in both passes. The two Qwen code cohorts therefore give consistent estimates with the same fixed draft limit. The host downloaded Llama weights in the background during this confirmation run. The Qwen server held the only active GPU workload.
+
+\paragraph{Llama.} We paired Llama 3.2 1B Instruct with Llama 3.1 8B Instruct using BF16 GGUF weights. Both ran on the original A100 with the same llama.cpp binary. We used the 24 original code-repair prompts and 32 original math prompts, with the corresponding draft limits and two timing passes. Source text was shared across families. The two families use their own instruction templates \cite{llamaformat}. Within each family and target, the baseline and assisted requests receive identical token IDs. This adds 272 requests. It tests whether the workload pattern recurs with a different pair.
+
+\input{llama-table.tex}
+
+On the shared code repairs, Llama reached $1.749\times$ at $K=8$ (95\% interval $1.641$--$1.866$) and $1.581\times$ at $K=16$. At $K=8$, 22/24 questions finished sooner with identical outputs in both passes. The exact-output subset gave $1.764\times$. Acceptance fell from 69.6\% at $K=8$ to 52.1\% at $K=16$. The strongest tested setting for code differed across the two families.
+
+For arithmetic, Llama's point estimate was $1.269\times$ (95\% interval $0.874$--$1.775$). The two passes gave $1.490\times$ and $1.092\times$. A 15.4\,s assisted request in the second pass was retained. Its engine decode time was 15.0\,s. Both modes scored 28/32 in each pass, and 62/64 paired token sequences matched. This sample suggests a possible math benefit for Llama with greater latency variability than on code.
+
+Under the same fixed-64-token control described above, Llama 1B and 8B took 3.22 and 16.12\,ms per generated token. The draft cost about 20\% of the target step, compared with 30\% for Qwen 0.8B/9B. On code at $K=8$, Llama accepted a smaller fraction of draft tokens than Qwen 9B (69.6\% and 85.2\%) while delivering a higher speedup. A cheaper draft is consistent with this observation. Verification costs and output sequences also vary across the two families.

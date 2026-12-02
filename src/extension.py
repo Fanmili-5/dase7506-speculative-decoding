@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import random
 import re
-from benchmark import WARMUPS, append, digest, server
+from benchmark import WARMUPS, append, chat, digest, server
 
 
 SOURCES = {
@@ -16,10 +16,15 @@ SOURCES = {
 FINAL_NUMBER = re.compile(r"^\s*Final answer:\s*\$?(-?[\d,]+(?:\.\d+)?)\s*\.?\s*$", re.I | re.M)
 
 
-def load(data_dir, code_holdout=False):
+def llama_chat(text):
+    return ("<|begin_of_text|><|start_header_id|>user<|end_header_id|>\n\n" + text
+            + "<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n")
+
+
+def load(data_dir, code_holdout=False, code_confirmation=False):
     examples = []
     for task,sha in SOURCES.items():
-        if code_holdout and task != "humanevalfix":
+        if (code_holdout or code_confirmation) and task != "humanevalfix":
             continue
         source=(data_dir/(task+".jsonl")).read_bytes()
         if hashlib.sha256(source).hexdigest()!=sha:
@@ -40,7 +45,10 @@ def load(data_dir, code_holdout=False):
                 gold=None
             rows.append(dict(qid=qid,task=task,band="all",text=text,gold=gold))
         ordered = sorted(rows,key=lambda x:digest(["dase7506-extension-1",x["qid"]]))
-        examples.extend(ordered[32:56] if code_holdout else ordered[:32])
+        if code_confirmation:
+            examples.extend(ordered[56:80])
+        else:
+            examples.extend(ordered[32:56] if code_holdout else ordered[:32])
     return examples
 
 
@@ -54,12 +62,23 @@ def main():
                    help="Test draft length 16 on 24 different Python repair prompts.")
     cohort.add_argument("--math-only",action="store_true",
                         help="Compare ordinary decoding and an eight-token draft on the original 32 math questions.")
+    cohort.add_argument("--code-confirmation", action="store_true",
+                        help="Compare ordinary decoding and a 16-token draft on a new 24-question cohort.")
+    p.add_argument("--chat-template", choices=("qwen", "llama"), default="qwen")
+    p.add_argument("--smoke-test", action="store_true",
+                   help="Check one prompt per setting in the first pass using a separate output directory.")
     args=p.parse_args()
-    rows=load(args.data_dir,args.code_holdout)
+    template = llama_chat if args.chat_template == "llama" else chat
+    rows=load(args.data_dir,args.code_holdout,args.code_confirmation)
     schedule = [[0,8,16],[16,8,0]] if args.code_holdout else [[0,4,8],[8,4,0]]
     if args.math_only:
         rows=[row for row in rows if row["task"]=="gsm8k"]
         schedule=[[0,8],[8,0]]
+    if args.code_confirmation:
+        schedule = [[0,16],[16,0]]
+    if args.smoke_test:
+        rows = rows[:1]
+        schedule = schedule[:1]
     args.out.mkdir(parents=True,exist_ok=True)
     for rep,order in enumerate(schedule):
         for k in order:
@@ -72,8 +91,8 @@ def main():
                 raise RuntimeError(f"Archive incomplete {tag} before restarting")
             with server(args,k,tag) as client:
                 for w in WARMUPS:
-                    client.complete(client.tokenize(w),24)
-                prompts={r["qid"]:client.tokenize(r["text"]) for r in rows}
+                    client.complete(client.tokenize(w, template),24,[])
+                prompts={r["qid"]:client.tokenize(r["text"], template) for r in rows}
                 jobs=rows.copy()
                 random.Random(701+rep).shuffle(jobs)
                 for r in jobs:

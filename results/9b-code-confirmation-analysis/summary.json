@@ -1,0 +1,213 @@
+{
+  "total": 96,
+  "total_inputs": 24,
+  "caps": [
+    256
+  ],
+  "reps": [
+    0,
+    1
+  ],
+  "overall": {
+    "0": {
+      "n": 48,
+      "prompts": 24,
+      "speed": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "exact": 48,
+      "equal_speed": 1.0,
+      "tok": 9096,
+      "e2e_tps": 66.45344998050221,
+      "decode_tps": 68.3936390408735,
+      "median_ttft_ms": 88.11692567542195,
+      "wall_s": 136.87776936590672,
+      "proposed": 0,
+      "accepted": 0,
+      "acceptance": null,
+      "wins": 0
+    },
+    "16": {
+      "n": 48,
+      "prompts": 24,
+      "speed": 1.3501522542755264,
+      "ci": [
+        1.2468306961039646,
+        1.452277295977834
+      ],
+      "exact": 48,
+      "equal_speed": 1.3501522542755264,
+      "tok": 9096,
+      "e2e_tps": 89.722275295561,
+      "decode_tps": 94.32974386952708,
+      "median_ttft_ms": 104.78203184902668,
+      "wall_s": 101.37950659450144,
+      "proposed": 10510,
+      "accepted": 8204,
+      "acceptance": 0.7805899143672693,
+      "wins": 44
+    }
+  },
+  "groups": {
+    "cap": {
+      "256": {
+        "0": {
+          "n": 48,
+          "prompts": 24,
+          "speed": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "exact": 48,
+          "equal_speed": 1.0,
+          "tok": 9096,
+          "e2e_tps": 66.45344998050221,
+          "decode_tps": 68.3936390408735,
+          "median_ttft_ms": 88.11692567542195,
+          "wall_s": 136.87776936590672,
+          "proposed": 0,
+          "accepted": 0,
+          "acceptance": null,
+          "wins": 0
+        },
+        "16": {
+          "n": 48,
+          "prompts": 24,
+          "speed": 1.3501522542755264,
+          "ci": [
+            1.2468306961039646,
+            1.452277295977834
+          ],
+          "exact": 48,
+          "equal_speed": 1.3501522542755264,
+          "tok": 9096,
+          "e2e_tps": 89.722275295561,
+          "decode_tps": 94.32974386952708,
+          "median_ttft_ms": 104.78203184902668,
+          "wall_s": 101.37950659450144,
+          "proposed": 10510,
+          "accepted": 8204,
+          "acceptance": 0.7805899143672693,
+          "wins": 44
+        }
+      }
+    },
+    "task": {
+      "humanevalfix": {
+        "0": {
+          "n": 48,
+          "prompts": 24,
+          "speed": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "exact": 48,
+          "equal_speed": 1.0,
+          "tok": 9096,
+          "e2e_tps": 66.45344998050221,
+          "decode_tps": 68.3936390408735,
+          "median_ttft_ms": 88.11692567542195,
+          "wall_s": 136.87776936590672,
+          "proposed": 0,
+          "accepted": 0,
+          "acceptance": null,
+          "wins": 0
+        },
+        "16": {
+          "n": 48,
+          "prompts": 24,
+          "speed": 1.3501522542755264,
+          "ci": [
+            1.2468306961039646,
+            1.452277295977834
+          ],
+          "exact": 48,
+          "equal_speed": 1.3501522542755264,
+          "tok": 9096,
+          "e2e_tps": 89.722275295561,
+          "decode_tps": 94.32974386952708,
+          "median_ttft_ms": 104.78203184902668,
+          "wall_s": 101.37950659450144,
+          "proposed": 10510,
+          "accepted": 8204,
+          "acceptance": 0.7805899143672693,
+          "wins": 44
+        }
+      }
+    },
+    "band": {
+      "all": {
+        "0": {
+          "n": 48,
+          "prompts": 24,
+          "speed": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "exact": 48,
+          "equal_speed": 1.0,
+          "tok": 9096,
+          "e2e_tps": 66.45344998050221,
+          "decode_tps": 68.3936390408735,
+          "median_ttft_ms": 88.11692567542195,
+          "wall_s": 136.87776936590672,
+          "proposed": 0,
+          "accepted": 0,
+          "acceptance": null,
+          "wins": 0
+        },
+        "16": {
+          "n": 48,
+          "prompts": 24,
+          "speed": 1.3501522542755264,
+          "ci": [
+            1.2468306961039646,
+            1.452277295977834
+          ],
+          "exact": 48,
+          "equal_speed": 1.3501522542755264,
+          "tok": 9096,
+          "e2e_tps": 89.722275295561,
+          "decode_tps": 94.32974386952708,
+          "median_ttft_ms": 104.78203184902668,
+          "wall_s": 101.37950659450144,
+          "proposed": 10510,
+          "accepted": 8204,
+          "acceptance": 0.7805899143672693,
+          "wins": 44
+        }
+      }
+    }
+  },
+  "same_across_repeats": {
+    "0": 24,
+    "16": 24
+  },
+  "peak_mib": {
+    "0": [
+      15951.0,
+      15951.0
+    ],
+    "16": [
+      17533.0,
+      17533.0
+    ]
+  },
+  "input_groups": [
+    {
+      "task": "humanevalfix",
+      "band": "all",
+      "n": 24,
+      "minimum": 138,
+      "maximum": 589,
+      "median": 207.0
+    }
+  ],
+  "min_prompt_work_ratio": 1.0,
+  "max_prompt_work_ratio": 1.0
+}

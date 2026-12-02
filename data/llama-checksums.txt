@@ -1,0 +1,2 @@
+f5d05e90d179fa27c01a049be1574a0201bdc09ba0b345eb85e1dbf3b87610f3  models/Llama-3.2-1B-Instruct-BF16.gguf
+00bea1d086a0bffd8a37e0730124036739d27ac05c455933beb5714771e34a63  models/Llama-3.1-8B-Instruct-BF16.gguf
