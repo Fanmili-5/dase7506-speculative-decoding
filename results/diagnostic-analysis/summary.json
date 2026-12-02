@@ -283,7 +283,16 @@
       10371.0
     ]
   },
-  "input_groups": [],
+  "input_groups": [
+    {
+      "task": "copy",
+      "band": "diagnostic",
+      "n": 4,
+      "minimum": 225,
+      "maximum": 985,
+      "median": 285.0
+    }
+  ],
   "min_prompt_work_ratio": 1.0,
   "max_prompt_work_ratio": 1.0
 }
