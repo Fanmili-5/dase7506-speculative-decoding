@@ -16,9 +16,11 @@ SOURCES = {
 FINAL_NUMBER = re.compile(r"^\s*Final answer:\s*\$?(-?[\d,]+(?:\.\d+)?)\s*\.?\s*$", re.I | re.M)
 
 
-def load(data_dir):
+def load(data_dir, code_holdout=False):
     examples = []
     for task,sha in SOURCES.items():
+        if code_holdout and task != "humanevalfix":
+            continue
         source=(data_dir/(task+".jsonl")).read_bytes()
         if hashlib.sha256(source).hexdigest()!=sha:
             raise ValueError(f"Unexpected {task} revision")
@@ -37,7 +39,8 @@ def load(data_dir):
                       "Python code block.\n\n" + row["prompt"] + row["buggy_solution"])
                 gold=None
             rows.append(dict(qid=qid,task=task,band="all",text=text,gold=gold))
-        examples.extend(sorted(rows,key=lambda x:digest(["dase7506-extension-1",x["qid"]]))[:32])
+        ordered = sorted(rows,key=lambda x:digest(["dase7506-extension-1",x["qid"]]))
+        examples.extend(ordered[32:56] if code_holdout else ordered[:32])
     return examples
 
 
@@ -46,10 +49,13 @@ def main():
     for name in ["server","target","draft","data-dir","out"]:
         p.add_argument("--"+name,required=True,type=Path)
     p.add_argument("--port",type=int,default=18742)
+    p.add_argument("--code-holdout",action="store_true",
+                   help="Test draft length 16 on 24 different Python repair prompts.")
     args=p.parse_args()
-    rows=load(args.data_dir)
+    rows=load(args.data_dir,args.code_holdout)
+    schedule = [[0,8,16],[16,8,0]] if args.code_holdout else [[0,4,8],[8,4,0]]
     args.out.mkdir(parents=True,exist_ok=True)
-    for rep,order in enumerate([[0,4,8],[8,4,0]]):
+    for rep,order in enumerate(schedule):
         for k in order:
             tag=f"r{rep}-k{k}"
             dest=args.out/(tag+".jsonl")

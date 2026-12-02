@@ -20,6 +20,13 @@ def summarize(analysis):
             a=s["groups"]["task"][task][k]
             result[task][k]={key:a[key] for key in ["speed","ci","equal_speed","acceptance","wins","n","exact","decode_tps"]}
             rr=[r for r in rows if r["task"]==task and r["k"]==k]
+            questions=sorted({r["qid"] for r in rr})
+            result[task][k]["faster_in_both_passes"]=sum(
+                all(float(r["paired_speed"])>1 for r in rr if r["qid"]==qid)
+                for qid in questions)
+            result[task][k]["faster_and_exact_in_both_passes"]=sum(
+                all(float(r["paired_speed"])>1 and r["equal"]=="True" for r in rr if r["qid"]==qid)
+                for qid in questions)
             if task=="gsm8k":
                 for field in ["parsed_answer","correct_number"]:
                     result[task][k][field+"_per_pass"]=[

@@ -82,3 +82,5 @@ python3 src/prefix_audit.py runs/extension runs/extension-prefix.csv
 ```
 
 On the independent tests the runner also hashes the delivered UTF-8 text. If the number of streamed token IDs differs from the engine count, a non-streaming replay after the timing interval retrieves the full IDs. Its text must match the original request byte for byte and its token count must agree; otherwise the block fails. The raw field `audited_replay` identifies these cases. The 512 primary observations all had matching streamed and engine counts.
+
+A prespecified follow-up after the first code-repair pass uses the next 24 Python task IDs in the same hash order (ranks 33–56), with no overlap with the first 32. It asks whether doubling the draft length to 16 improves on 8 and on unassisted generation. Run the same extension command with `--code-holdout --out runs/code-holdout`. The 256-token cap, A100, BF16 engines, prompt template, warm-up and reversed-order timing scheme remain identical. This adds 144 measured requests. It is a separate holdout, not part of the original Spec-Bench estimate.
