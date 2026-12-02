@@ -1,6 +1,6 @@
-# Can a 0.8B language model accelerate a 4B language model?
+# Can a small draft model speed up a larger language model?
 
-DASE7506 course project. We compare ordinary greedy decoding of Qwen3.5-4B with independent Qwen3.5-0.8B drafting. Both models run on the same NVIDIA A100 PCIe 40 GB. The experiment uses text-only BF16 GGUF weights, one active request and native NVIDIA CUDA kernels in llama.cpp.
+DASE7506 course project on whether a smaller language model can help a larger one finish the same response sooner. The experiments reported here use Qwen3.5-0.8B to propose tokens for Qwen3.5-4B and compare request times and outputs with Qwen3.5-4B generating alone. Both models run on the same NVIDIA A100 PCIe 40 GB. The experiment uses text-only BF16 GGUF weights, one active request and native NVIDIA CUDA kernels in llama.cpp.
 
 ## Results
 
