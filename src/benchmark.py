@@ -64,7 +64,7 @@ class Client:
         return json.load(self.request("POST", "/tokenize", {
             "content": chat(text), "parse_special": True, "add_special": False}))["tokens"]
 
-    def complete(self, prompt, cap):
+    def complete(self, prompt, cap, text_buffer=None):
         body = {"prompt": prompt, "n_predict": cap, "temperature": 0, "seed": 23,
                 "stream": True, "return_tokens": True, "cache_prompt": False,
                 "samplers": ["top_k"], "top_k": 1}
@@ -83,6 +83,8 @@ class Client:
                     first = stamp
                 last_token = stamp
                 ids.extend(event["tokens"])
+                if text_buffer is not None:
+                    text_buffer.append(event.get("content", ""))
         if not final or not ids:
             raise RuntimeError(f"No completion or token IDs: {final}")
         t = final["timings"]

@@ -10,3 +10,5 @@ runs/
 *.log
 *.aux
 paper/*.out
+data/humanevalfix.jsonl
+data/gsm8k.jsonl

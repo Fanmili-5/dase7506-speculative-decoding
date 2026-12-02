@@ -1,0 +1,86 @@
+"""Cross-benchmark replication on public HumanEvalFix and GSM8K test questions."""
+import argparse
+from decimal import Decimal
+import hashlib
+import json
+from pathlib import Path
+import random
+import re
+from benchmark import WARMUPS, append, digest, server
+
+
+SOURCES = {
+    "humanevalfix": "b1376d72be4bd016a62ad043d9de3846edb8d63edf1222da802a31330c14c3a7",
+    "gsm8k": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+}
+FINAL_NUMBER = re.compile(r"^\s*Final answer:\s*\$?(-?[\d,]+(?:\.\d+)?)\s*\.?\s*$", re.I | re.M)
+
+
+def load(data_dir):
+    examples = []
+    for task,sha in SOURCES.items():
+        source=(data_dir/(task+".jsonl")).read_bytes()
+        if hashlib.sha256(source).hexdigest()!=sha:
+            raise ValueError(f"Unexpected {task} revision")
+        rows=[]
+        for i,line in enumerate(source.splitlines()):
+            row=json.loads(line)
+            if task=="gsm8k":
+                qid=f"gsm8k:test:{i}"
+                text=("Solve this math problem and briefly show the calculation. End with a separate line "
+                      "in the form 'Final answer: NUMBER'.\n\n"+row["question"])
+                gold=row["answer"].rsplit("####",1)[1].strip().replace(",","")
+            else:
+                qid=row["task_id"]
+                text=("Fix the bug in the following Python function so that it satisfies its docstring. "
+                      "Return the complete corrected function, including imports and its docstring, in one "
+                      "Python code block.\n\n" + row["prompt"] + row["buggy_solution"])
+                gold=None
+            rows.append(dict(qid=qid,task=task,band="all",text=text,gold=gold))
+        examples.extend(sorted(rows,key=lambda x:digest(["dase7506-extension-1",x["qid"]]))[:32])
+    return examples
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ["server","target","draft","data-dir","out"]:
+        p.add_argument("--"+name,required=True,type=Path)
+    p.add_argument("--port",type=int,default=18742)
+    args=p.parse_args()
+    rows=load(args.data_dir)
+    args.out.mkdir(parents=True,exist_ok=True)
+    for rep,order in enumerate([[0,4,8],[8,4,0]]):
+        for k in order:
+            tag=f"r{rep}-k{k}"
+            dest=args.out/(tag+".jsonl")
+            if dest.exists():
+                existing=list(map(json.loads,dest.read_text().splitlines()))
+                if len(existing)==len(rows) and {e["qid"] for e in existing}=={r["qid"] for r in rows}:
+                    continue
+                raise RuntimeError(f"Archive incomplete {tag} before restarting")
+            with server(args,k,tag) as client:
+                for w in WARMUPS:
+                    client.complete(client.tokenize(w),24)
+                prompts={r["qid"]:client.tokenize(r["text"]) for r in rows}
+                jobs=rows.copy()
+                random.Random(701+rep).shuffle(jobs)
+                for r in jobs:
+                    token_ids=prompts[r["qid"]]
+                    if len(token_ids)+256>4096:
+                        raise ValueError("Context budget exceeded")
+                    content=[] if r["task"]=="gsm8k" else None
+                    stats,answer=client.complete(token_ids,256,content)
+                    if content is not None:
+                        matches=FINAL_NUMBER.findall("".join(content))
+                        val=Decimal(matches[-1].replace(",","")) if matches else None
+                        stats.update(parsed_answer=val is not None,correct_number=val==Decimal(r["gold"]))
+                    key={"rep":rep,"k":k,"qid":r["qid"],"cap":256}
+                    append(args.out/(tag+".tokens.private"),{**key,"ids":answer})
+                    append(dest,{**key,"task":r["task"],"band":"all","input_tokens":len(token_ids),
+                                 "prompt_sha256":digest(token_ids),**stats})
+                print(f"{tag} complete ({len(jobs)} requests)",flush=True)
+    (args.out/"DONE").write_text("complete\n")
+
+
+if __name__=="__main__":
+    main()

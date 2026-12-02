@@ -65,3 +65,18 @@ The GGUF vocabulary audit can be regenerated after installing the pinned engine'
 PYTHONPATH=external/llama.cpp/gguf-py python3 src/tokenizer_audit.py \
   models/Qwen3.5-4B-BF16.gguf models/Qwen3.5-0.8B-BF16.gguf tokenizer-audit.json
 ```
+
+## Independent test sets
+
+The follow-up uses 32 problems from [HumanEvalFix (Python), OctoPack](https://github.com/bigcode-project/octopack/tree/e17a8f6470264286bc6a52eb8263582083bf3bf6) and 32 from the [GSM8K official test split](https://github.com/openai/grade-school-math/tree/3101c7d5072418e28b9008a6636bde82a006892c). Questions are selected by the smallest SHA-256 values of a fixed salt and the public task ID (or original zero-based GSM8K question index). Every selected question is used, without filtering by output agreement or speed. The model sees the buggy Python function and docstring for repair, or the math question with a brief-answer instruction. Tests, solutions and reference numbers are never passed to generation.
+
+The extended benchmark retains the same server, models, precision, measurement endpoints, warm-ups and device. Each example runs with an output cap of 256 at K = 0, 4, and 8 twice in reversed configuration order (384 requests). K = 4 had the lowest latency in the primary natural workloads; K = 8 was the only configuration with a positive aggregate speedup in the copying diagnostic. K = 0 is the unassisted baseline. For GSM8K we additionally compare a numeric answer on the instructed final line with the official answer; a missing or truncated final line counts as incorrect. Numerical scores are descriptive of these prompts and output caps. HumanEvalFix is used as a code-repair workload; program test pass rates are outside these measurements.
+
+```bash
+python3 src/fetch_extension.py data
+python3 src/extension.py --server build/bin/llama-server \
+  --target models/Qwen3.5-4B-BF16.gguf --draft models/Qwen3.5-0.8B-BF16.gguf \
+  --data-dir data --out runs/extension
+python3 src/analyze.py runs/extension runs/extension-analysis
+python3 src/prefix_audit.py runs/extension runs/extension-prefix.csv
+```

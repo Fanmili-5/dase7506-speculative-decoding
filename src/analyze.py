@@ -17,7 +17,7 @@ def read_rows(path):
 
 def save_csv(path, rows):
     with path.open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        writer = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for row in rows for k in row)), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -111,7 +111,7 @@ def analyze(path, out):
             mem[k].append(max(values))
     inputs = []
     for task in sorted({r["task"] for r in rows}):
-        for band in ["short","long"]:
+        for band in ["short","long"]+sorted({r["band"] for r in rows}-{"short","long"}):
             rr=[r for r in rows if r["k"]==0 and r["rep"]==reps[0] and r["cap"]==caps[0]
                 and r["band"]==band and r["task"]==task]
             if rr:
