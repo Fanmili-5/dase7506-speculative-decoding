@@ -89,15 +89,28 @@ class Client:
             raise RuntimeError(f"No completion or token IDs: {final}")
         t = final["timings"]
         n = final["tokens_predicted"]
-        # The sampled EOG can be counted by the engine but omitted from the response stream.
-        if abs(len(ids) - n) > 1:
-            raise RuntimeError(f"Stream has {len(ids)} IDs but engine counted {n}.")
+        streamed = len(ids)
+        extra = {}
+        if text_buffer is not None:
+            text = "".join(text_buffer)
+            extra.update(text_sha256=hashlib.sha256(text.encode()).hexdigest(), audited_replay=False)
+        if streamed != n:
+            # llama.cpp withholds a partial UTF-8 character, emitting its full text but
+            # only the last token ID once it is complete. Retrieve the sampled IDs
+            # outside the timed interval and verify the replay against delivered text.
+            if text_buffer is None:
+                raise RuntimeError(f"Token-count gap: stream={streamed}, engine={n}")
+            replay = json.load(self.request("POST", "/completion", {**body, "stream": False}))
+            ids = replay["tokens"]
+            if replay["content"] != text or len(ids) != n:
+                raise RuntimeError("Non-streaming replay failed output or token-count check.")
+            extra["audited_replay"] = True
         return dict(wall_s=end-start, ttft_s=first-start, after_first_s=last_token-first,
-                    n_stream=len(ids), n_engine=n, prompt_n=t["prompt_n"],
+                    n_stream=streamed, n_engine=n, prompt_n=t["prompt_n"],
                     prompt_ms=t["prompt_ms"], decode_ms=t["predicted_ms"],
                     proposed=t.get("draft_n", 0), accepted=t.get("draft_n_accepted", 0),
                     stop=final.get("stop_type"), cached=final.get("tokens_cached", 0),
-                    output_sha256=digest(ids)), ids
+                    output_sha256=digest(ids), **extra), ids
 
 
 def append(path, record):

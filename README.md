@@ -80,3 +80,5 @@ python3 src/extension.py --server build/bin/llama-server \
 python3 src/analyze.py runs/extension runs/extension-analysis
 python3 src/prefix_audit.py runs/extension runs/extension-prefix.csv
 ```
+
+On the independent tests the runner also hashes the delivered UTF-8 text. If the number of streamed token IDs differs from the engine count, a non-streaming replay after the timing interval retrieves the full IDs. Its text must match the original request byte for byte and its token count must agree; otherwise the block fails. The raw field `audited_replay` identifies these cases. The 512 primary observations all had matching streamed and engine counts.

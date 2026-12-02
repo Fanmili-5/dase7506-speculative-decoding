@@ -68,9 +68,9 @@ def main():
                     token_ids=prompts[r["qid"]]
                     if len(token_ids)+256>4096:
                         raise ValueError("Context budget exceeded")
-                    content=[] if r["task"]=="gsm8k" else None
+                    content=[]
                     stats,answer=client.complete(token_ids,256,content)
-                    if content is not None:
+                    if r["task"]=="gsm8k":
                         matches=FINAL_NUMBER.findall("".join(content))
                         val=Decimal(matches[-1].replace(",","")) if matches else None
                         stats.update(parsed_answer=val is not None,correct_number=val==Decimal(r["gold"]))
