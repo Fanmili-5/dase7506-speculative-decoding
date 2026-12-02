@@ -38,6 +38,16 @@ def chat(text):
     return "<|im_start|>user\n" + text + "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
 
 
+def copy_controls():
+    # A separate, intentionally predictable diagnostic selected after the small pilot.
+    patterns = ["red blue green yellow", "01 02 03 04 05 06 07 08",
+                "North East South West", "alpha | beta | gamma | delta"]
+    return [dict(qid=9001+i, task="copy", band="diagnostic",
+                 text="Copy the following text exactly, without a preamble or code block.\n\n"
+                      + "\n".join([pattern]*40))
+            for i,pattern in enumerate(patterns)]
+
+
 class Client:
     def __init__(self, port):
         self.http = http.client.HTTPConnection("127.0.0.1", port, timeout=120)
@@ -146,7 +156,9 @@ def main():
     for name in ["server", "target", "draft", "data", "out"]:
         p.add_argument("--"+name, type=Path, required=True)
     p.add_argument("--port", type=int, default=18742)
-    p.add_argument("--pilot", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--pilot", action="store_true")
+    mode.add_argument("--diagnostic", action="store_true")
     args = p.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
     if (args.out / "DONE").exists():
@@ -157,6 +169,8 @@ def main():
     if args.pilot:
         rows = [rows[i] for i in [0, 8, 16, 24]]
         caps, schedule = [48], [[0, 4]]
+    elif args.diagnostic:
+        rows, caps, schedule = copy_controls(), [128], [[0, 4, 8], [8, 4, 0]]
     for rep, order in enumerate(schedule):
         for k in order:
             tag = f"r{rep}-k{k}"
