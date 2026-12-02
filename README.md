@@ -2,6 +2,21 @@
 
 DASE7506 course project. We compare ordinary greedy decoding of Qwen3.5-4B with independent Qwen3.5-0.8B drafting. Both models run on the same NVIDIA A100 PCIe 40 GB. The experiment uses text-only BF16 GGUF weights, one active request and native NVIDIA CUDA kernels in llama.cpp.
 
+## Results
+
+On the 32 translation and summarization prompts, all 384 assisted requests took longer than their matched target-only baseline. The wall-time ratio below is baseline time divided by assisted time. The baseline took 108.86 seconds over 128 timed requests.
+
+| Maximum draft tokens | End-to-end speedup (95% prompt bootstrap) | Draft acceptance | Exact token matches | Post-first-token throughput |
+|---:|---:|---:|---:|---:|
+| Target only | 1.000× | — | 128/128 | 103.7 tokens/s |
+| 2 | 0.432× (0.422–0.443) | 63.5% | 114/128 | 42.0 tokens/s |
+| 4 | 0.437× (0.424–0.450) | 47.7% | 112/128 | 42.4 tokens/s |
+| 8 | 0.404× (0.388–0.421) | 31.6% | 106/128 | 39.0 tokens/s |
+
+A separate diagnostic used four highly repetitive copying prompts, each run twice per configuration. All proposals were accepted. At a draft length of eight, the time fell from 10.521 to 10.249 seconds (1.026×). At a length of four, the same control slowed to 0.806×. The copying results are excluded from the primary estimates.
+
+[Paper (PDF)](paper/main.pdf) · [Per-request observations](results/analysis/paired.csv) · [Numerical summary](results/analysis/summary.json) · [Token fidelity audit](results/prefix-audit.csv) · [Hardware and software](results/environment.json)
+
 ## Reproduce the measurements
 
 The reference machine has Ubuntu 22.04, CUDA Toolkit 12.8, driver 595.71.05 and Python 3.12.3. Install Git, curl, CMake, a C++ compiler, the CUDA toolkit with nvcc, and Python 3. The benchmark uses only the Python standard library. Reserve about 20 GB of disk space plus temporary build space. From the repository root run:
@@ -22,7 +37,7 @@ The setup script downloads the pinned [llama.cpp source](https://github.com/ggml
 
 Within each of the translation and summarization tasks, take the 20 shortest and 20 longest first-turn prompts by Unicode string length. A deterministic hash picks eight per pool, giving 32 unique prompts. Token counts are measured at runtime. Each prompt is timed with output caps of 64 and 256, natural end-of-generation stopping, no-thinking chat formatting, greedy decoding, a fixed context capacity of 4096, and no prompt cache. Each method processes the same token IDs. The two repetitions reverse the order of the four server configurations. Prompt order is shuffled within each repetition and held constant across configurations.
 
-The client times a streamed, pretokenized request over loopback to the final completion event. Tokenization, model loading and health checks occur outside this interval. Time to first token ends at the first token-ID event. Post-first-token throughput counts streamed IDs after the first, divided by the elapsed time between the first and last token events. Speculative acceptance is the sum of accepted draft tokens divided by the sum proposed. Per-request SHA-256 of generated token IDs permits exact output comparison without copying benchmark texts into the repository. GPU-level memory is sampled every 500 ms with nvidia-smi. It measures device memory usage, including resident models, workspaces and KV/recurrent state.
+The client times a streamed, pretokenized request over loopback to the final completion event. Tokenization, model loading and health checks occur outside this interval. Time to first token ends at the first token-ID event. Post-first-token throughput counts streamed IDs after the first, divided by the elapsed time between the first and last token events. Speculative acceptance is the sum of accepted draft tokens divided by the sum proposed. Per-request SHA-256 of generated token IDs permits exact output comparison without copying benchmark texts into the repository. GPU-level memory is sampled every 500 ms with nvidia-smi. It measures device memory usage, including resident models, workspaces and KV/recurrent state. A pretokenized prompt runs through the target each time; `prompt_n` and `input_tokens` in the raw rows can be compared to check this.
 
 ## Reproduce the analysis and the paper
 
@@ -31,7 +46,8 @@ The released JSONL files contain one row per timed request and the accompanying 
 ```bash
 python3 src/analyze.py results/raw results/analysis
 python3 -m pip install reportlab
-python3 src/make_figures.py results/analysis/summary.json paper/speedup.pdf
+python3 src/analyze.py results/diagnostic results/diagnostic-analysis
+python3 src/make_figures.py results/analysis/summary.json paper/speedup.pdf --diagnostic results/diagnostic-analysis/summary.json
 python3 src/make_tables.py results/analysis/summary.json paper/measurements.tex
 cd paper
 tectonic main.tex
@@ -42,3 +58,10 @@ Replace `results/raw` with `runs/main` to analyze a new execution. Confidence in
 The paper source accepts optional `paper/team.tex` (redefine `\teamname`) and `paper/contributions.tex` (add a contribution statement with each member's actual work).
 
 The secondary copy diagnostic uses four generated prompts consisting of repeated words, numbers or delimiters. Its entire text generator is in `src/benchmark.py`. It was added after the pilot to test the high-agreement case, and is analyzed separately from the 32 benchmark prompts. To rerun it, pass `--diagnostic` and set `--out runs/diagnostic`. It measures 24 requests at a 128-token cap (four prompts, three policies and two timing passes). Use `python3 src/prefix_audit.py runs/main audit.csv` after a fresh execution to recover the first divergence from private local token dumps. The released prefix audit contains sequence lengths, common-prefix lengths and edit distances. Token edit similarity equals one minus Levenshtein distance divided by the longer sequence length. This measures fidelity to the target decoder rather than correctness against a human reference.
+
+The GGUF vocabulary audit can be regenerated after installing the pinned engine's gguf-py dependencies (including NumPy). Use:
+
+```bash
+PYTHONPATH=external/llama.cpp/gguf-py python3 src/tokenizer_audit.py \
+  models/Qwen3.5-4B-BF16.gguf models/Qwen3.5-0.8B-BF16.gguf tokenizer-audit.json
+```

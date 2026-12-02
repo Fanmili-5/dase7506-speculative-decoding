@@ -1,0 +1,10 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Single-request performance pooled over prompts, output caps and timing repetitions. Speed is the paired end-to-end speedup. Decode is streamed tokens per second after the first token. Memory is peak sampled device usage in GiB.}
+\label{tab:main}
+\begin{tabular}{lrrrr}\toprule
+Mode & Speed & Decode & TTFT (ms) & Memory \\ \midrule
+Target only & 1.00 & 103.7 & 70.2 & 8.60 \\
+$K=2$ & 0.43 & 42.0 & 91.3 & 10.14 \\
+$K=4$ & 0.44 & 42.4 & 85.2 & 10.14 \\
+$K=8$ & 0.40 & 39.0 & 82.2 & 10.14 \\
+\bottomrule\end{tabular}\end{table}

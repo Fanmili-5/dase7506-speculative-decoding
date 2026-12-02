@@ -1,0 +1,33 @@
+{
+  "all_equal": true,
+  "fields": {
+    "tokenizer.ggml.eos_token_id": {
+      "target": "373e663094405f7d0138ad438f7ee0e8b2d405c7703d9c6b3dfd7323e80662dd",
+      "draft": "373e663094405f7d0138ad438f7ee0e8b2d405c7703d9c6b3dfd7323e80662dd"
+    },
+    "tokenizer.ggml.merges": {
+      "target": "a724f2937fb1adcf8ad4d6c2461d6b10a94847182cc2d1ffedd8f5d8082512be",
+      "draft": "a724f2937fb1adcf8ad4d6c2461d6b10a94847182cc2d1ffedd8f5d8082512be"
+    },
+    "tokenizer.ggml.model": {
+      "target": "0f384efcbf1157be6c063ea506f81e0afa58f71c1ebde0c4f13952b45f2a37a3",
+      "draft": "0f384efcbf1157be6c063ea506f81e0afa58f71c1ebde0c4f13952b45f2a37a3"
+    },
+    "tokenizer.ggml.padding_token_id": {
+      "target": "3957e9d683803c235f5e45412f6be56b062ce2a7ad1b71d3b457b2f1f72e1883",
+      "draft": "3957e9d683803c235f5e45412f6be56b062ce2a7ad1b71d3b457b2f1f72e1883"
+    },
+    "tokenizer.ggml.pre": {
+      "target": "031e77b9847190f73c1a2923c2991467f9427a3a04d3e8a1b6c6ca9b677fa44b",
+      "draft": "031e77b9847190f73c1a2923c2991467f9427a3a04d3e8a1b6c6ca9b677fa44b"
+    },
+    "tokenizer.ggml.token_type": {
+      "target": "0706e6f285ddfec41056cf955bb3c73e166a10158ee626761b8471aae8f6fe38",
+      "draft": "0706e6f285ddfec41056cf955bb3c73e166a10158ee626761b8471aae8f6fe38"
+    },
+    "tokenizer.ggml.tokens": {
+      "target": "6ec5119ca7c8702c28533db65cefad03bc55c382b3c236b5e2779bd7ce5ebefb",
+      "draft": "6ec5119ca7c8702c28533db65cefad03bc55c382b3c236b5e2779bd7ce5ebefb"
+    }
+  }
+}
