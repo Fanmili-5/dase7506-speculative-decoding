@@ -7,17 +7,20 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
 
 
-def figure(summary, destination, diagnostic=None):
-    groups = [("All requests", summary["overall"]),
+def figure(summary, destination, diagnostic=None, extension=None):
+    groups = [("All Spec-Bench", summary["overall"]),
               ("64-token cap", summary["groups"]["cap"]["64"]),
               ("256-token cap", summary["groups"]["cap"]["256"]),
               ("Translation", summary["groups"]["task"]["translation"]),
               ("Summarization", summary["groups"]["task"]["summarization"])]
+    if extension:
+        groups.extend([("HumanEvalFix", extension["groups"]["task"]["humanevalfix"]),
+                       ("GSM8K", extension["groups"]["task"]["gsm8k"])])
     if diagnostic:
         groups.append(("Copy control", diagnostic["overall"]))
     colors = ["#225d85", "#bf6118", "#297060"]
     ks = ["2", "4", "8"]
-    width, height = 306, 177 + (27 if diagnostic else 0)
+    width, height = 306, 177 + 27 * (len(groups)-5)
     fig = Canvas(str(destination), pagesize=(width, height), invariant=1)
     left, right = 83, 293
     vals = [b for _,g in groups for k in ks if k in g for b in g[k]["ci"]]+[1]
@@ -37,7 +40,7 @@ def figure(summary, destination, diagnostic=None):
     fig.drawCentredString((left+right)/2,5,"End-to-end speedup relative to target-only decoding")
     for i,(label,g) in enumerate(groups):
         y=height-32-27*i
-        if diagnostic and i == len(groups)-1:
+        if (diagnostic and i == len(groups)-1) or (extension and i==5):
             fig.setStrokeColor(HexColor("#9ca9af"))
             fig.setLineWidth(.5); fig.setDash(2,2)
             fig.line(3,y+13,right,y+13); fig.setDash()
@@ -69,6 +72,8 @@ if __name__=="__main__":
     p.add_argument("summary",type=Path)
     p.add_argument("destination",type=Path)
     p.add_argument("--diagnostic",type=Path)
+    p.add_argument("--extension",type=Path)
     a=p.parse_args()
     diagnostic = json.loads(a.diagnostic.read_text()) if a.diagnostic else None
-    figure(json.loads(a.summary.read_text()),a.destination,diagnostic)
+    extension = json.loads(a.extension.read_text()) if a.extension else None
+    figure(json.loads(a.summary.read_text()),a.destination,diagnostic,extension)

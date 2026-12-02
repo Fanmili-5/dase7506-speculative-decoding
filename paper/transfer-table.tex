@@ -1,0 +1,10 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Independent benchmark results. Each row contains 32 questions measured twice. Exact is the count of greedy outputs matching the paired target-only run.}
+\label{tab:transfer}
+\begin{tabular}{lrrrr}\toprule
+Task & $K$ & Speed & Accepted & Exact \\ \midrule
+HumanEvalFix & 4 & 0.717 & 92.6\% & 62/64 \\
+HumanEvalFix & 8 & 0.768 & 86.6\% & 62/64 \\
+GSM8K & 4 & 0.557 & 77.2\% & 60/64 \\
+GSM8K & 8 & 0.616 & 63.2\% & 58/64 \\
+\bottomrule\end{tabular}\end{table}

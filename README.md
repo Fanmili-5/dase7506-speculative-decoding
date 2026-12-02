@@ -4,6 +4,10 @@ DASE7506 course project. We compare ordinary greedy decoding of Qwen3.5-4B with 
 
 ## Results
 
+The completed study covers **three public benchmarks and 120 distinct natural prompts**: 32 translation/summarization prompts from Spec-Bench, 32 GSM8K arithmetic questions, and 56 Python repairs from HumanEvalFix (32 initial and 24 disjoint follow-up prompts). These produced **1,040 timed natural requests**. A further 24 copying-control requests and eight pilot requests are reported separately.
+
+The clearest genuine gain occurred on the disjoint code repairs. With a 16-token draft, **12/24 questions finished sooner in both timing passes with exactly the same output**; the largest such speedup was 1.346×. Across all 24, pooled speedup was 0.966× (95% prompt-bootstrap interval 0.876–1.063). The result supports prompt-specific acceleration; it does not establish a reliable aggregate speedup. [Held-out measurements](results/holdout-summary.json) · [Full per-request data](results/holdout-analysis/paired.csv).
+
 On the 32 translation and summarization prompts, all 384 assisted requests took longer than their matched target-only baseline. The wall-time ratio below is baseline time divided by assisted time. The baseline took 108.86 seconds over 128 timed requests.
 
 | Maximum draft tokens | End-to-end speedup (95% prompt bootstrap) | Draft acceptance | Exact token matches | Post-first-token throughput |
@@ -47,7 +51,11 @@ The released JSONL files contain one row per timed request and the accompanying 
 python3 src/analyze.py results/raw results/analysis
 python3 -m pip install reportlab
 python3 src/analyze.py results/diagnostic results/diagnostic-analysis
-python3 src/make_figures.py results/analysis/summary.json paper/speedup.pdf --diagnostic results/diagnostic-analysis/summary.json
+python3 src/analyze.py results/extension results/extension-analysis
+python3 src/analyze.py results/code-holdout results/holdout-analysis
+python3 src/summarize_transfer.py results/extension-analysis paper/transfer-table.tex results/transfer-summary.json
+python3 src/holdout_summary.py results/holdout-analysis results/holdout-summary.json paper/holdout-table.tex
+python3 src/make_figures.py results/analysis/summary.json paper/speedup.pdf --diagnostic results/diagnostic-analysis/summary.json --extension results/extension-analysis/summary.json
 python3 src/make_tables.py results/analysis/summary.json paper/measurements.tex
 cd paper
 tectonic main.tex
@@ -69,6 +77,8 @@ PYTHONPATH=external/llama.cpp/gguf-py python3 src/tokenizer_audit.py \
 ## Independent test sets
 
 The follow-up uses 32 problems from [HumanEvalFix (Python), OctoPack](https://github.com/bigcode-project/octopack/tree/e17a8f6470264286bc6a52eb8263582083bf3bf6) and 32 from the [GSM8K official test split](https://github.com/openai/grade-school-math/tree/3101c7d5072418e28b9008a6636bde82a006892c). Questions are selected by the smallest SHA-256 values of a fixed salt and the public task ID (or original zero-based GSM8K question index). Every selected question is used, without filtering by output agreement or speed. The model sees the buggy Python function and docstring for repair, or the math question with a brief-answer instruction. Tests, solutions and reference numbers are never passed to generation.
+
+Across the 32 independent Python repairs, the best pooled speedup in the extension was 0.768× at K = 8 (95% interval 0.622–0.893). Three of 32 prompts were faster in both timing repetitions with identical output. On GSM8K, K = 8 reached 0.616× (0.579–0.654) and did not win any paired request. Every configuration returned the correct number on 27/32 questions in each pass. [Extended results](results/transfer-summary.json) · [Per-request extension measurements](results/extension-analysis/paired.csv).
 
 The extended benchmark retains the same server, models, precision, measurement endpoints, warm-ups and device. Each example runs with an output cap of 256 at K = 0, 4, and 8 twice in reversed configuration order (384 requests). K = 4 had the lowest latency in the primary natural workloads; K = 8 was the only configuration with a positive aggregate speedup in the copying diagnostic. K = 0 is the unassisted baseline. For GSM8K we additionally compare a numeric answer on the instructed final line with the official answer; a missing or truncated final line counts as incorrect. Numerical scores are descriptive of these prompts and output caps. HumanEvalFix is used as a code-repair workload; program test pass rates are outside these measurements.
 

@@ -1,0 +1,88 @@
+{
+  "8": {
+    "faster_in_both": [
+      "Python/107",
+      "Python/124"
+    ],
+    "faster_and_exact_in_both": [
+      "Python/107",
+      "Python/124"
+    ],
+    "fastest_exact_win": "Python/124",
+    "fastest_exact_speed": 1.0258292244547238,
+    "exact_win_speedups": {
+      "Python/107": 1.0221384956808608,
+      "Python/124": 1.0258292244547238
+    },
+    "speed": 0.8764644100877894,
+    "ci": [
+      0.8221478186303373,
+      0.9300107257877965
+    ],
+    "acceptance": 0.8670938404299298,
+    "exact": 46,
+    "requests": 48,
+    "equal_speed": 0.8920801545685785,
+    "individual_wins": 10,
+    "median_acceptance_exact_wins": 0.974025974025974,
+    "median_acceptance_other_questions": 0.8685090702947846
+  },
+  "16": {
+    "faster_in_both": [
+      "Python/1",
+      "Python/107",
+      "Python/124",
+      "Python/126",
+      "Python/148",
+      "Python/58",
+      "Python/63",
+      "Python/67",
+      "Python/69",
+      "Python/7",
+      "Python/80",
+      "Python/9"
+    ],
+    "faster_and_exact_in_both": [
+      "Python/1",
+      "Python/107",
+      "Python/124",
+      "Python/126",
+      "Python/148",
+      "Python/58",
+      "Python/63",
+      "Python/67",
+      "Python/69",
+      "Python/7",
+      "Python/80",
+      "Python/9"
+    ],
+    "fastest_exact_win": "Python/148",
+    "fastest_exact_speed": 1.3456520038661595,
+    "exact_win_speedups": {
+      "Python/1": 1.1735197159074193,
+      "Python/107": 1.2543792282064148,
+      "Python/124": 1.2451948524393346,
+      "Python/126": 1.1967710713144726,
+      "Python/148": 1.3456520038661595,
+      "Python/58": 1.0803941923000513,
+      "Python/63": 1.0468121932449936,
+      "Python/67": 1.209392533130275,
+      "Python/69": 1.0635382660439798,
+      "Python/7": 1.055115580225956,
+      "Python/80": 1.2044863052266126,
+      "Python/9": 1.0889251697040856
+    },
+    "speed": 0.9662232366768242,
+    "ci": [
+      0.8758810529133789,
+      1.0632653751962442
+    ],
+    "acceptance": 0.7594307270233196,
+    "exact": 42,
+    "requests": 48,
+    "equal_speed": 1.0306005612571947,
+    "individual_wins": 24,
+    "median_acceptance_exact_wins": 0.9132276434195725,
+    "median_acceptance_other_questions": 0.6788311783720247
+  }
+}

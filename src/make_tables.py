@@ -6,7 +6,7 @@ from pathlib import Path
 
 def build(summary):
     lines = [r'\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}',
-             r'\caption{Single-request performance pooled over prompts, output caps and timing repetitions. Speed is the paired end-to-end speedup. Decode is streamed tokens per second after the first token. Memory is peak sampled device usage in GiB.}',
+             r'\caption{Spec-Bench performance pooled over prompts, output caps and timing repetitions. Speed is the paired end-to-end speedup. Decode is streamed tokens per second after the first token. Memory is peak sampled device usage in GiB.}',
              r'\label{tab:main}',
              r'\begin{tabular}{lrrrr}\toprule',
              r'Mode & Speed & Decode & TTFT (ms) & Memory \\ \midrule']

@@ -1,0 +1,120 @@
+{
+  "humanevalfix": {
+    "0": {
+      "speed": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "equal_speed": 1.0,
+      "acceptance": null,
+      "wins": 0,
+      "n": 64,
+      "exact": 64,
+      "decode_tps": 104.1365537325699,
+      "faster_in_both_passes": 0,
+      "faster_and_exact_in_both_passes": 0
+    },
+    "4": {
+      "speed": 0.7169769325324902,
+      "ci": [
+        0.693120350292289,
+        0.7395251986532905
+      ],
+      "equal_speed": 0.719693415295908,
+      "acceptance": 0.9263838691268784,
+      "wins": 0,
+      "n": 64,
+      "exact": 62,
+      "decode_tps": 74.40096447256006,
+      "faster_in_both_passes": 0,
+      "faster_and_exact_in_both_passes": 0
+    },
+    "8": {
+      "speed": 0.7679260104171848,
+      "ci": [
+        0.6221410988436153,
+        0.8930543832457641
+      ],
+      "equal_speed": 0.7673637054756576,
+      "acceptance": 0.8656500802568218,
+      "wins": 7,
+      "n": 64,
+      "exact": 62,
+      "decode_tps": 79.90238210167082,
+      "faster_in_both_passes": 3,
+      "faster_and_exact_in_both_passes": 3
+    }
+  },
+  "gsm8k": {
+    "0": {
+      "speed": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "equal_speed": 1.0,
+      "acceptance": null,
+      "wins": 0,
+      "n": 64,
+      "exact": 64,
+      "decode_tps": 104.67400146432394,
+      "faster_in_both_passes": 0,
+      "faster_and_exact_in_both_passes": 0,
+      "parsed_answer_per_pass": [
+        28,
+        28
+      ],
+      "correct_number_per_pass": [
+        27,
+        27
+      ]
+    },
+    "4": {
+      "speed": 0.5574886917748264,
+      "ci": [
+        0.495962769556431,
+        0.6048831411816257
+      ],
+      "equal_speed": 0.556550360939971,
+      "acceptance": 0.7717966413618588,
+      "wins": 0,
+      "n": 64,
+      "exact": 60,
+      "decode_tps": 57.46862279788511,
+      "faster_in_both_passes": 0,
+      "faster_and_exact_in_both_passes": 0,
+      "parsed_answer_per_pass": [
+        28,
+        28
+      ],
+      "correct_number_per_pass": [
+        27,
+        27
+      ]
+    },
+    "8": {
+      "speed": 0.6158832275245186,
+      "ci": [
+        0.5793993619892764,
+        0.6536266516619029
+      ],
+      "equal_speed": 0.6182089500803363,
+      "acceptance": 0.6320576626051141,
+      "wins": 0,
+      "n": 64,
+      "exact": 58,
+      "decode_tps": 64.26504263505707,
+      "faster_in_both_passes": 0,
+      "faster_and_exact_in_both_passes": 0,
+      "parsed_answer_per_pass": [
+        28,
+        28
+      ],
+      "correct_number_per_pass": [
+        27,
+        27
+      ]
+    }
+  }
+}

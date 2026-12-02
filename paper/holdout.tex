@@ -1,0 +1,7 @@
+\subsection{Do longer drafts help unseen code repairs?}
+High draft acceptance on code motivated one follow-up before running these additional prompts. We fixed the next 24 Python problems in the same hashed order, disjoint from the initial 32. We retained the 256-token cap and compared target-only, $K=8$ and $K=16$ in two passes, for 144 further requests. The selection did not depend on measured speed or whether an answer matched.
+
+\input{holdout-table.tex}
+At $K=8$, two of 24 questions finished faster in both passes with identical output. At $K=16$, twelve of 24 met that same criterion, and the fastest such question reached $1.346\times$ averaged over the two passes. The 12 questions had median draft acceptance of 91.3\%, versus 67.9\% on the other twelve. This grouping describes the outcome; acceptance is observed during decoding, so the comparison does not provide a rule for selecting fast prompts in advance.
+
+Across all 24 questions, $K=16$ yielded $0.966\times$ (95\% interval $0.876$--$1.063$). The evidence supports repeatable improvement on particular unseen inputs, while leaving the mean workload benefit unresolved. Exact token agreement occurred on 42/48 paired requests. Restricting to those pairs gives $1.031\times$; this conditional estimate excludes the six mismatches and should not be substituted for the full-workload result.

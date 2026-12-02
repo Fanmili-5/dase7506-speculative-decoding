@@ -6,7 +6,7 @@
 
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{speedup.pdf}
-\caption{Paired wall-time speedup on the A100. The vertical line at one marks equal latency. Bars are 95\% prompt-bootstrap intervals. The four-prompt copy control below the dashed line is separate from Spec-Bench and includes $K=4,8$ only.}
+\caption{Paired wall-time speedup on the A100. The vertical line at one marks equal latency. Bars are 95\% prompt-bootstrap intervals. The first five rows refer to Spec-Bench. The middle pair reports independent test sets and the last row the copy control; these use $K=4,8$ only.}
 \label{fig:speed}
 \end{figure}
 
@@ -14,13 +14,14 @@
 
 \paragraph{Output fidelity.} Exact agreement with the paired target-only token sequence was 114/128 at $K=2$, 112/128 at $K=4$, and 106/128 at $K=8$. Within each configuration, all 64 prompt/cap combinations produced identical sequences across the two timing passes. The two models' seven serialized GGUF tokenizer fields matched byte for byte, including vocabulary and merges. At $K=4$, the 16 nonmatching paired observations had a median common prefix of 53.5 token IDs and median normalized token edit similarity of 0.813. We cannot determine from these measurements whether these changes affect human judgments. Possible contributors include numerical differences between single-token and block verification or implementation behavior around the recurrent state. Isolating the cause would require logit- and state-level instrumentation. On the 112 exactly matching $K=4$ pairs, the speedup remained $0.436\times$.
 
-\balance
+\input{transfer.tex}
 \section{A high-agreement control}
 After the pilot showed a slowdown, we added a separate diagnostic with four constructed copy prompts. Each asks for 40 repeats of a short line of words, numerals or compass directions. We time the target alone and drafts of length 4 and 8, with a 128-token cap and two reversed-order passes (24 requests). These prompts are intentionally easy for the two models to agree on.
 
 All proposed tokens were accepted in both assisted settings. All outputs matched their paired baseline and reached the cap. The target alone took 10.521\,s across eight requests, $K=4$ took 13.058\,s ($0.806\times$), and $K=8$ took 10.249\,s ($1.026\times$). Seven of eight $K=8$ requests finished sooner. At full agreement, the longer draft allowed enough tokens per verification to recover the cost of drafting on these prompts. The total saving was only 0.272\,s. Four deliberately repetitive prompts and two timing passes provide limited evidence about this small margin. The control illustrates a possible crossover and is excluded from the 32-prompt workload estimate.
 
+\balance
 \section{Limitations and conclusion}
-The experiment covers one dense target/draft pair, one PCIe A100, one pinned llama.cpp implementation and one active request. Changing the target size, serving engine, precision, concurrency or sampling policy can change the cost of verification and the rate of acceptance. Two tasks and selected length extremes give coverage of distinct workloads but do not estimate the traffic mix of a production service. Our end-to-end latency starts with a tokenized request on the local host. Device memory is sampled every 500\,ms and can miss shorter allocation peaks. The bootstrap does not account for variation across accelerators. We measured request times and accepted tokens, without a kernel-by-kernel attribution of the slowdown.
+The experiment covers one dense target/draft pair, one PCIe A100, one pinned llama.cpp implementation and one active request. Changing the target size, serving engine, precision, concurrency or sampling policy can change the cost of verification and the rate of acceptance. The four natural tasks cover several input and output patterns. The chosen prompts, length extremes and fixed output caps do not estimate the traffic mix of a production service. Our end-to-end latency starts with a tokenized request on the local host. Device memory is sampled every 500\,ms and can miss shorter allocation peaks. The bootstrap does not account for variation across accelerators. We measured request times and accepted tokens, without a kernel-by-kernel attribution of the slowdown.
 
-For this model pair, the 4B target alone delivered lower latency on every timed translation and summarization comparison. A narrow positive result appeared on repetitive copying with an eight-token draft. Together these observations give a concrete answer for this machine: a smaller model can help, but even perfect acceptance at a four-token draft length was insufficient to pay its cost.
+For this model pair, the 4B target alone delivered lower latency on every timed translation and summarization comparison. The eight-token draft yielded a small gain on repetitive copying, and some Python repair prompts finished sooner with token-for-token matching output on both passes. Workload choice and draft length therefore determine whether the extra model is worth running. We would keep the target-only configuration as the default for the translation, summarization and arithmetic workloads tested here.
