@@ -1,0 +1,29 @@
+{
+  "llama": {
+    "pass_ratios": [
+      0.9847502626050816,
+      1.2585107721137834
+    ],
+    "triggered": true,
+    "additional_requests": 128,
+    "ratio": 1.2648481751634295,
+    "ci": [
+      1.2084027018709198,
+      1.3269215201109295
+    ],
+    "repeat_speed": [
+      1.2633438520075817,
+      1.2663575682189208
+    ],
+    "exact_pairs": 54,
+    "speed_identical_tokens": 1.2512897380999157,
+    "same_output_as_primary": 128
+  },
+  "qwen": {
+    "pass_ratios": [
+      0.7437379499681781,
+      0.718063444078029
+    ],
+    "triggered": false
+  }
+}

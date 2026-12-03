@@ -15,10 +15,16 @@ import hashlib, heapq, itertools, math, operator, re, statistics, string, typing
 import calendar, cmath, enum, sysconfig, unicodedata
 from collections import abc
 
+extended = sys.argv[1:] == ["evalplus"]
+if extended:
+    import numpy as np
+    # Load numerical comparison code before dropping filesystem access.
+    np.allclose([1.], [1.00001])
 source, entry_point, tests, prompt = json.load(sys.stdin)
 random.seed(7506)
-resource.setrlimit(resource.RLIMIT_CPU, (2, 3))
-resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
+resource.setrlimit(resource.RLIMIT_CPU, (12, 13) if extended else (2, 3))
+memory_limit = (768 if extended else 256) << 20
+resource.setrlimit(resource.RLIMIT_AS, (memory_limit, memory_limit))
 resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
 # Unlisted system calls return EPERM. No file open,

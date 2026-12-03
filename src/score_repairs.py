@@ -61,12 +61,15 @@ def problem_set(source):
     return {r["task_id"]: r for r in read_rows(source)}
 
 
-def score(code, task, worker):
+def score(code, task, worker, *, extended=False):
     payload = json.dumps([code, task["entry_point"], task["test"], task["prompt"]])
+    command = ([sys.executable, "-I", "-c", worker, "evalplus"] if extended
+               else [sys.executable, "-I", "-S", "-c", worker])
+    env = {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"} if extended else {}
     try:
-        result = subprocess.run([sys.executable, "-I", "-S", "-c", worker], input=payload,
+        result = subprocess.run(command, input=payload,
                                 text=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-                                env={}, cwd="/", timeout=5)
+                                env=env, cwd="/", timeout=18 if extended else 5)
     except subprocess.TimeoutExpired:
         return "timeout"
     if result.returncode == -signal.SIGXCPU:

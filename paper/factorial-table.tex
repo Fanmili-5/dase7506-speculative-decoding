@@ -1,0 +1,16 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{All four decoders on the same 32 new repairs. Time sums both passes (64 requests). Pass counts give official tests passed in the first pass, out of 32.}
+\label{tab:factorial}\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{Delivery time (s)} & \multicolumn{2}{c}{Tests passed} \\
+Decoder & Full & Restore & Full & Restore \\ \midrule
+\multicolumn{5}{l}{Llama 1B $\to$ 8B} \\
+Target only & 248.8 & 235.7 & 15 & 15 \\
+Neural & 174.9 & 191.2 & 15 & 15 \\
+Lookup & 150.3 & 136.5 & 15 & 15 \\
+Lookup + neural & 136.1 & 112.8 & 15 & 15 \\
+\multicolumn{5}{l}{Qwen 0.8B $\to$ 9B} \\
+Target only & 195.0 & 191.9 & 27 & 25 \\
+Neural & 165.6 & 155.8 & 27 & 25 \\
+Lookup & 86.0 & 78.2 & 27 & 26 \\
+Lookup + neural & 117.7 & 108.8 & 27 & 25 \\
+\bottomrule\end{tabular}\end{table}

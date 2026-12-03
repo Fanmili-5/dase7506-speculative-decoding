@@ -1,0 +1,2440 @@
+{
+  "bootstrap_draws": 10000,
+  "cells": {
+    "llama/full/hybrid": {
+      "acceptance": 0.5698609072482002,
+      "cap_hits": [
+        1,
+        1
+      ],
+      "clean": [
+        29,
+        29
+      ],
+      "doc": [
+        29,
+        29
+      ],
+      "fn": [
+        15,
+        15
+      ],
+      "joint": [
+        14,
+        14
+      ],
+      "joint_per_s": 0.20574671776297015,
+      "median_post_ms": 0.028914306312799454,
+      "normalized_joint": [
+        15,
+        15
+      ],
+      "raw_doc": [
+        29,
+        29
+      ],
+      "raw_fn": [
+        15,
+        15
+      ],
+      "raw_joint": [
+        14,
+        14
+      ],
+      "seconds": 136.08965578861535,
+      "tokens": 18858
+    },
+    "llama/full/lookup": {
+      "acceptance": 0.708992868324926,
+      "cap_hits": [
+        1,
+        1
+      ],
+      "clean": [
+        29,
+        29
+      ],
+      "doc": [
+        29,
+        29
+      ],
+      "fn": [
+        15,
+        15
+      ],
+      "joint": [
+        14,
+        14
+      ],
+      "joint_per_s": 0.18635604975880285,
+      "median_post_ms": 0.02653989940881729,
+      "normalized_joint": [
+        15,
+        15
+      ],
+      "raw_doc": [
+        29,
+        29
+      ],
+      "raw_fn": [
+        15,
+        15
+      ],
+      "raw_joint": [
+        14,
+        14
+      ],
+      "seconds": 150.25001890864223,
+      "tokens": 18926
+    },
+    "llama/full/neural": {
+      "acceptance": 0.6096474083339848,
+      "cap_hits": [
+        1,
+        1
+      ],
+      "clean": [
+        29,
+        29
+      ],
+      "doc": [
+        29,
+        29
+      ],
+      "fn": [
+        15,
+        15
+      ],
+      "joint": [
+        14,
+        14
+      ],
+      "joint_per_s": 0.16009124267833585,
+      "median_post_ms": 0.02709822729229927,
+      "normalized_joint": [
+        15,
+        15
+      ],
+      "raw_doc": [
+        29,
+        29
+      ],
+      "raw_fn": [
+        15,
+        15
+      ],
+      "raw_joint": [
+        14,
+        14
+      ],
+      "seconds": 174.90026019886136,
+      "tokens": 18856
+    },
+    "llama/full/ordinary": {
+      "acceptance": null,
+      "cap_hits": [
+        1,
+        1
+      ],
+      "clean": [
+        29,
+        29
+      ],
+      "doc": [
+        29,
+        29
+      ],
+      "fn": [
+        15,
+        15
+      ],
+      "joint": [
+        14,
+        14
+      ],
+      "joint_per_s": 0.11254309361144621,
+      "median_post_ms": 0.026818830519914627,
+      "normalized_joint": [
+        15,
+        15
+      ],
+      "raw_doc": [
+        29,
+        29
+      ],
+      "raw_fn": [
+        15,
+        15
+      ],
+      "raw_joint": [
+        14,
+        14
+      ],
+      "seconds": 248.79358742944896,
+      "tokens": 18900
+    },
+    "llama/restore/hybrid": {
+      "acceptance": 0.5837004405286343,
+      "cap_hits": [
+        1,
+        1
+      ],
+      "clean": [
+        32,
+        32
+      ],
+      "doc": [
+        32,
+        32
+      ],
+      "fn": [
+        15,
+        15
+      ],
+      "joint": [
+        15,
+        15
+      ],
+      "joint_per_s": 0.2658398748506066,
+      "median_post_ms": 0.35758689045906067,
+      "normalized_joint": [
+        15,
+        15
+      ],
+      "raw_doc": [
+        30,
+        30
+      ],
+      "raw_fn": [
+        15,
+        15
+      ],
+      "raw_joint": [
+        14,
+        14
+      ],
+      "seconds": 112.8498876132071,
+      "tokens": 17666
+    },
+    "llama/restore/lookup": {
+      "acceptance": 0.6954662104362703,
+      "cap_hits": [
+        2,
+        2
+      ],
+      "clean": [
+        32,
+        32
+      ],
+      "doc": [
+        32,
+        32
+      ],
+      "fn": [
+        15,
+        15
+      ],
+      "joint": [
+        15,
+        15
+      ],
+      "joint_per_s": 0.21971046285725232,
+      "median_post_ms": 0.2708439715206623,
+      "normalized_joint": [
+        15,
+        15
+      ],
+      "raw_doc": [
+        30,
+        30
+      ],
+      "raw_fn": [
+        15,
+        15
+      ],
+      "raw_joint": [
+        14,
+        14
+      ],
+      "seconds": 136.54333803616464,
+      "tokens": 17774
+    },
+    "llama/restore/neural": {
+      "acceptance": 0.6257955027577429,
+      "cap_hits": [
+        2,
+        2
+      ],
+      "clean": [
+        32,
+        32
+      ],
+      "doc": [
+        32,
+        32
+      ],
+      "fn": [
+        15,
+        15
+      ],
+      "joint": [
+        15,
+        15
+      ],
+      "joint_per_s": 0.15690279023061968,
+      "median_post_ms": 0.2876068465411663,
+      "normalized_joint": [
+        15,
+        15
+      ],
+      "raw_doc": [
+        30,
+        30
+      ],
+      "raw_fn": [
+        15,
+        15
+      ],
+      "raw_joint": [
+        14,
+        14
+      ],
+      "seconds": 191.20118868444115,
+      "tokens": 17760
+    },
+    "llama/restore/ordinary": {
+      "acceptance": null,
+      "cap_hits": [
+        2,
+        2
+      ],
+      "clean": [
+        32,
+        32
+      ],
+      "doc": [
+        32,
+        32
+      ],
+      "fn": [
+        15,
+        15
+      ],
+      "joint": [
+        15,
+        15
+      ],
+      "joint_per_s": 0.1272998119955136,
+      "median_post_ms": 0.25352369993925095,
+      "normalized_joint": [
+        15,
+        15
+      ],
+      "raw_doc": [
+        30,
+        30
+      ],
+      "raw_fn": [
+        15,
+        15
+      ],
+      "raw_joint": [
+        14,
+        14
+      ],
+      "seconds": 235.6641343748197,
+      "tokens": 17826
+    },
+    "qwen/full/hybrid": {
+      "acceptance": 0.6016029217814751,
+      "cap_hits": [
+        1,
+        1
+      ],
+      "clean": [
+        31,
+        31
+      ],
+      "doc": [
+        28,
+        28
+      ],
+      "fn": [
+        27,
+        27
+      ],
+      "joint": [
+        23,
+        23
+      ],
+      "joint_per_s": 0.39074604300495186,
+      "median_post_ms": 0.02514338120818138,
+      "normalized_joint": [
+        27,
+        27
+      ],
+      "raw_doc": [
+        28,
+        28
+      ],
+      "raw_fn": [
+        27,
+        27
+      ],
+      "raw_joint": [
+        23,
+        23
+      ],
+      "seconds": 117.72352100163698,
+      "tokens": 13196
+    },
+    "qwen/full/lookup": {
+      "acceptance": 0.726643014022639,
+      "cap_hits": [
+        1,
+        1
+      ],
+      "clean": [
+        31,
+        31
+      ],
+      "doc": [
+        28,
+        28
+      ],
+      "fn": [
+        27,
+        27
+      ],
+      "joint": [
+        23,
+        23
+      ],
+      "joint_per_s": 0.5347252961999092,
+      "median_post_ms": 0.026818830519914627,
+      "normalized_joint": [
+        27,
+        27
+      ],
+      "raw_doc": [
+        28,
+        28
+      ],
+      "raw_fn": [
+        27,
+        27
+      ],
+      "raw_joint": [
+        23,
+        23
+      ],
+      "seconds": 86.02547948807478,
+      "tokens": 13196
+    },
+    "qwen/full/neural": {
+      "acceptance": 0.6454748603351955,
+      "cap_hits": [
+        1,
+        1
+      ],
+      "clean": [
+        31,
+        31
+      ],
+      "doc": [
+        28,
+        28
+      ],
+      "fn": [
+        27,
+        27
+      ],
+      "joint": [
+        23,
+        23
+      ],
+      "joint_per_s": 0.2777809663185014,
+      "median_post_ms": 0.026679132133722305,
+      "normalized_joint": [
+        27,
+        27
+      ],
+      "raw_doc": [
+        28,
+        28
+      ],
+      "raw_fn": [
+        27,
+        27
+      ],
+      "raw_joint": [
+        23,
+        23
+      ],
+      "seconds": 165.59809914138168,
+      "tokens": 13196
+    },
+    "qwen/full/ordinary": {
+      "acceptance": null,
+      "cap_hits": [
+        1,
+        1
+      ],
+      "clean": [
+        31,
+        31
+      ],
+      "doc": [
+        28,
+        28
+      ],
+      "fn": [
+        27,
+        27
+      ],
+      "joint": [
+        23,
+        23
+      ],
+      "joint_per_s": 0.235930830079582,
+      "median_post_ms": 0.027237925678491592,
+      "normalized_joint": [
+        27,
+        27
+      ],
+      "raw_doc": [
+        28,
+        28
+      ],
+      "raw_fn": [
+        27,
+        27
+      ],
+      "raw_joint": [
+        23,
+        23
+      ],
+      "seconds": 194.97239925991744,
+      "tokens": 13196
+    },
+    "qwen/restore/hybrid": {
+      "acceptance": 0.6204697629928791,
+      "cap_hits": [
+        1,
+        1
+      ],
+      "clean": [
+        32,
+        32
+      ],
+      "doc": [
+        32,
+        32
+      ],
+      "fn": [
+        25,
+        25
+      ],
+      "joint": [
+        25,
+        25
+      ],
+      "joint_per_s": 0.4596365177543167,
+      "median_post_ms": 0.2466789446771145,
+      "normalized_joint": [
+        25,
+        25
+      ],
+      "raw_doc": [
+        30,
+        30
+      ],
+      "raw_fn": [
+        25,
+        25
+      ],
+      "raw_joint": [
+        23,
+        23
+      ],
+      "seconds": 108.78160909470171,
+      "tokens": 12914
+    },
+    "qwen/restore/lookup": {
+      "acceptance": 0.6876296887470071,
+      "cap_hits": [
+        0,
+        0
+      ],
+      "clean": [
+        32,
+        32
+      ],
+      "doc": [
+        32,
+        32
+      ],
+      "fn": [
+        26,
+        26
+      ],
+      "joint": [
+        26,
+        26
+      ],
+      "joint_per_s": 0.6649465763313992,
+      "median_post_ms": 0.2676313742995262,
+      "normalized_joint": [
+        26,
+        26
+      ],
+      "raw_doc": [
+        30,
+        30
+      ],
+      "raw_fn": [
+        26,
+        26
+      ],
+      "raw_joint": [
+        24,
+        24
+      ],
+      "seconds": 78.2017711661756,
+      "tokens": 12632
+    },
+    "qwen/restore/neural": {
+      "acceptance": 0.676844481406677,
+      "cap_hits": [
+        1,
+        1
+      ],
+      "clean": [
+        32,
+        32
+      ],
+      "doc": [
+        32,
+        32
+      ],
+      "fn": [
+        25,
+        25
+      ],
+      "joint": [
+        25,
+        25
+      ],
+      "joint_per_s": 0.32096930763600184,
+      "median_post_ms": 0.2454225905239582,
+      "normalized_joint": [
+        25,
+        25
+      ],
+      "raw_doc": [
+        30,
+        30
+      ],
+      "raw_fn": [
+        25,
+        25
+      ],
+      "raw_joint": [
+        23,
+        23
+      ],
+      "seconds": 155.7781345769763,
+      "tokens": 12914
+    },
+    "qwen/restore/ordinary": {
+      "acceptance": null,
+      "cap_hits": [
+        1,
+        1
+      ],
+      "clean": [
+        32,
+        32
+      ],
+      "doc": [
+        32,
+        32
+      ],
+      "fn": [
+        25,
+        25
+      ],
+      "joint": [
+        25,
+        25
+      ],
+      "joint_per_s": 0.2605407823730824,
+      "median_post_ms": 0.2902597188949585,
+      "normalized_joint": [
+        25,
+        25
+      ],
+      "raw_doc": [
+        30,
+        30
+      ],
+      "raw_fn": [
+        25,
+        25
+      ],
+      "raw_joint": [
+        23,
+        23
+      ],
+      "seconds": 191.9085355643183,
+      "tokens": 12914
+    }
+  },
+  "contrasts": {
+    "llama/format/hybrid": {
+      "both_passes_faster": 21,
+      "ci": [
+        0.9556473882595535,
+        1.5881565646968063
+      ],
+      "documented_fixes_per_s_ratio": 1.2920734665467013,
+      "holm_p": 0.39084,
+      "leave_one_problem_out": [
+        1.0633222796376196,
+        1.262610422221406
+      ],
+      "median_problem_ratio": 1.1303901294567875,
+      "p": 0.19542,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        -0.09375,
+        0.09375
+      ],
+      "pass_gained": [
+        [
+          "Python/94"
+        ],
+        [
+          "Python/94"
+        ]
+      ],
+      "pass_lost": [
+        [
+          "Python/73"
+        ],
+        [
+          "Python/73"
+        ]
+      ],
+      "ratio": 1.205935235443588,
+      "speed_both_pass": 1.2031783897498107,
+      "speed_by_pass": [
+        1.2855816468429453,
+        1.1163885487471987
+      ]
+    },
+    "llama/format/lookup": {
+      "both_passes_faster": 24,
+      "ci": [
+        0.9432662092259342,
+        1.265248308078809
+      ],
+      "documented_fixes_per_s_ratio": 1.178982185668882,
+      "leave_one_problem_out": [
+        1.0712775397507592,
+        1.1731927644151035
+      ],
+      "median_problem_ratio": 1.1163076634134261,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        -0.09375,
+        0.09375
+      ],
+      "pass_gained": [
+        [
+          "Python/94"
+        ],
+        [
+          "Python/94"
+        ]
+      ],
+      "pass_lost": [
+        [
+          "Python/73"
+        ],
+        [
+          "Python/73"
+        ]
+      ],
+      "ratio": 1.1003833732909567,
+      "speed_both_pass": 1.239706336900906,
+      "speed_by_pass": [
+        1.0914099990944508,
+        1.1096256958772714
+      ]
+    },
+    "llama/format/neural": {
+      "both_passes_faster": 20,
+      "ci": [
+        0.6555881547596297,
+        1.270533685555461
+      ],
+      "documented_fixes_per_s_ratio": 0.9800835299022409,
+      "leave_one_problem_out": [
+        0.8618655987345868,
+        1.039483518882335
+      ],
+      "median_problem_ratio": 1.0944989547340271,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        -0.09375,
+        0.09375
+      ],
+      "pass_gained": [
+        [
+          "Python/94"
+        ],
+        [
+          "Python/94"
+        ]
+      ],
+      "pass_lost": [
+        [
+          "Python/73"
+        ],
+        [
+          "Python/73"
+        ]
+      ],
+      "ratio": 0.9147446279087581,
+      "speed_both_pass": 0.8908681165402008,
+      "speed_by_pass": [
+        0.8176872494975618,
+        1.078205721604453
+      ]
+    },
+    "llama/format/ordinary": {
+      "both_passes_faster": 23,
+      "ci": [
+        0.9616823530707767,
+        1.1649019044331734
+      ],
+      "documented_fixes_per_s_ratio": 1.1311206037663653,
+      "leave_one_problem_out": [
+        1.0214618190872569,
+        1.089525356908935
+      ],
+      "median_problem_ratio": 1.0598418701287908,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        -0.09375,
+        0.09375
+      ],
+      "pass_gained": [
+        [
+          "Python/94"
+        ],
+        [
+          "Python/94"
+        ]
+      ],
+      "pass_lost": [
+        [
+          "Python/73"
+        ],
+        [
+          "Python/73"
+        ]
+      ],
+      "ratio": 1.0557125635152742,
+      "speed_both_pass": 1.1879766369965694,
+      "speed_by_pass": [
+        1.0538765985385603,
+        1.0575589807308663
+      ]
+    },
+    "llama/full/lookup-to-hybrid": {
+      "both_passes_faster": 29,
+      "ci": [
+        0.8569285936871609,
+        1.3026365768104635
+      ],
+      "documented_fixes_per_s_ratio": 1.1040517226527622,
+      "holm_p": 0.58368,
+      "identical_per_pass": [
+        27,
+        27
+      ],
+      "leave_one_problem_out": [
+        1.079551198038744,
+        1.2561896948985658
+      ],
+      "median_problem_ratio": 1.2509409714901942,
+      "p": 0.58368,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.1040517226527622,
+      "speed_both_pass": 1.2482329667116168,
+      "speed_by_pass": [
+        0.9847502626050816,
+        1.2585107721137834
+      ],
+      "speed_identical_tokens": 1.0671956416335653
+    },
+    "llama/full/lookup-to-neural": {
+      "both_passes_faster": 9,
+      "ci": [
+        0.73678368082124,
+        0.9813270750487296
+      ],
+      "documented_fixes_per_s_ratio": 0.859061151411714,
+      "identical_per_pass": [
+        27,
+        27
+      ],
+      "leave_one_problem_out": [
+        0.8358777746833518,
+        0.9083774423667643
+      ],
+      "median_problem_ratio": 0.8968220155077598,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 0.8590611514117141,
+      "speed_both_pass": 0.8921538457290114,
+      "speed_by_pass": [
+        0.7707971261115246,
+        0.9717952163791328
+      ],
+      "speed_identical_tokens": 0.8329459526329736
+    },
+    "llama/full/neural-to-hybrid": {
+      "both_passes_faster": 31,
+      "ci": [
+        0.998496598387653,
+        1.6266725996004279
+      ],
+      "documented_fixes_per_s_ratio": 1.2851840882787562,
+      "identical_per_pass": [
+        26,
+        26
+      ],
+      "leave_one_problem_out": [
+        1.2056508751532278,
+        1.4463317007778556
+      ],
+      "median_problem_ratio": 1.288198170851845,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.2851840882787562,
+      "speed_both_pass": 1.3991230018087748,
+      "speed_by_pass": [
+        1.2775738637907177,
+        1.2950370107839595
+      ],
+      "speed_identical_tokens": 1.275144501487314
+    },
+    "llama/full/ordinary-to-hybrid": {
+      "both_passes_faster": 31,
+      "ci": [
+        1.4677819892009354,
+        2.159147509043953
+      ],
+      "documented_fixes_per_s_ratio": 1.8281594290744168,
+      "identical_per_pass": [
+        28,
+        28
+      ],
+      "leave_one_problem_out": [
+        1.7858677461038455,
+        2.045013126450652
+      ],
+      "median_problem_ratio": 1.9977040964426966,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.828159429074417,
+      "speed_both_pass": 2.003455059698537,
+      "speed_by_pass": [
+        1.6218719379611055,
+        2.0952388913067015
+      ],
+      "speed_identical_tokens": 1.7876305320294004
+    },
+    "llama/full/ordinary-to-lookup": {
+      "both_passes_faster": 32,
+      "ci": [
+        1.523201736591731,
+        1.8057834451927153
+      ],
+      "documented_fixes_per_s_ratio": 1.6558639342383377,
+      "identical_per_pass": [
+        31,
+        31
+      ],
+      "leave_one_problem_out": [
+        1.6244318127284614,
+        1.6847547312674858
+      ],
+      "median_problem_ratio": 1.596628386964876,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.6558639342383377,
+      "speed_both_pass": 1.605032965101459,
+      "speed_by_pass": [
+        1.6469880735756974,
+        1.6648557467549976
+      ],
+      "speed_identical_tokens": 1.6579662755264042
+    },
+    "llama/full/ordinary-to-neural": {
+      "both_passes_faster": 29,
+      "ci": [
+        1.2378299055128763,
+        1.5856487179279761
+      ],
+      "documented_fixes_per_s_ratio": 1.4224883779279172,
+      "identical_per_pass": [
+        28,
+        28
+      ],
+      "leave_one_problem_out": [
+        1.403299070497671,
+        1.5021112533259817
+      ],
+      "median_problem_ratio": 1.5287631554022345,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.4224883779279172,
+      "speed_both_pass": 1.4319363323371046,
+      "speed_by_pass": [
+        1.2694936738521039,
+        1.6178988506578158
+      ],
+      "speed_identical_tokens": 1.4004426169376665
+    },
+    "llama/restore/lookup-to-hybrid": {
+      "both_passes_faster": 29,
+      "ci": [
+        1.053869996534672,
+        1.3481815322479136
+      ],
+      "documented_fixes_per_s_ratio": 1.2099554631739362,
+      "identical_per_pass": [
+        30,
+        30
+      ],
+      "leave_one_problem_out": [
+        1.174351073955221,
+        1.2693905095325086
+      ],
+      "median_problem_ratio": 1.1973699735922372,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.2099554631739362,
+      "speed_both_pass": 1.2411439267665625,
+      "speed_by_pass": [
+        1.1599461846411998,
+        1.2661810371577946
+      ],
+      "speed_identical_tokens": 1.1833513263771223
+    },
+    "llama/restore/lookup-to-neural": {
+      "both_passes_faster": 8,
+      "ci": [
+        0.5265682149908227,
+        0.9414512453053906
+      ],
+      "documented_fixes_per_s_ratio": 0.7141343575092312,
+      "identical_per_pass": [
+        27,
+        27
+      ],
+      "leave_one_problem_out": [
+        0.6872669122944295,
+        0.8057985436143102
+      ],
+      "median_problem_ratio": 0.8431217370032176,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 0.714134357509231,
+      "speed_both_pass": 0.6647878715494682,
+      "speed_by_pass": [
+        0.5774832395650555,
+        0.944278026744352
+      ],
+      "speed_identical_tokens": 0.6787689719721489
+    },
+    "llama/restore/neural-to-hybrid": {
+      "both_passes_faster": 31,
+      "ci": [
+        1.2538328657402933,
+        2.3086151857501487
+      ],
+      "documented_fixes_per_s_ratio": 1.6942966690386352,
+      "identical_per_pass": [
+        27,
+        27
+      ],
+      "leave_one_problem_out": [
+        1.4993780793378162,
+        1.7727240285415096
+      ],
+      "median_problem_ratio": 1.3374109180554752,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.6942966690386354,
+      "speed_both_pass": 1.8669773921623156,
+      "speed_by_pass": [
+        2.0086231169494018,
+        1.3408985503171014
+      ],
+      "speed_identical_tokens": 1.6912952533996917
+    },
+    "llama/restore/ordinary-to-hybrid": {
+      "both_passes_faster": 31,
+      "ci": [
+        1.8345364443491472,
+        2.374533601610369
+      ],
+      "documented_fixes_per_s_ratio": 2.088297466299287,
+      "identical_per_pass": [
+        31,
+        31
+      ],
+      "leave_one_problem_out": [
+        2.026081514913205,
+        2.168583740151857
+      ],
+      "median_problem_ratio": 2.151179422596818,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 2.088297466299287,
+      "speed_both_pass": 2.12615737147603,
+      "speed_by_pass": [
+        1.978456301111337,
+        2.211792200495573
+      ],
+      "speed_identical_tokens": 2.0842521762229667
+    },
+    "llama/restore/ordinary-to-lookup": {
+      "both_passes_faster": 32,
+      "ci": [
+        1.5377325566167717,
+        1.9709200708140655
+      ],
+      "documented_fixes_per_s_ratio": 1.7259292014115113,
+      "identical_per_pass": [
+        31,
+        31
+      ],
+      "leave_one_problem_out": [
+        1.6718753822548358,
+        1.774811827951239
+      ],
+      "median_problem_ratio": 1.7990311395218894,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.7259292014115115,
+      "speed_both_pass": 1.7130627041902475,
+      "speed_by_pass": [
+        1.7056449060378802,
+        1.746821454110858
+      ],
+      "speed_identical_tokens": 1.723191722320293
+    },
+    "llama/restore/ordinary-to-neural": {
+      "both_passes_faster": 29,
+      "ci": [
+        0.9323448172450869,
+        1.5992828442493232
+      ],
+      "documented_fixes_per_s_ratio": 1.23254534135643,
+      "identical_per_pass": [
+        28,
+        28
+      ],
+      "leave_one_problem_out": [
+        1.2040147574358928,
+        1.4000207402927278
+      ],
+      "median_problem_ratio": 1.5882044382052642,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.23254534135643,
+      "speed_both_pass": 1.1388233089494109,
+      "speed_by_pass": [
+        0.9849813458863899,
+        1.6494851157625006
+      ],
+      "speed_identical_tokens": 1.1880956093403519
+    },
+    "qwen/format/hybrid": {
+      "both_passes_faster": 18,
+      "ci": [
+        0.9933406677229921,
+        1.223181935985234
+      ],
+      "documented_fixes_per_s_ratio": 1.1763049837167303,
+      "holm_p": 0.30762,
+      "leave_one_problem_out": [
+        1.0546369603706227,
+        1.1239206373741084
+      ],
+      "median_problem_ratio": 1.0154337534987739,
+      "p": 0.10254,
+      "pass_delta": -0.0625,
+      "pass_delta_ci": [
+        -0.15625,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [
+          "Python/114",
+          "Python/37"
+        ],
+        [
+          "Python/114",
+          "Python/37"
+        ]
+      ],
+      "ratio": 1.0822005850193919,
+      "speed_both_pass": 1.1213494976943954,
+      "speed_by_pass": [
+        1.0761625468118148,
+        1.0881564813277214
+      ]
+    },
+    "qwen/format/lookup": {
+      "both_passes_faster": 16,
+      "ci": [
+        0.9900459268366495,
+        1.230808393384795
+      ],
+      "documented_fixes_per_s_ratio": 1.2435293057143986,
+      "leave_one_problem_out": [
+        1.0441948370958367,
+        1.1208273025337578
+      ],
+      "median_problem_ratio": 1.004785640140848,
+      "pass_delta": -0.03125,
+      "pass_delta_ci": [
+        -0.15625,
+        0.0625
+      ],
+      "pass_gained": [
+        [
+          "Python/132"
+        ],
+        [
+          "Python/132"
+        ]
+      ],
+      "pass_lost": [
+        [
+          "Python/114",
+          "Python/37"
+        ],
+        [
+          "Python/114",
+          "Python/37"
+        ]
+      ],
+      "ratio": 1.100045155055045,
+      "speed_both_pass": 1.0561234211523702,
+      "speed_by_pass": [
+        1.097542479631457,
+        1.1025854864653093
+      ]
+    },
+    "qwen/format/neural": {
+      "both_passes_faster": 15,
+      "ci": [
+        1.0115473810964657,
+        1.1340871289756662
+      ],
+      "documented_fixes_per_s_ratio": 1.1554762440705928,
+      "leave_one_problem_out": [
+        1.0441055851782957,
+        1.07413720111523
+      ],
+      "median_problem_ratio": 1.0030013049918192,
+      "pass_delta": -0.0625,
+      "pass_delta_ci": [
+        -0.15625,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [
+          "Python/114",
+          "Python/37"
+        ],
+        [
+          "Python/114",
+          "Python/37"
+        ]
+      ],
+      "ratio": 1.0630381445449453,
+      "speed_both_pass": 1.0684132267800286,
+      "speed_by_pass": [
+        1.06176252841589,
+        1.0643166219286446
+      ]
+    },
+    "qwen/format/ordinary": {
+      "both_passes_faster": 14,
+      "ci": [
+        0.9921350824918123,
+        1.0434872938516406
+      ],
+      "documented_fixes_per_s_ratio": 1.1043100313986063,
+      "leave_one_problem_out": [
+        1.0090343176245222,
+        1.019608751695055
+      ],
+      "median_problem_ratio": 1.0013678437946623,
+      "pass_delta": -0.0625,
+      "pass_delta_ci": [
+        -0.15625,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [
+          "Python/114",
+          "Python/37"
+        ],
+        [
+          "Python/114",
+          "Python/37"
+        ]
+      ],
+      "ratio": 1.0159652288867176,
+      "speed_both_pass": 1.0166736833632202,
+      "speed_by_pass": [
+        1.0113467060274741,
+        1.020689478154759
+      ]
+    },
+    "qwen/full/lookup-to-hybrid": {
+      "both_passes_faster": 5,
+      "ci": [
+        0.6319575459812898,
+        0.8492628107664681
+      ],
+      "documented_fixes_per_s_ratio": 0.7307416458167146,
+      "holm_p": 8e-05,
+      "identical_per_pass": [
+        32,
+        32
+      ],
+      "leave_one_problem_out": [
+        0.7149126568829709,
+        0.8001127636505536
+      ],
+      "median_problem_ratio": 0.8364313137123064,
+      "p": 2e-05,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 0.7307416458167146,
+      "speed_both_pass": 0.8012211328352946,
+      "speed_by_pass": [
+        0.7437379499681781,
+        0.718063444078029
+      ],
+      "speed_identical_tokens": 0.7307416458167146
+    },
+    "qwen/full/lookup-to-neural": {
+      "both_passes_faster": 0,
+      "ci": [
+        0.4720577953127664,
+        0.5772575088999803
+      ],
+      "documented_fixes_per_s_ratio": 0.5194834960915182,
+      "identical_per_pass": [
+        31,
+        31
+      ],
+      "leave_one_problem_out": [
+        0.5095651766442997,
+        0.5439471713248966
+      ],
+      "median_problem_ratio": 0.5379920087683945,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 0.5194834960915181,
+      "speed_both_pass": 0.552832334735127,
+      "speed_by_pass": [
+        0.522214107790359,
+        0.5167533270113944
+      ],
+      "speed_identical_tokens": 0.5439471713248966
+    },
+    "qwen/full/neural-to-hybrid": {
+      "both_passes_faster": 32,
+      "ci": [
+        1.3018381564017087,
+        1.5651897542192972
+      ],
+      "documented_fixes_per_s_ratio": 1.4066696080138392,
+      "identical_per_pass": [
+        31,
+        31
+      ],
+      "leave_one_problem_out": [
+        1.3909552625225703,
+        1.4709383664992917
+      ],
+      "median_problem_ratio": 1.5829861831496501,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.4066696080138394,
+      "speed_both_pass": 1.4493022250935732,
+      "speed_by_pass": [
+        1.4242011827584502,
+        1.3895671426653355
+      ],
+      "speed_identical_tokens": 1.4709383664992917
+    },
+    "qwen/full/ordinary-to-hybrid": {
+      "both_passes_faster": 31,
+      "ci": [
+        1.2819661037993986,
+        2.152906130106452
+      ],
+      "documented_fixes_per_s_ratio": 1.6561889892607466,
+      "identical_per_pass": [
+        32,
+        32
+      ],
+      "leave_one_problem_out": [
+        1.6092836160364103,
+        1.9188445044965308
+      ],
+      "median_problem_ratio": 1.907620210319931,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.6561889892607466,
+      "speed_both_pass": 1.8676611061515547,
+      "speed_by_pass": [
+        1.68823382313108,
+        1.6249284967579607
+      ],
+      "speed_identical_tokens": 1.6561889892607466
+    },
+    "qwen/full/ordinary-to-lookup": {
+      "both_passes_faster": 32,
+      "ci": [
+        1.9766708046441945,
+        2.6304621127542154
+      ],
+      "documented_fixes_per_s_ratio": 2.266449433588398,
+      "identical_per_pass": [
+        32,
+        32
+      ],
+      "leave_one_problem_out": [
+        2.221268404264606,
+        2.3982175909076973
+      ],
+      "median_problem_ratio": 2.4237677514227123,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 2.2664494335883982,
+      "speed_both_pass": 2.3310182789892613,
+      "speed_by_pass": [
+        2.269930992768775,
+        2.262931653406083
+      ],
+      "speed_identical_tokens": 2.2664494335883982
+    },
+    "qwen/full/ordinary-to-neural": {
+      "both_passes_faster": 26,
+      "ci": [
+        0.9778867753643996,
+        1.3834203552714066
+      ],
+      "documented_fixes_per_s_ratio": 1.1773830754751422,
+      "identical_per_pass": [
+        31,
+        31
+      ],
+      "leave_one_problem_out": [
+        1.153470826107701,
+        1.30450367479585
+      ],
+      "median_problem_ratio": 1.2906204296764474,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.177383075475142,
+      "speed_both_pass": 1.288662277483891,
+      "speed_by_pass": [
+        1.1853899881344296,
+        1.169377460696989
+      ],
+      "speed_identical_tokens": 1.30450367479585
+    },
+    "qwen/restore/lookup-to-hybrid": {
+      "both_passes_faster": 8,
+      "ci": [
+        0.5416481882006637,
+        0.9087396531264579
+      ],
+      "documented_fixes_per_s_ratio": 0.6912382650200171,
+      "identical_per_pass": [
+        31,
+        31
+      ],
+      "leave_one_problem_out": [
+        0.7015292771253135,
+        0.8612025412751153
+      ],
+      "median_problem_ratio": 0.8840496239218625,
+      "pass_delta": -0.03125,
+      "pass_delta_ci": [
+        -0.09375,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [
+          "Python/132"
+        ],
+        [
+          "Python/132"
+        ]
+      ],
+      "ratio": 0.7188877956208177,
+      "speed_both_pass": 0.8475194886763023,
+      "speed_by_pass": [
+        0.7292500666280477,
+        0.708666493681982
+      ],
+      "speed_identical_tokens": 0.8612025412751153
+    },
+    "qwen/restore/lookup-to-neural": {
+      "both_passes_faster": 0,
+      "ci": [
+        0.41278415897570925,
+        0.5917365327079739
+      ],
+      "documented_fixes_per_s_ratio": 0.4826993912907007,
+      "identical_per_pass": [
+        31,
+        31
+      ],
+      "leave_one_problem_out": [
+        0.49403662080118416,
+        0.5595448966080705
+      ],
+      "median_problem_ratio": 0.555364735638888,
+      "pass_delta": -0.03125,
+      "pass_delta_ci": [
+        -0.09375,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [
+          "Python/132"
+        ],
+        [
+          "Python/132"
+        ]
+      ],
+      "ratio": 0.5020073669423287,
+      "speed_both_pass": 0.5574820508544678,
+      "speed_by_pass": [
+        0.5051898962927831,
+        0.4988176990596183
+      ],
+      "speed_identical_tokens": 0.5595448966080705
+    },
+    "qwen/restore/neural-to-hybrid": {
+      "both_passes_faster": 32,
+      "ci": [
+        1.287836928538487,
+        1.6412460267179922
+      ],
+      "documented_fixes_per_s_ratio": 1.432026386384494,
+      "identical_per_pass": [
+        32,
+        32
+      ],
+      "leave_one_problem_out": [
+        1.4146625045104375,
+        1.5391124939136724
+      ],
+      "median_problem_ratio": 1.5998919615926195,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.432026386384494,
+      "speed_both_pass": 1.5202632755212233,
+      "speed_by_pass": [
+        1.4435167290151234,
+        1.4206923591884872
+      ],
+      "speed_identical_tokens": 1.432026386384494
+    },
+    "qwen/restore/ordinary-to-hybrid": {
+      "both_passes_faster": 31,
+      "ci": [
+        1.3060288456614633,
+        2.3812781138000294
+      ],
+      "documented_fixes_per_s_ratio": 1.764163420282274,
+      "identical_per_pass": [
+        32,
+        32
+      ],
+      "leave_one_problem_out": [
+        1.7208776842930662,
+        2.1196895906547133
+      ],
+      "median_problem_ratio": 2.159874769382049,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.764163420282274,
+      "speed_both_pass": 2.054777717223493,
+      "speed_by_pass": [
+        1.7964304425837865,
+        1.732335360836542
+      ],
+      "speed_identical_tokens": 1.764163420282274
+    },
+    "qwen/restore/ordinary-to-lookup": {
+      "both_passes_faster": 32,
+      "ci": [
+        2.1970577957817117,
+        2.7552862412886725
+      ],
+      "documented_fixes_per_s_ratio": 2.5521784738453204,
+      "identical_per_pass": [
+        31,
+        31
+      ],
+      "leave_one_problem_out": [
+        2.409546251783753,
+        2.517216094265608
+      ],
+      "median_problem_ratio": 2.4185514053075634,
+      "pass_delta": 0.03125,
+      "pass_delta_ci": [
+        0.0,
+        0.09375
+      ],
+      "pass_gained": [
+        [
+          "Python/132"
+        ],
+        [
+          "Python/132"
+        ]
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 2.454017763312808,
+      "speed_both_pass": 2.4244607288414644,
+      "speed_by_pass": [
+        2.463394279674508,
+        2.4445001651424727
+      ],
+      "speed_identical_tokens": 2.4613136736873242
+    },
+    "qwen/restore/ordinary-to-neural": {
+      "both_passes_faster": 28,
+      "ci": [
+        1.0121042214179021,
+        1.4574824743754866
+      ],
+      "documented_fixes_per_s_ratio": 1.2319349957903656,
+      "identical_per_pass": [
+        32,
+        32
+      ],
+      "leave_one_problem_out": [
+        1.2118903995626789,
+        1.3772155050634038
+      ],
+      "median_problem_ratio": 1.4871536517282067,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.2319349957903656,
+      "speed_both_pass": 1.3515933393306572,
+      "speed_by_pass": [
+        1.2444819006769998,
+        1.2193599477272252
+      ],
+      "speed_identical_tokens": 1.2319349957903656
+    }
+  },
+  "controls": {
+    "canonical_pass": 32,
+    "original_detected": 32
+  },
+  "expanded": {
+    "llama/full/hybrid": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        14,
+        14
+      ],
+      "joint": [
+        14,
+        14
+      ],
+      "newly_failing": [
+        0,
+        0
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        15,
+        15
+      ]
+    },
+    "llama/full/lookup": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        14,
+        14
+      ],
+      "joint": [
+        14,
+        14
+      ],
+      "newly_failing": [
+        0,
+        0
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        15,
+        15
+      ]
+    },
+    "llama/full/neural": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        14,
+        14
+      ],
+      "joint": [
+        14,
+        14
+      ],
+      "newly_failing": [
+        0,
+        0
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        15,
+        15
+      ]
+    },
+    "llama/full/ordinary": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        14,
+        14
+      ],
+      "joint": [
+        14,
+        14
+      ],
+      "newly_failing": [
+        0,
+        0
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        15,
+        15
+      ]
+    },
+    "llama/restore/hybrid": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        14,
+        14
+      ],
+      "joint": [
+        15,
+        15
+      ],
+      "newly_failing": [
+        0,
+        0
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        15,
+        15
+      ]
+    },
+    "llama/restore/lookup": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        14,
+        14
+      ],
+      "joint": [
+        15,
+        15
+      ],
+      "newly_failing": [
+        0,
+        0
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        15,
+        15
+      ]
+    },
+    "llama/restore/neural": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        14,
+        14
+      ],
+      "joint": [
+        15,
+        15
+      ],
+      "newly_failing": [
+        0,
+        0
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        15,
+        15
+      ]
+    },
+    "llama/restore/ordinary": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        14,
+        14
+      ],
+      "joint": [
+        15,
+        15
+      ],
+      "newly_failing": [
+        0,
+        0
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        15,
+        15
+      ]
+    },
+    "qwen/full/hybrid": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        25,
+        25
+      ],
+      "joint": [
+        22,
+        22
+      ],
+      "newly_failing": [
+        2,
+        2
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        25,
+        25
+      ]
+    },
+    "qwen/full/lookup": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        25,
+        25
+      ],
+      "joint": [
+        22,
+        22
+      ],
+      "newly_failing": [
+        2,
+        2
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        25,
+        25
+      ]
+    },
+    "qwen/full/neural": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        25,
+        25
+      ],
+      "joint": [
+        22,
+        22
+      ],
+      "newly_failing": [
+        2,
+        2
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        25,
+        25
+      ]
+    },
+    "qwen/full/ordinary": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        25,
+        25
+      ],
+      "joint": [
+        22,
+        22
+      ],
+      "newly_failing": [
+        2,
+        2
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        25,
+        25
+      ]
+    },
+    "qwen/restore/hybrid": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        23,
+        23
+      ],
+      "joint": [
+        23,
+        23
+      ],
+      "newly_failing": [
+        2,
+        2
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        23,
+        23
+      ]
+    },
+    "qwen/restore/lookup": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        23,
+        23
+      ],
+      "joint": [
+        23,
+        23
+      ],
+      "newly_failing": [
+        3,
+        3
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        23,
+        23
+      ]
+    },
+    "qwen/restore/neural": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        23,
+        23
+      ],
+      "joint": [
+        23,
+        23
+      ],
+      "newly_failing": [
+        2,
+        2
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        23,
+        23
+      ]
+    },
+    "qwen/restore/ordinary": {
+      "comparable_n": [
+        30,
+        30
+      ],
+      "comparable_pass": [
+        23,
+        23
+      ],
+      "joint": [
+        23,
+        23
+      ],
+      "newly_failing": [
+        2,
+        2
+      ],
+      "newly_passing": [
+        0,
+        0
+      ],
+      "pass": [
+        23,
+        23
+      ]
+    }
+  },
+  "interactions": {
+    "llama/full": {
+      "ci": [
+        1.0037799152327087,
+        1.7245207458909575
+      ],
+      "ratio": 1.2884254865433575
+    },
+    "llama/restore": {
+      "ci": [
+        0.7540446486159266,
+        1.3809755732545337
+      ],
+      "ratio": 1.0186700080044568
+    },
+    "qwen/full": {
+      "ci": [
+        1.50339345253777,
+        1.7133527554923387
+      ],
+      "ratio": 1.6112166074225014
+    },
+    "qwen/restore": {
+      "ci": [
+        1.5379277675536493,
+        1.9163034896502884
+      ],
+      "ratio": 1.7136679789180314
+    }
+  },
+  "peak_device_mib_by_pass": {
+    "llama/hybrid": [
+      18043,
+      18043
+    ],
+    "llama/lookup": [
+      15463,
+      15463
+    ],
+    "llama/neural": [
+      18037,
+      18037
+    ],
+    "llama/ordinary": [
+      15459,
+      15459
+    ],
+    "qwen/hybrid": [
+      17533,
+      17531
+    ],
+    "qwen/lookup": [
+      15957,
+      15955
+    ],
+    "qwen/neural": [
+      17533,
+      17531
+    ],
+    "qwen/ordinary": [
+      15953,
+      15951
+    ]
+  },
+  "questions": [
+    "Python/10",
+    "Python/100",
+    "Python/106",
+    "Python/108",
+    "Python/114",
+    "Python/132",
+    "Python/133",
+    "Python/139",
+    "Python/14",
+    "Python/150",
+    "Python/151",
+    "Python/156",
+    "Python/16",
+    "Python/160",
+    "Python/163",
+    "Python/24",
+    "Python/33",
+    "Python/34",
+    "Python/37",
+    "Python/52",
+    "Python/53",
+    "Python/54",
+    "Python/6",
+    "Python/65",
+    "Python/73",
+    "Python/79",
+    "Python/84",
+    "Python/87",
+    "Python/90",
+    "Python/92",
+    "Python/93",
+    "Python/94"
+  ],
+  "rows": 1024
+}

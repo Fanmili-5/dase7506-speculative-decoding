@@ -1,0 +1,581 @@
+{
+  "cells": {
+    "llama/anchor": {
+      "acceptance": 0.4711177794448612,
+      "accepted": 10048,
+      "capped": [
+        0,
+        0
+      ],
+      "comparable_n": [
+        19,
+        19
+      ],
+      "comparable_pass": [
+        14,
+        14
+      ],
+      "doc": [
+        24,
+        24
+      ],
+      "expanded_n": [
+        23,
+        23
+      ],
+      "expanded_pass": [
+        15,
+        15
+      ],
+      "input_tokens": 12166,
+      "joint": [
+        17,
+        17
+      ],
+      "marker": [
+        0,
+        0
+      ],
+      "median_cpu_ms": 0.4511750303208828,
+      "output_tokens": 12162,
+      "pass_count": [
+        17,
+        17
+      ],
+      "proposed": 21328,
+      "raw_has_doc": [
+        24,
+        24
+      ],
+      "seconds": 97.33221875317395
+    },
+    "llama/fullnorm": {
+      "acceptance": 0.5748991483639624,
+      "accepted": 12826,
+      "capped": [
+        1,
+        1
+      ],
+      "comparable_n": [
+        19,
+        19
+      ],
+      "comparable_pass": [
+        13,
+        13
+      ],
+      "doc": [
+        24,
+        24
+      ],
+      "expanded_n": [
+        23,
+        23
+      ],
+      "expanded_pass": [
+        14,
+        14
+      ],
+      "input_tokens": 11168,
+      "joint": [
+        17,
+        17
+      ],
+      "marker": [
+        0,
+        0
+      ],
+      "median_cpu_ms": 0.3066025674343109,
+      "output_tokens": 14722,
+      "pass_count": [
+        17,
+        17
+      ],
+      "proposed": 22310,
+      "raw_has_doc": [
+        24,
+        24
+      ],
+      "seconds": 87.32626017183065
+    },
+    "llama/omit": {
+      "acceptance": 0.6058591315188032,
+      "accepted": 11664,
+      "capped": [
+        1,
+        1
+      ],
+      "comparable_n": [
+        19,
+        19
+      ],
+      "comparable_pass": [
+        13,
+        13
+      ],
+      "doc": [
+        24,
+        24
+      ],
+      "expanded_n": [
+        23,
+        23
+      ],
+      "expanded_pass": [
+        14,
+        14
+      ],
+      "input_tokens": 11744,
+      "joint": [
+        17,
+        17
+      ],
+      "marker": [
+        0,
+        0
+      ],
+      "median_cpu_ms": 0.3102347254753113,
+      "output_tokens": 13184,
+      "pass_count": [
+        17,
+        17
+      ],
+      "proposed": 19252,
+      "raw_has_doc": [
+        24,
+        24
+      ],
+      "seconds": 69.79337597079575
+    },
+    "qwen/anchor": {
+      "acceptance": 0.41763440860215056,
+      "accepted": 1942,
+      "capped": [
+        0,
+        0
+      ],
+      "comparable_n": [
+        19,
+        19
+      ],
+      "comparable_pass": [
+        16,
+        16
+      ],
+      "doc": [
+        24,
+        24
+      ],
+      "expanded_n": [
+        23,
+        23
+      ],
+      "expanded_pass": [
+        18,
+        18
+      ],
+      "input_tokens": 13174,
+      "joint": [
+        19,
+        19
+      ],
+      "marker": [
+        24,
+        24
+      ],
+      "median_cpu_ms": 0.4474022425711155,
+      "output_tokens": 4588,
+      "pass_count": [
+        19,
+        19
+      ],
+      "proposed": 4650,
+      "raw_has_doc": [
+        24,
+        24
+      ],
+      "seconds": 48.237817351706326
+    },
+    "qwen/fullnorm": {
+      "acceptance": 0.6794773251345119,
+      "accepted": 7072,
+      "capped": [
+        0,
+        0
+      ],
+      "comparable_n": [
+        19,
+        19
+      ],
+      "comparable_pass": [
+        17,
+        17
+      ],
+      "doc": [
+        24,
+        24
+      ],
+      "expanded_n": [
+        23,
+        23
+      ],
+      "expanded_pass": [
+        19,
+        19
+      ],
+      "input_tokens": 12096,
+      "joint": [
+        21,
+        21
+      ],
+      "marker": [
+        0,
+        0
+      ],
+      "median_cpu_ms": 0.28928276151418686,
+      "output_tokens": 11736,
+      "pass_count": [
+        21,
+        21
+      ],
+      "proposed": 10408,
+      "raw_has_doc": [
+        24,
+        24
+      ],
+      "seconds": 84.04657294694334
+    },
+    "qwen/omit": {
+      "acceptance": 0.702808112324493,
+      "accepted": 7208,
+      "capped": [
+        1,
+        1
+      ],
+      "comparable_n": [
+        19,
+        19
+      ],
+      "comparable_pass": [
+        17,
+        17
+      ],
+      "doc": [
+        24,
+        24
+      ],
+      "expanded_n": [
+        23,
+        23
+      ],
+      "expanded_pass": [
+        18,
+        18
+      ],
+      "input_tokens": 12672,
+      "joint": [
+        21,
+        21
+      ],
+      "marker": [
+        0,
+        0
+      ],
+      "median_cpu_ms": 0.2790861763060093,
+      "output_tokens": 11620,
+      "pass_count": [
+        21,
+        21
+      ],
+      "proposed": 10256,
+      "raw_has_doc": [
+        24,
+        24
+      ],
+      "seconds": 80.17207939736545
+    }
+  },
+  "contrasts": {
+    "llama/fullnorm-to-anchor": {
+      "both_passes_faster": 7,
+      "ci": [
+        0.8206448171877533,
+        0.9815141022677005
+      ],
+      "documented_fixes_per_s_ratio": 0.8971978784669694,
+      "expanded_gained": [
+        [
+          "Python/141",
+          "Python/113"
+        ],
+        [
+          "Python/141",
+          "Python/113"
+        ]
+      ],
+      "expanded_lost": [
+        [
+          "Python/120"
+        ],
+        [
+          "Python/120"
+        ]
+      ],
+      "holm_p": 0.02926,
+      "leave_one_problem_out": [
+        0.873307032848637,
+        0.9162280616089614
+      ],
+      "median_problem_ratio": 0.9089787773747631,
+      "p": 0.02926,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        -0.125,
+        0.125
+      ],
+      "pass_gained": [
+        [
+          "Python/113"
+        ],
+        [
+          "Python/113"
+        ]
+      ],
+      "pass_lost": [
+        [
+          "Python/120"
+        ],
+        [
+          "Python/120"
+        ]
+      ],
+      "ratio": 0.8971978784669695,
+      "speed_both_pass": 0.8868431270121294,
+      "speed_by_pass": [
+        0.8990232459029749,
+        0.895363396973941
+      ]
+    },
+    "llama/fullnorm-to-omit": {
+      "both_passes_faster": 18,
+      "ci": [
+        1.0763878350609557,
+        1.4815548559366911
+      ],
+      "documented_fixes_per_s_ratio": 1.2512112927216952,
+      "leave_one_problem_out": [
+        1.2084568124689603,
+        1.304690353523695
+      ],
+      "median_problem_ratio": 1.2263690933949285,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        -0.125,
+        0.125
+      ],
+      "pass_gained": [
+        [
+          "Python/113"
+        ],
+        [
+          "Python/113"
+        ]
+      ],
+      "pass_lost": [
+        [
+          "Python/120"
+        ],
+        [
+          "Python/120"
+        ]
+      ],
+      "ratio": 1.2512112927216952,
+      "speed_both_pass": 1.3709104569563029,
+      "speed_by_pass": [
+        1.248317704066614,
+        1.2541448460142843
+      ]
+    },
+    "llama/omit-to-anchor": {
+      "both_passes_faster": 4,
+      "ci": [
+        0.6014569307045925,
+        0.8311933274950826
+      ],
+      "documented_fixes_per_s_ratio": 0.7170634437892112,
+      "leave_one_problem_out": [
+        0.6951401587200287,
+        0.7450899345695693
+      ],
+      "median_problem_ratio": 0.8203425884442901,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 0.7170634437892112,
+      "speed_both_pass": 0.6612819833592305,
+      "speed_by_pass": [
+        0.7201878519981323,
+        0.7139234354145272
+      ]
+    },
+    "qwen/fullnorm-to-anchor": {
+      "both_passes_faster": 23,
+      "ci": [
+        1.3309350975378964,
+        2.393945836873964
+      ],
+      "documented_fixes_per_s_ratio": 1.5764008738985158,
+      "expanded_gained": [
+        [],
+        []
+      ],
+      "expanded_lost": [
+        [
+          "Python/134"
+        ],
+        [
+          "Python/134"
+        ]
+      ],
+      "holm_p": 4e-05,
+      "leave_one_problem_out": [
+        1.5190965164236074,
+        1.8183926636393708
+      ],
+      "median_problem_ratio": 1.39806810337708,
+      "p": 2e-05,
+      "pass_delta": -0.08333333333333333,
+      "pass_delta_ci": [
+        -0.20833333333333334,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [
+          "Python/134",
+          "Python/32"
+        ],
+        [
+          "Python/134",
+          "Python/32"
+        ]
+      ],
+      "ratio": 1.7423378079930962,
+      "speed_both_pass": 1.4213321567043198,
+      "speed_by_pass": [
+        1.7361864384538739,
+        1.7484801706926698
+      ]
+    },
+    "qwen/fullnorm-to-omit": {
+      "both_passes_faster": 10,
+      "ci": [
+        0.9259077190358341,
+        1.2551522207807766
+      ],
+      "documented_fixes_per_s_ratio": 1.048327217888092,
+      "leave_one_problem_out": [
+        0.9794732503678443,
+        1.0855586841303118
+      ],
+      "median_problem_ratio": 0.9998226867987628,
+      "pass_delta": 0.0,
+      "pass_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [],
+        []
+      ],
+      "ratio": 1.048327217888092,
+      "speed_both_pass": 1.0863497520883545,
+      "speed_by_pass": [
+        1.0429350488513063,
+        1.053728967416624
+      ]
+    },
+    "qwen/omit-to-anchor": {
+      "both_passes_faster": 24,
+      "ci": [
+        1.268449368619494,
+        2.3374501440508832
+      ],
+      "documented_fixes_per_s_ratio": 1.5037297963838567,
+      "leave_one_problem_out": [
+        1.409382744822114,
+        1.7264791420966168
+      ],
+      "median_problem_ratio": 1.3245444642257667,
+      "pass_delta": -0.08333333333333333,
+      "pass_delta_ci": [
+        -0.20833333333333334,
+        0.0
+      ],
+      "pass_gained": [
+        [],
+        []
+      ],
+      "pass_lost": [
+        [
+          "Python/134",
+          "Python/32"
+        ],
+        [
+          "Python/134",
+          "Python/32"
+        ]
+      ],
+      "ratio": 1.662017143371631,
+      "speed_both_pass": 1.2551168429989956,
+      "speed_by_pass": [
+        1.6647119495754967,
+        1.6593262829049236
+      ]
+    }
+  },
+  "questions": [
+    "Python/105",
+    "Python/134",
+    "Python/111",
+    "Python/117",
+    "Python/104",
+    "Python/85",
+    "Python/110",
+    "Python/29",
+    "Python/97",
+    "Python/158",
+    "Python/123",
+    "Python/47",
+    "Python/3",
+    "Python/27",
+    "Python/141",
+    "Python/51",
+    "Python/120",
+    "Python/83",
+    "Python/89",
+    "Python/71",
+    "Python/113",
+    "Python/39",
+    "Python/11",
+    "Python/32"
+  ],
+  "rows": 288
+}
