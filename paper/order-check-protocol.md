@@ -1,0 +1,5 @@
+# Timing-order sensitivity check
+
+This follow-up was decided after seeing the Llama primary timing passes (0.985× and 1.259×) and before reading the corresponding two Qwen passes. It leaves the original protocol, four primary contrasts, multiplicity adjustment and all observations intact.
+
+Trigger one fixed check for a family if its two full-format lookup-only / hybrid ratios fall on opposite sides of 1. Use all 32 original held-out questions, the same device, the same two policies and the same 512-token full-format request. Sort the questions by the salted hash dase7506-short-blocks and partition into four groups of eight. Alternate the two orders across groups; reverse the group, within-group and method orders in the second pass. Each server gets the same two warm-up requests. This yields 128 additional timings per triggered family. Compare answers by exact token hash within each prompt. Report each pass and a joint 95% question-clustered interval, separately from the primary analysis. Do not repeat until significance. These are new timings on the same questions, not new test problems.

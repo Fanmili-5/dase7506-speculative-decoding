@@ -82,6 +82,24 @@ def command(mode, k, draft):
     return args
 
 
+def measure(client, task, q, fmt, family, mode, rep, template):
+    token_ids = client.tokenize(prompts(task)[fmt], template)
+    if len(token_ids)+512 > 4096:
+        raise ValueError("Context overflow")
+    pieces = []
+    r, ids_out = client.complete(token_ids, 512, pieces)
+    text = "".join(pieces)
+    start = time.perf_counter()
+    code = deliver(text, task["prompt"] + task["buggy_solution"], task["entry_point"], fmt)
+    post = time.perf_counter() - start
+    if r["prompt_n"] != len(token_ids):
+        raise ValueError("Cached or incomplete prefill")
+    return dict(r, family=family, mode=mode, format=fmt, rep=rep,
+                qid=q, cap=512, prompt_sha256=digest(token_ids), input_tokens=len(token_ids),
+                post_s=post, delivery_s=r["wall_s"]+post, answer=text,
+                code_sha256=hashlib.sha256(code.encode()).hexdigest())
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for arg in ("server", "models", "data", "out"):
@@ -113,22 +131,7 @@ def main():
                 for w in WARMUPS:
                     client.complete(client.tokenize(w, template), 24, [])
                 for q, fmt in jobs:
-                    task = tasks[q]
-                    token_ids = client.tokenize(prompts(task)[fmt], template)
-                    if len(token_ids)+512 > 4096:
-                        raise ValueError("Context overflow")
-                    pieces = []
-                    r, ids_out = client.complete(token_ids, 512, pieces)
-                    text = "".join(pieces)
-                    start = time.perf_counter()
-                    code = deliver(text, task["prompt"] + task["buggy_solution"], task["entry_point"], fmt)
-                    post = time.perf_counter() - start
-                    if r["prompt_n"] != len(token_ids):
-                        raise ValueError("Cached or incomplete prefill")
-                    append(dest, dict(r, family=args.family, mode=mode, format=fmt, rep=rep,
-                                      qid=q, cap=512, prompt_sha256=digest(token_ids), input_tokens=len(token_ids),
-                                      post_s=post, delivery_s=r["wall_s"]+post, answer=text,
-                                      code_sha256=hashlib.sha256(code.encode()).hexdigest()))
+                    append(dest, measure(client, tasks[q], q, fmt, args.family, mode, rep, template))
             print(args.family, tag, "complete", flush=True)
     (args.out/"DONE").write_text("complete\n")
 
