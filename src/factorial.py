@@ -37,6 +37,8 @@ def deliver(answer, source, name, output_format):
     code = code_block(answer)
     if output_format == "full":
         return code
+    if output_format not in ("restore","fullnorm","omit","anchor"):
+        raise ValueError(f"Unknown output format {output_format}")
     original = entry(ast.parse(source), name)
     doc = ast.get_docstring(original, clean=False)
     if doc is None:
@@ -82,12 +84,13 @@ def command(mode, k, draft):
     return args
 
 
-def measure(client, task, q, fmt, family, mode, rep, template):
-    token_ids = client.tokenize(prompts(task)[fmt], template)
+def measure(client, task, q, fmt, family, mode, rep, template, prepared_text=None, prep_s=0.):
+    text = prompts(task)[fmt] if prepared_text is None else prepared_text
+    token_ids = client.tokenize(text, template)
     if len(token_ids)+512 > 4096:
         raise ValueError("Context overflow")
     pieces = []
-    r, ids_out = client.complete(token_ids, 512, pieces)
+    r, _ = client.complete(token_ids, 512, pieces)
     text = "".join(pieces)
     start = time.perf_counter()
     code = deliver(text, task["prompt"] + task["buggy_solution"], task["entry_point"], fmt)
@@ -96,7 +99,7 @@ def measure(client, task, q, fmt, family, mode, rep, template):
         raise ValueError("Cached or incomplete prefill")
     return dict(r, family=family, mode=mode, format=fmt, rep=rep,
                 qid=q, cap=512, prompt_sha256=digest(token_ids), input_tokens=len(token_ids),
-                post_s=post, delivery_s=r["wall_s"]+post, answer=text,
+                post_s=post, delivery_s=r["wall_s"]+post+prep_s, answer=text,
                 code_sha256=hashlib.sha256(code.encode()).hexdigest())
 
 
