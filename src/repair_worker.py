@@ -15,14 +15,15 @@ import hashlib, heapq, itertools, math, operator, re, statistics, string, typing
 import calendar, cmath, enum, sysconfig, unicodedata
 from collections import abc
 
-extended = sys.argv[1:] == ["evalplus"]
+extended = sys.argv[1:] in (["evalplus"], ["evalplus-prime"])
 if extended:
     import numpy as np
     # Load numerical comparison code before dropping filesystem access.
     np.allclose([1.], [1.00001])
 source, entry_point, tests, prompt = json.load(sys.stdin)
 random.seed(7506)
-resource.setrlimit(resource.RLIMIT_CPU, (12, 13) if extended else (2, 3))
+cpu_seconds = (60 if sys.argv[1:] == ["evalplus-prime"] else 12) if extended else 2
+resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds + 1))
 memory_limit = (768 if extended else 256) << 20
 resource.setrlimit(resource.RLIMIT_AS, (memory_limit, memory_limit))
 resource.setrlimit(resource.RLIMIT_CORE, (0, 0))

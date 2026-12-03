@@ -63,13 +63,16 @@ def problem_set(source):
 
 def score(code, task, worker, *, extended=False):
     payload = json.dumps([code, task["entry_point"], task["test"], task["prompt"]])
-    command = ([sys.executable, "-I", "-c", worker, "evalplus"] if extended
+    prime = extended and task["task_id"] == "Python/39"
+    extended_mode = "evalplus-prime" if prime else "evalplus"
+    wall_limit = (80 if prime else 18) if extended else 5
+    command = ([sys.executable, "-I", "-c", worker, extended_mode] if extended
                else [sys.executable, "-I", "-S", "-c", worker])
     env = {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"} if extended else {}
     try:
         result = subprocess.run(command, input=payload,
                                 text=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-                                env=env, cwd="/", timeout=18 if extended else 5)
+                                env=env, cwd="/", timeout=wall_limit)
     except subprocess.TimeoutExpired:
         return "timeout"
     if result.returncode == -signal.SIGXCPU:

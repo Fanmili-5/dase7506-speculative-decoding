@@ -81,7 +81,7 @@
   },
   "Python/39": {
     "buggy_solution": "failed_test",
-    "canonical_solution": "timeout",
+    "canonical_solution": "pass",
     "evalplus_canonical": "pass"
   },
   "Python/47": {

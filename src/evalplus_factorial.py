@@ -69,8 +69,14 @@ if __name__ == "__main__":
     scores_path=a.archive/"evalplus-scores.jsonl"
     control_path=a.archive/"evalplus-controls.json"
     if a.verify:
-        if read_rows(scores_path)!=rows or json.loads(control_path.read_text())!=ctrl:
-            raise ValueError("Expanded-test replay mismatch")
+        stored=read_rows(scores_path)
+        stored_ctrl=json.loads(control_path.read_text())
+        if stored!=rows or stored_ctrl!=ctrl:
+            changed=[(a["qid"],a["family"],a["format"],a["expanded"],b["expanded"])
+                     for a,b in zip(stored,rows) if a!=b]
+            changed_controls={q:(stored_ctrl.get(q),v) for q,v in ctrl.items() if stored_ctrl.get(q)!=v}
+            raise ValueError(f"Expanded-test replay mismatch: {len(stored)}/{len(rows)} rows; "
+                             f"{changed[:12]}; controls {changed_controls}")
     else:
         dump(scores_path,rows)
         control_path.write_text(json.dumps(ctrl,indent=2,sort_keys=True)+"\n")

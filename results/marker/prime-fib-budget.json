@@ -1,0 +1,29 @@
+{
+  "independent_12s_repeat": {
+    "fix_canonical": "timeout",
+    "llama/anchor": "timeout",
+    "llama/fullnorm": "timeout",
+    "llama/omit": "timeout",
+    "plus_canonical": "pass",
+    "qwen/anchor": "pass",
+    "qwen/fullnorm": "pass",
+    "qwen/omit": "pass"
+  },
+  "initial_cpu_limit_s": 12,
+  "initial_reference": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "timeout",
+    "evalplus_canonical": "pass"
+  },
+  "initial_verdicts": {
+    "llama/anchor": "timeout",
+    "llama/fullnorm": "timeout",
+    "llama/omit": "timeout",
+    "qwen/anchor": "pass",
+    "qwen/fullnorm": "pass",
+    "qwen/omit": "timeout"
+  },
+  "population": "Both passes returned the same program under each condition.",
+  "published_cpu_limit_s": 60,
+  "qid": "Python/39"
+}
