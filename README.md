@@ -1,71 +1,12 @@
-# What does a small draft model add when code can be copied?
+# Can a small draft model speed up a larger language model?
 
-DASE7506 project on single-request speculative decoding. The main study tests the incremental value of an external neural drafter after fast n-gram lookup is available, and measures a client-side change that restores the required docstring from the input. The archive includes all measured cells, including configurations that lose.
+DASE7506 project on speculative decoding during single-GPU inference. We compare ordinary generation with an external small-model drafter across translation, summarization, arithmetic and Python repair. The experiment varies the draft length, output cap and Qwen target checkpoint, and repeats the arithmetic and code comparisons with Llama.
 
-[Report](paper/main.pdf) · [Protocol frozen before the new runs](paper/factorial-protocol.md) · [Main numerical results](results/factorial/summary.json) · [Per-request timings](results/factorial/timings.jsonl) · [Executable scoring](src/factorial_score.py)
+[Report](paper/main.pdf) · [Cross-workload overview](paper/workload-table.tex) · [Qwen 4B/9B comparison](results/target-comparison.json) · [Cross-family comparison](results/transfer-replication.json) · [Functional scores](results/code-quality/summary.json)
 
-On the 32-problem full-output comparison, Qwen3.5-9B with lookup alone finished in 86.0 s, versus 117.7 s when its 0.8B drafter was added. All 64 paired outputs were token-identical. With Llama 8B the primary incremental estimate was 1.104× (95% interval 0.857–1.303). A timing-order replication on the same problems gave 1.265× (1.208–1.327). See the [replication](results/factorial-order/summary.json) and [independent output-format experiment](results/marker/summary.json).
+## Main experiments against target-only decoding
 
-On 24 fresh repairs, replacing the source docstring with a short marker and restoring it in the client gave Qwen 1.742× speedup (1.331–2.394), while original-test passes fell from 21 to 19. Llama slowed to 0.897× (0.821–0.982), with 17 passes in both arms. All arms used the same restorer. The [marker protocol](paper/marker-protocol.md) and [per-program grades](results/marker/scores.jsonl) document these trade-offs.
-
-## Reproduce the main study
-
-The 32 HumanEvalFix Python IDs are ranks 81–112 in the same salted hash order as the earlier work. Each family ran four policies (target only, independent neural draft, n-gram lookup, lookup plus neural), with and without docstring restoration, on the same prompts in two reversed timing passes. The neural draft limits are K=8 for Llama 1B/8B and K=16 for Qwen 0.8B/9B. Both use a 512-token generation budget. The original and normalized code-answer notices are in [the archive](results/code-quality/LICENSE-OctoPack.txt) and the [HumanEval license](results/code-quality/LICENSE-HumanEval.txt).
-
-**Rebuild the evidence from the release.** Python 3.10+ is sufficient for numerical reduction. Install ReportLab for the vector figure and Tectonic for the PDF. No GPU is needed for these steps.
-
-```bash
-python3 src/analyze_factorial.py results/factorial --tables paper > results/factorial/summary.json
-python3 -m pip install reportlab
-python3 src/plot_factorial.py results/factorial/summary.json paper/factorial-speed.pdf
-tectonic paper/main.tex
-```
-
-To re-execute the official tests on the exact archived responses, use Linux, Python 3.10+ and the system library `libseccomp.so.2` (Ubuntu package `libseccomp2`). The first command fetches the public data and verifies its published checksum.
-
-```bash
-python3 src/fetch_extension.py data
-python3 src/factorial_score.py --archive results/factorial --data data
-```
-
-**Run the supplementary HumanEval+ check.** The official OriginFmt release contains expanded inputs and expected outputs for the same functions. The archived expanded checks ran under CPython 3.12.3 with NumPy 2.3.2 on Linux. Each source ID, entry-point name, artifact hash and canonical repair are checked before interpreting scores. The test worker allows 12 CPU seconds per program on the larger case lists. Python/39 (prime Fibonacci) uses 60 CPU seconds for every model output and both references. The original 12-second limit changed a verdict for identical code on repeat; both 12-second checks are retained in the [timing-limit audit](results/marker/prime-fib-budget.json). `--verify` checks the rerun against released verdicts.
-
-```bash
-python3 -m pip install numpy==2.3.2
-curl -fL https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus-OriginFmt.jsonl.gz -o /tmp/HumanEvalPlus-OriginFmt.jsonl.gz
-python3 src/evalplus_factorial.py --data data --archive results/factorial --bundle /tmp/HumanEvalPlus-OriginFmt.jsonl.gz --verify
-```
-
-**Rerun inference.** Follow the pinned CUDA build and model download instructions below for the two Qwen and two Llama GGUF files, checking their hashes. Use one otherwise idle A100 PCIe 40 GB for comparable timings. Each block warms the server, interleaves the full and restored prompts, then saves the streamed response, token hash, timing and GPU telemetry. A separate directory avoids confusing partial runs with the release. On Linux, the last command archives the timings, deduplicates answers and scores the delivered code plus both offline reconstruction ablations.
-
-```bash
-for family in llama qwen; do
-    python3 src/factorial.py --server build/bin/llama-server --models models --data data \
-        --family "$family" --out "runs/factorial/$family"
-done
-python3 src/factorial_score.py --data data --runs runs/factorial --archive runs/factorial-release
-python3 src/analyze_factorial.py runs/factorial-release
-```
-
-To verify the motivating docstring character share on the earlier passing outputs, run `python3 src/repair_overlap.py data results/code-quality`. The short-block sensitivity check is triggered once for a family if its two original full-output lookup / hybrid timing ratios lie on opposite sides of one. The planned follow-up and trigger are in [the timing-order protocol](paper/order-check-protocol.md). Recompute the replication from released blocks with `python3 src/analyze_order.py results/factorial-order results/factorial`. To rerun it after primary inference, use `python3 src/order_check.py --server build/bin/llama-server --models models --data data --runs runs/factorial --out runs/factorial-order`.
-
-The full-format controls use the stock engine. Our output intervention keeps the buggy function and specification in the request, asks for the implementation with its entry-point docstring omitted, and restores that value from the input. Timing includes extraction and restoration and excludes offline grading. `before_*` fields score the same raw answer before restoration. `normalized_*` fields apply the same restorer to both full and compact answers as a secondary quality check. Exact docstring matching compares the value of the entry-point literal in the syntax tree, including whitespace; normalized matching is also reported. When replicating the original figure or tables from the earlier study, the commands below operate on the original cohorts.
-
-## Independent source-marker test
-
-The first held-out study found that the omit instruction often left the source docstring in the model's reply. The [follow-up protocol](paper/marker-protocol.md) fixes 24 further unmeasured Python problems, hash ranks 113–136. An explicit marker replaces the docstring in the displayed buggy function; the original specification is supplied separately in the same input. Full-function generation, the original omit instruction and the marker all use the **same** final restorer. The decoder is fixed per family from the previous full-format grid. All three arms are interleaved in a single server block per pass. Prompt construction and restoration are charged to delivery time.
-
-```bash
-python3 src/analyze_marker.py results/marker --table paper/marker-table.tex > results/marker/summary.json
-python3 src/marker_score.py --data data --archive results/marker
-python3 src/evalplus_factorial.py --data data --archive results/marker --bundle /tmp/HumanEvalPlus-OriginFmt.jsonl.gz --verify
-```
-
-To collect fresh observations run `python3 src/source_marker.py --server build/bin/llama-server --models models --data data --out runs/marker`, then `python3 src/marker_score.py --data data --runs runs/marker --archive runs/marker-release`. Run the expanded scorer on that directory without `--verify` to create its expanded verdicts before reducing the new observations. Both archives retain expanded-suite results even when the two published reference implementations disagree. The `reference_compatible` flag supports separate analyses on programs whose original benchmark canonical solution passes the expanded tests. Each expanded-suite canonical implementation is checked as a positive control. The released OriginFmt test for Python/32 incorrectly unpacks a scalar root. It fails its own reference, so all model outputs on that item are explicitly unscored on Plus. Original HumanEvalFix tests still cover the item. On the 23 scorable new tasks, Qwen changed from 19 expanded passes (full) to 18 (marker) and Llama from 15 to 16. On the 20 tasks where both reference implementations passed the expanded fixture, the same changes were 18 to 17 and 14 to 15. Two independent full rescoring runs using the final limits were byte-identical on per-request scores and reference controls.
-
-## Earlier target-only comparisons
-
-The initial workload study covers **three public benchmarks and 144 distinct natural prompts**: 32 translation/summarization prompts from Spec-Bench, 32 GSM8K arithmetic questions, and 80 Python repairs from HumanEvalFix (32 initial and two disjoint groups of 24). We recorded **1,776 timed natural requests**: 1,040 with Qwen3.5-4B, 368 with Qwen3.5-9B, and 368 with Llama 3.1 8B. We recorded 24 additional copy requests, 80 fixed-length standalone timings and 11 pilot requests.
+The study covers **three public benchmarks and 144 distinct natural prompts**: 32 translation/summarization prompts from Spec-Bench, 32 GSM8K arithmetic questions, and 80 Python repairs from HumanEvalFix (32 initial and two disjoint groups of 24). We recorded **1,776 timed natural requests**: 1,040 with Qwen3.5-4B, 368 with Qwen3.5-9B, and 368 with Llama 3.1 8B. We recorded 24 additional copy requests, 80 fixed-length standalone timings and 11 pilot requests.
 
 The official Python tests give the same pass/fail outcome for ordinary and assisted decoding on every paired request in this sample. On the shared 24 repairs, Qwen 9B passes 14 and Llama 8B passes 17 at the 256-token limit. With a 512-token limit, both Llama modes pass 21/24. Across those 24 questions the longer-cap speedup is **1.651×** (95% prompt-bootstrap interval **1.574–1.736**), or **1.639×** on pairs where both programs pass. The audit covers 816 timed responses and 157 distinct problem/answer combinations. [Functional test scores](results/code-quality/summary.json) · [Raw longer-output timings](results/llama-code-long).
 
@@ -126,8 +67,8 @@ python3 src/summarize_transfer.py results/extension-analysis paper/transfer-tabl
 python3 src/holdout_summary.py results/holdout-analysis results/holdout-summary.json paper/holdout-table.tex
 python3 src/make_figures.py results/analysis/summary.json paper/speedup.pdf --diagnostic results/diagnostic-analysis/summary.json --extension results/extension-analysis/summary.json
 python3 src/make_tables.py results/analysis/summary.json paper/measurements.tex
-cd paper
-tectonic main.tex
+python3 src/make_tables.py --workload-overview results paper/workload-table.tex
+tectonic paper/main.tex
 ```
 
 Replace `results/raw` with `runs/main` to analyze a new execution. Confidence intervals resample the 32 distinct prompts within the four task/prompt-length strata and keep both caps and timing repetitions together. The exact-match comparison pairs outputs with the ordinary decoder for the same prompt, cap and repetition. Timing repetitions measure stability on this instance; they are not independent model or device samples.
@@ -242,3 +183,60 @@ python3 -m pip install ./external/llama.cpp/gguf-py
 python3 src/score_repairs.py --runs runs --data data --models models --out runs/code-quality
 python3 src/summarize_repairs.py runs --table paper/repair-quality-table.tex > runs/code-quality/summary.json
 ```
+
+## Appendix experiments on Python repair
+
+On the separate code follow-up, Qwen3.5-9B with lookup alone finished in 86.0 s versus 117.7 s with lookup and its 0.8B drafter. All 64 paired outputs were token-identical. Llama's initial estimate was uncertain; the short-block replication gave 1.265× (1.208–1.327). In a second test on 24 new repairs, a source marker with client restoration sped up Qwen delivery by 1.742× while passes fell from 21 to 19. Llama slowed to 0.897×. [Lookup results](results/factorial/summary.json) · [Marker results](results/marker/summary.json)
+
+The 32 HumanEvalFix Python IDs are ranks 81–112 in the same salted hash order as the earlier work. Each family ran four policies (target only, independent neural draft, n-gram lookup, lookup plus neural), with and without docstring restoration, on the same prompts in two reversed timing passes. The neural draft limits are K=8 for Llama 1B/8B and K=16 for Qwen 0.8B/9B. Both use a 512-token generation budget. The original and normalized code-answer notices are in [the archive](results/code-quality/LICENSE-OctoPack.txt) and the [HumanEval license](results/code-quality/LICENSE-HumanEval.txt).
+
+**Rebuild the evidence from the release.** Python 3.10+ is sufficient for numerical reduction. Install ReportLab for the vector figure and Tectonic for the PDF. No GPU is needed for these steps.
+
+```bash
+python3 src/analyze_factorial.py results/factorial --tables paper > results/factorial/summary.json
+python3 -m pip install reportlab
+python3 src/plot_factorial.py results/factorial/summary.json paper/factorial-speed.pdf
+tectonic paper/main.tex
+```
+
+To re-execute the official tests on the exact archived responses, use Linux, Python 3.10+ and the system library `libseccomp.so.2` (Ubuntu package `libseccomp2`). The first command fetches the public data and verifies its published checksum.
+
+```bash
+python3 src/fetch_extension.py data
+python3 src/factorial_score.py --archive results/factorial --data data
+```
+
+**Run the supplementary HumanEval+ check.** The official OriginFmt release contains expanded inputs and expected outputs for the same functions. The archived expanded checks ran under CPython 3.12.3 with NumPy 2.3.2 on Linux. Each source ID, entry-point name, artifact hash and canonical repair are checked before interpreting scores. The test worker allows 12 CPU seconds per program on the larger case lists. Python/39 (prime Fibonacci) uses 60 CPU seconds for every model output and both references. The original 12-second limit changed a verdict for identical code on repeat; both 12-second checks are retained in the [timing-limit audit](results/marker/prime-fib-budget.json). `--verify` checks the rerun against released verdicts.
+
+```bash
+python3 -m pip install numpy==2.3.2
+curl -fL https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus-OriginFmt.jsonl.gz -o /tmp/HumanEvalPlus-OriginFmt.jsonl.gz
+python3 src/evalplus_factorial.py --data data --archive results/factorial --bundle /tmp/HumanEvalPlus-OriginFmt.jsonl.gz --verify
+```
+
+**Rerun inference.** Follow the pinned CUDA build and model download instructions below for the two Qwen and two Llama GGUF files, checking their hashes. Use one otherwise idle A100 PCIe 40 GB for comparable timings. Each block warms the server, interleaves the full and restored prompts, then saves the streamed response, token hash, timing and GPU telemetry. A separate directory avoids confusing partial runs with the release. On Linux, the last command archives the timings, deduplicates answers and scores the delivered code plus both offline reconstruction ablations.
+
+```bash
+for family in llama qwen; do
+    python3 src/factorial.py --server build/bin/llama-server --models models --data data \
+        --family "$family" --out "runs/factorial/$family"
+done
+python3 src/factorial_score.py --data data --runs runs/factorial --archive runs/factorial-release
+python3 src/analyze_factorial.py runs/factorial-release
+```
+
+To verify the motivating docstring character share on the earlier passing outputs, run `python3 src/repair_overlap.py data results/code-quality`. The short-block sensitivity check is triggered once for a family if its two original full-output lookup / hybrid timing ratios lie on opposite sides of one. The planned follow-up and trigger are in [the timing-order protocol](paper/order-check-protocol.md). Recompute the replication from released blocks with `python3 src/analyze_order.py results/factorial-order results/factorial`. To rerun it after the four-decoder experiment, use `python3 src/order_check.py --server build/bin/llama-server --models models --data data --runs runs/factorial --out runs/factorial-order`.
+
+The full-format controls use the stock engine. Our output intervention keeps the buggy function and specification in the request, asks for the implementation with its entry-point docstring omitted, and restores that value from the input. Timing includes extraction and restoration and excludes offline grading. `before_*` fields score the same raw answer before restoration. `normalized_*` fields apply the same restorer to both full and compact answers as a secondary quality check. Exact docstring matching compares the value of the entry-point literal in the syntax tree, including whitespace; normalized matching is also reported. The main-text results above use different cohorts.
+
+## Independent source-marker test
+
+The first held-out study found that the omit instruction often left the source docstring in the model's reply. The [follow-up protocol](paper/marker-protocol.md) fixes 24 further unmeasured Python problems, hash ranks 113–136. An explicit marker replaces the docstring in the displayed buggy function; the original specification is supplied separately in the same input. Full-function generation, the original omit instruction and the marker all use the **same** final restorer. The decoder is fixed per family from the previous full-format grid. All three arms are interleaved in a single server block per pass. Prompt construction and restoration are charged to delivery time.
+
+```bash
+python3 src/analyze_marker.py results/marker --table paper/marker-table.tex > results/marker/summary.json
+python3 src/marker_score.py --data data --archive results/marker
+python3 src/evalplus_factorial.py --data data --archive results/marker --bundle /tmp/HumanEvalPlus-OriginFmt.jsonl.gz --verify
+```
+
+To collect fresh observations run `python3 src/source_marker.py --server build/bin/llama-server --models models --data data --out runs/marker`, then `python3 src/marker_score.py --data data --runs runs/marker --archive runs/marker-release`. Run the expanded scorer on that directory without `--verify` to create its expanded verdicts before reducing the new observations. Both archives retain expanded-suite results even when the two published reference implementations disagree. The `reference_compatible` flag supports separate analyses on programs whose original benchmark canonical solution passes the expanded tests. Each expanded-suite canonical implementation is checked as a positive control. The released OriginFmt test for Python/32 incorrectly unpacks a scalar root. It fails its own reference, so all model outputs on that item are explicitly unscored on Plus. Original HumanEvalFix tests still cover the item. On the 23 scorable new tasks, Qwen changed from 19 expanded passes (full) to 18 (marker) and Llama from 15 to 16. On the 20 tasks where both reference implementations passed the expanded fixture, the same changes were 18 to 17 and 14 to 15. Two independent full rescoring runs using the final limits were byte-identical on per-request scores and reference controls.
