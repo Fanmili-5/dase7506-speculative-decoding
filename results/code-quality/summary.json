@@ -1,0 +1,373 @@
+{
+  "canonical_pass": 80,
+  "comparisons": {
+    "9b-code-confirmation/k16": {
+      "acceptance": 0.7805899143672693,
+      "both_pass_assisted_s": 69.52413419820368,
+      "both_pass_baseline_s": 90.90723233297467,
+      "both_pass_speedup": 1.3075636738432548,
+      "by_rep": {
+        "0": {
+          "assisted_at_cap": 8,
+          "assisted_only": 0,
+          "assisted_pass": 18,
+          "baseline_at_cap": 8,
+          "baseline_only": 0,
+          "baseline_pass": 18,
+          "both_pass": 18,
+          "n": 24
+        },
+        "1": {
+          "assisted_at_cap": 8,
+          "assisted_only": 0,
+          "assisted_pass": 18,
+          "baseline_at_cap": 8,
+          "baseline_only": 0,
+          "baseline_pass": 18,
+          "both_pass": 18,
+          "n": 24
+        }
+      },
+      "different_text_pairs": 0,
+      "exact_pairs": 48,
+      "full_speedup": 1.3501522542755264,
+      "speed_ci": [
+        1.2468306961039646,
+        1.452277295977834
+      ]
+    },
+    "9b-code/k16": {
+      "acceptance": 0.7478831864523933,
+      "both_pass_assisted_s": 56.13599688652903,
+      "both_pass_baseline_s": 69.82848572917283,
+      "both_pass_speedup": 1.243916374555906,
+      "by_rep": {
+        "0": {
+          "assisted_at_cap": 9,
+          "assisted_only": 0,
+          "assisted_pass": 14,
+          "baseline_at_cap": 9,
+          "baseline_only": 0,
+          "baseline_pass": 14,
+          "both_pass": 14,
+          "n": 24
+        },
+        "1": {
+          "assisted_at_cap": 9,
+          "assisted_only": 0,
+          "assisted_pass": 14,
+          "baseline_at_cap": 9,
+          "baseline_only": 0,
+          "baseline_pass": 14,
+          "both_pass": 14,
+          "n": 24
+        }
+      },
+      "different_text_pairs": 4,
+      "exact_pairs": 44,
+      "full_speedup": 1.3071291073247773,
+      "speed_ci": [
+        1.2019662436622918,
+        1.4160500126975664
+      ]
+    },
+    "9b-code/k8": {
+      "acceptance": 0.8517671517671518,
+      "both_pass_assisted_s": 60.65600599627942,
+      "both_pass_baseline_s": 69.82848572917283,
+      "both_pass_speedup": 1.151221294284626,
+      "by_rep": {
+        "0": {
+          "assisted_at_cap": 9,
+          "assisted_only": 0,
+          "assisted_pass": 14,
+          "baseline_at_cap": 9,
+          "baseline_only": 0,
+          "baseline_pass": 14,
+          "both_pass": 14,
+          "n": 24
+        },
+        "1": {
+          "assisted_at_cap": 9,
+          "assisted_only": 0,
+          "assisted_pass": 14,
+          "baseline_at_cap": 9,
+          "baseline_only": 0,
+          "baseline_pass": 14,
+          "both_pass": 14,
+          "n": 24
+        }
+      },
+      "different_text_pairs": 2,
+      "exact_pairs": 46,
+      "full_speedup": 1.1838384520692788,
+      "speed_ci": [
+        1.1162649402761624,
+        1.2512083829892047
+      ]
+    },
+    "code-holdout/k16": {
+      "acceptance": 0.7594307270233196,
+      "both_pass_assisted_s": 45.00444162171334,
+      "both_pass_baseline_s": 43.60502381529659,
+      "both_pass_speedup": 0.9689048956949713,
+      "by_rep": {
+        "0": {
+          "assisted_at_cap": 11,
+          "assisted_only": 0,
+          "assisted_pass": 13,
+          "baseline_at_cap": 11,
+          "baseline_only": 0,
+          "baseline_pass": 13,
+          "both_pass": 13,
+          "n": 24
+        },
+        "1": {
+          "assisted_at_cap": 11,
+          "assisted_only": 0,
+          "assisted_pass": 13,
+          "baseline_at_cap": 11,
+          "baseline_only": 0,
+          "baseline_pass": 13,
+          "both_pass": 13,
+          "n": 24
+        }
+      },
+      "different_text_pairs": 6,
+      "exact_pairs": 42,
+      "full_speedup": 0.9662232366768242,
+      "speed_ci": [
+        0.8758810529133789,
+        1.0632653751962442
+      ]
+    },
+    "code-holdout/k8": {
+      "acceptance": 0.8670938404299298,
+      "both_pass_assisted_s": 49.919874225743115,
+      "both_pass_baseline_s": 43.60502381529659,
+      "both_pass_speedup": 0.873500274021323,
+      "by_rep": {
+        "0": {
+          "assisted_at_cap": 11,
+          "assisted_only": 0,
+          "assisted_pass": 13,
+          "baseline_at_cap": 11,
+          "baseline_only": 0,
+          "baseline_pass": 13,
+          "both_pass": 13,
+          "n": 24
+        },
+        "1": {
+          "assisted_at_cap": 11,
+          "assisted_only": 0,
+          "assisted_pass": 13,
+          "baseline_at_cap": 11,
+          "baseline_only": 0,
+          "baseline_pass": 13,
+          "both_pass": 13,
+          "n": 24
+        }
+      },
+      "different_text_pairs": 2,
+      "exact_pairs": 46,
+      "full_speedup": 0.8764644100877894,
+      "speed_ci": [
+        0.8221478186303373,
+        0.9300107257877965
+      ]
+    },
+    "extension/k4": {
+      "acceptance": 0.9263838691268784,
+      "both_pass_assisted_s": 81.87169094756246,
+      "both_pass_baseline_s": 57.373400519602,
+      "both_pass_speedup": 0.7007721454824815,
+      "by_rep": {
+        "0": {
+          "assisted_at_cap": 11,
+          "assisted_only": 0,
+          "assisted_pass": 18,
+          "baseline_at_cap": 11,
+          "baseline_only": 0,
+          "baseline_pass": 18,
+          "both_pass": 18,
+          "n": 32
+        },
+        "1": {
+          "assisted_at_cap": 11,
+          "assisted_only": 0,
+          "assisted_pass": 18,
+          "baseline_at_cap": 11,
+          "baseline_only": 0,
+          "baseline_pass": 18,
+          "both_pass": 18,
+          "n": 32
+        }
+      },
+      "different_text_pairs": 2,
+      "exact_pairs": 62,
+      "full_speedup": 0.7169769325324902,
+      "speed_ci": [
+        0.693120350292289,
+        0.7395251986532905
+      ]
+    },
+    "extension/k8": {
+      "acceptance": 0.8656500802568218,
+      "both_pass_assisted_s": 71.71588092390448,
+      "both_pass_baseline_s": 57.373400519602,
+      "both_pass_speedup": 0.8000097019024163,
+      "by_rep": {
+        "0": {
+          "assisted_at_cap": 11,
+          "assisted_only": 0,
+          "assisted_pass": 18,
+          "baseline_at_cap": 11,
+          "baseline_only": 0,
+          "baseline_pass": 18,
+          "both_pass": 18,
+          "n": 32
+        },
+        "1": {
+          "assisted_at_cap": 11,
+          "assisted_only": 0,
+          "assisted_pass": 18,
+          "baseline_at_cap": 11,
+          "baseline_only": 0,
+          "baseline_pass": 18,
+          "both_pass": 18,
+          "n": 32
+        }
+      },
+      "different_text_pairs": 2,
+      "exact_pairs": 62,
+      "full_speedup": 0.7679260104171848,
+      "speed_ci": [
+        0.6221410988436153,
+        0.8930543832457641
+      ]
+    },
+    "llama-code-long/k8": {
+      "acceptance": 0.6352806632993424,
+      "both_pass_assisted_s": 105.65491311158985,
+      "both_pass_baseline_s": 173.1714737303555,
+      "both_pass_speedup": 1.6390290676540191,
+      "by_rep": {
+        "0": {
+          "assisted_at_cap": 2,
+          "assisted_only": 0,
+          "assisted_pass": 21,
+          "baseline_at_cap": 2,
+          "baseline_only": 0,
+          "baseline_pass": 21,
+          "both_pass": 21,
+          "n": 24
+        },
+        "1": {
+          "assisted_at_cap": 2,
+          "assisted_only": 0,
+          "assisted_pass": 21,
+          "baseline_at_cap": 2,
+          "baseline_only": 0,
+          "baseline_pass": 21,
+          "both_pass": 21,
+          "n": 24
+        }
+      },
+      "different_text_pairs": 12,
+      "exact_pairs": 36,
+      "full_speedup": 1.6510369631661028,
+      "speed_ci": [
+        1.5740171801949627,
+        1.7361831597388118
+      ]
+    },
+    "llama-code/k16": {
+      "acceptance": 0.5208890718254785,
+      "both_pass_assisted_s": 73.10828302800655,
+      "both_pass_baseline_s": 104.52058123797178,
+      "both_pass_speedup": 1.4296681156898694,
+      "by_rep": {
+        "0": {
+          "assisted_at_cap": 18,
+          "assisted_only": 0,
+          "assisted_pass": 17,
+          "baseline_at_cap": 18,
+          "baseline_only": 0,
+          "baseline_pass": 17,
+          "both_pass": 17,
+          "n": 24
+        },
+        "1": {
+          "assisted_at_cap": 18,
+          "assisted_only": 0,
+          "assisted_pass": 17,
+          "baseline_at_cap": 18,
+          "baseline_only": 0,
+          "baseline_pass": 17,
+          "both_pass": 17,
+          "n": 24
+        }
+      },
+      "different_text_pairs": 6,
+      "exact_pairs": 42,
+      "full_speedup": 1.5806296533219593,
+      "speed_ci": [
+        1.4112163640383404,
+        1.7750831824829671
+      ]
+    },
+    "llama-code/k8": {
+      "acceptance": 0.6958279197343727,
+      "both_pass_assisted_s": 63.62940205167979,
+      "both_pass_baseline_s": 104.52058123797178,
+      "both_pass_speedup": 1.6426459760391932,
+      "by_rep": {
+        "0": {
+          "assisted_at_cap": 18,
+          "assisted_only": 0,
+          "assisted_pass": 17,
+          "baseline_at_cap": 18,
+          "baseline_only": 0,
+          "baseline_pass": 17,
+          "both_pass": 17,
+          "n": 24
+        },
+        "1": {
+          "assisted_at_cap": 18,
+          "assisted_only": 0,
+          "assisted_pass": 17,
+          "baseline_at_cap": 18,
+          "baseline_only": 0,
+          "baseline_pass": 17,
+          "both_pass": 17,
+          "n": 24
+        }
+      },
+      "different_text_pairs": 4,
+      "exact_pairs": 44,
+      "full_speedup": 1.7492107216947397,
+      "speed_ci": [
+        1.6411400461751804,
+        1.8661154411519427
+      ]
+    }
+  },
+  "llama_baseline_cap_change_by_rep": {
+    "0": {
+      "newly_failing": 0,
+      "newly_passing": 4,
+      "short_eos": 6,
+      "short_eos_same_tokens": 6
+    },
+    "1": {
+      "newly_failing": 0,
+      "newly_passing": 4,
+      "short_eos": 6,
+      "short_eos_same_tokens": 6
+    }
+  },
+  "original_bug_detected": 80,
+  "scored_requests": 816,
+  "unique_problem_texts": 157,
+  "unique_problems": 80
+}

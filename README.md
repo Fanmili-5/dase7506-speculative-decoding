@@ -4,7 +4,9 @@ DASE7506 course project on whether a smaller language model can help a larger on
 
 ## Results
 
-The completed study covers **three public benchmarks and 144 distinct natural prompts**: 32 translation/summarization prompts from Spec-Bench, 32 GSM8K arithmetic questions, and 80 Python repairs from HumanEvalFix (32 initial and two disjoint groups of 24). We recorded **1,680 timed natural requests**: 1,040 with Qwen3.5-4B, 368 with Qwen3.5-9B, and 272 with Llama 3.1 8B. We recorded 24 additional copy requests, 80 fixed-length standalone timings and 11 pilot requests.
+The completed study covers **three public benchmarks and 144 distinct natural prompts**: 32 translation/summarization prompts from Spec-Bench, 32 GSM8K arithmetic questions, and 80 Python repairs from HumanEvalFix (32 initial and two disjoint groups of 24). We recorded **1,776 timed natural requests**: 1,040 with Qwen3.5-4B, 368 with Qwen3.5-9B, and 368 with Llama 3.1 8B. We recorded 24 additional copy requests, 80 fixed-length standalone timings and 11 pilot requests.
+
+The official Python tests give the same pass/fail outcome for ordinary and assisted decoding on every paired request in this sample. On the shared 24 repairs, Qwen 9B passes 14 and Llama 8B passes 17 at the 256-token limit. With a 512-token limit, both Llama modes pass 21/24. Across those 24 questions the longer-cap speedup is **1.651×** (95% prompt-bootstrap interval **1.574–1.736**), or **1.639×** on pairs where both programs pass. The audit covers 816 timed responses and 157 distinct problem/answer combinations. [Functional test scores](results/code-quality/summary.json) · [Raw longer-output timings](results/llama-code-long).
 
 On the 24 Python repairs, the same 16-token draft reached **1.307×** pooled speedup for 9B (95% prompt-bootstrap interval **1.202–1.416**), versus **0.966×** for 4B (0.876–1.063). The 9B workload fell from 143.81 to 110.02 seconds. Twenty of 24 questions finished faster with exact outputs in both passes, versus 12/24 for 4B. The 9B result on the 44/48 token-identical pairs was 1.315×. [Target comparison](results/target-comparison.json) · [Paired code requests](results/9b-code-analysis/paired.csv).
 
@@ -86,7 +88,7 @@ The follow-up uses 32 problems from [HumanEvalFix (Python), OctoPack](https://gi
 
 Across the 32 independent Python repairs, the best pooled speedup in the extension was 0.768× at K = 8 (95% interval 0.622–0.893). Three of 32 prompts were faster in both timing repetitions with identical output. On GSM8K, K = 8 reached 0.616× (0.579–0.654) and did not win any paired request. Every configuration returned the correct number on 27/32 questions in each pass. [Extended results](results/transfer-summary.json) · [Per-request extension measurements](results/extension-analysis/paired.csv).
 
-The extended benchmark retains the same server, models, precision, measurement endpoints, warm-ups and device. Each example runs with an output cap of 256 at K = 0, 4, and 8 twice in reversed configuration order (384 requests). K = 4 had the lowest latency in the primary natural workloads; K = 8 was the only configuration with a positive aggregate speedup in the copying diagnostic. K = 0 is the unassisted baseline. For GSM8K we additionally compare a numeric answer on the instructed final line with the official answer; a missing or truncated final line counts as incorrect. Numerical scores are descriptive of these prompts and output caps. HumanEvalFix is used as a code-repair workload; program test pass rates are outside these measurements.
+The extended benchmark retains the same server, models, precision, measurement endpoints, warm-ups and device. Each example runs with an output cap of 256 at K = 0, 4, and 8 twice in reversed configuration order (384 requests). K = 4 had the lowest latency in the primary natural workloads; K = 8 was the only configuration with a positive aggregate speedup in the copying diagnostic. K = 0 is the unassisted baseline. For GSM8K we additionally compare a numeric answer on the instructed final line with the official answer; a missing or truncated final line counts as incorrect. Numerical scores are descriptive of these prompts and output caps. The functional audit below grades the returned repairs with the official unit tests.
 
 ```bash
 python3 src/fetch_extension.py data
@@ -148,3 +150,34 @@ python3 src/check_transfer.py results results/transfer-replication.json paper/ll
 ```
 
 Use the published [Llama 3.1 and 3.2 instruction format](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama3_1). Reserve about 19 GB of additional disk space for the two Llama files. The optional `--smoke-test` schedules one code prompt in each setting and needs a separate output directory. The two Llama checkpoints also use the same fixed-64-token standalone workload as Qwen, with 32 timing requests. To regenerate per-request comparisons from complete runs, pass each run directory to `src/analyze.py` as described above.
+
+## Do the faster repairs pass the tests?
+
+The accuracy audit uses the `test` field from the pinned [HumanEvalPack Python split](https://huggingface.co/datasets/bigcode/humanevalpack). For each response it runs the first Python-tagged or untagged fenced block, or the whole response if no such fence appears. An open fence extends to the end of the response. The submitted code must define the requested function. The harness supplies any original question helpers needed by the official tests in a separate namespace. Syntax errors, exceptions, failed assertions and timeouts count as failures. Both timing passes are scored and displayed separately in the JSON. The table also reports latency on the subset where both modes pass.
+
+Rebuild the paper table and verify score-to-timing hashes on any machine using the published per-response scores and timing rows. This step requires only Python's standard library.
+
+```bash
+python3 src/summarize_repairs.py results --table paper/repair-quality-table.tex > results/code-quality/summary.json
+```
+
+On Linux with Python 3.10+ and the system library `libseccomp.so.2`, the following two commands independently execute the official tests on the archived answers. They need no GPU, model weights or third-party Python packages. The [answer archive](results/code-quality/answers.jsonl) contains one delivered response per unique problem/text pair. The [HumanEval](results/code-quality/LICENSE-HumanEval.txt) and [OctoPack](results/code-quality/LICENSE-OctoPack.txt) notices cover portions originating in the public problems.
+
+```bash
+python3 src/fetch_extension.py data
+python3 src/score_repairs.py --data data --verify-archive results/code-quality
+```
+
+The longer-cap analysis files can be regenerated with `python3 src/analyze.py results/llama-code-long results/llama-code-long-analysis`. To repeat the longer-output experiment, use the same `llama` shell array as above. This holds all 24 inputs fixed, raises the cap from 256 to 512 and repeats ordinary generation and K = 8 in reversed order after warm-up.
+
+```bash
+python3 src/extension.py "${llama[@]}" --code-length-check --out runs/llama-code-long
+```
+
+To rerun the official tests on fresh generations, keep the `*.tokens.private` files from the six Python runs (`extension`, `code-holdout`, `9b-code`, `9b-code-confirmation`, `llama-code` and `llama-code-long`). The scorer on Linux uses Python 3.10+, `libseccomp.so.2` (Ubuntu package `libseccomp2`), and the pinned engine's `gguf-py` package. The scoring pass uses CPU. Every token sequence and detokenized UTF-8 response must match the original timing record's SHA-256 before scoring. A fresh isolated worker executes each distinct question/response with fixed seed 7506, a two-second CPU allowance and a five-second wall limit. Canonical and buggy reference functions serve as positive and negative controls.
+
+```bash
+python3 -m pip install ./external/llama.cpp/gguf-py
+python3 src/score_repairs.py --runs runs --data data --models models --out runs/code-quality
+python3 src/summarize_repairs.py runs --table paper/repair-quality-table.tex > runs/code-quality/summary.json
+```

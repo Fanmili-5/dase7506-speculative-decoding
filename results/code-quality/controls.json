@@ -1,0 +1,322 @@
+{
+  "Python/0": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/1": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/102": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/107": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/109": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/116": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/118": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/119": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/12": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/121": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/122": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/124": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/125": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/126": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/127": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/13": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/130": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/131": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/135": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/138": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/140": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/144": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/147": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/148": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/149": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/15": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/152": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/153": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/154": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/155": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/157": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/159": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/161": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/162": {
+    "buggy_solution": "runtime_error",
+    "canonical_solution": "pass"
+  },
+  "Python/19": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/2": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/20": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/21": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/22": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/25": {
+    "buggy_solution": "runtime_error",
+    "canonical_solution": "pass"
+  },
+  "Python/28": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/36": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/38": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/4": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/41": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/42": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/43": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/44": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/45": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/46": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/48": {
+    "buggy_solution": "runtime_error",
+    "canonical_solution": "pass"
+  },
+  "Python/49": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/5": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/50": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/55": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/57": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/58": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/59": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/60": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/61": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/62": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/63": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/64": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/66": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/67": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/68": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/69": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/7": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/70": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/72": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/74": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/75": {
+    "buggy_solution": "runtime_error",
+    "canonical_solution": "pass"
+  },
+  "Python/76": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/80": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/81": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/82": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/88": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/9": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/95": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  },
+  "Python/98": {
+    "buggy_solution": "failed_test",
+    "canonical_solution": "pass"
+  }
+}

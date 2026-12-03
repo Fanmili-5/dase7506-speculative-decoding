@@ -64,18 +64,23 @@ def main():
                         help="Compare ordinary decoding and an eight-token draft on the original 32 math questions.")
     cohort.add_argument("--code-confirmation", action="store_true",
                         help="Compare ordinary decoding and a 16-token draft on a new 24-question cohort.")
+    cohort.add_argument("--code-length-check", action="store_true",
+                        help="Repeat the 24 held-out repairs at a 512-token cap, target alone and K=8.")
     p.add_argument("--chat-template", choices=("qwen", "llama"), default="qwen")
     p.add_argument("--smoke-test", action="store_true",
                    help="Check one prompt per setting in the first pass using a separate output directory.")
     args=p.parse_args()
     template = llama_chat if args.chat_template == "llama" else chat
-    rows=load(args.data_dir,args.code_holdout,args.code_confirmation)
+    rows=load(args.data_dir,args.code_holdout or args.code_length_check,args.code_confirmation)
+    cap = 512 if args.code_length_check else 256
     schedule = [[0,8,16],[16,8,0]] if args.code_holdout else [[0,4,8],[8,4,0]]
     if args.math_only:
         rows=[row for row in rows if row["task"]=="gsm8k"]
         schedule=[[0,8],[8,0]]
     if args.code_confirmation:
         schedule = [[0,16],[16,0]]
+    if args.code_length_check:
+        schedule = [[0,8],[8,0]]
     if args.smoke_test:
         rows = rows[:1]
         schedule = schedule[:1]
@@ -86,7 +91,7 @@ def main():
             dest=args.out/(tag+".jsonl")
             if dest.exists():
                 existing=list(map(json.loads,dest.read_text().splitlines()))
-                if len(existing)==len(rows) and {e["qid"] for e in existing}=={r["qid"] for r in rows}:
+                if len(existing)==len(rows) and all(e["cap"] == cap for e in existing) and {e["qid"] for e in existing}=={r["qid"] for r in rows}:
                     continue
                 raise RuntimeError(f"Archive incomplete {tag} before restarting")
             with server(args,k,tag) as client:
@@ -97,15 +102,15 @@ def main():
                 random.Random(701+rep).shuffle(jobs)
                 for r in jobs:
                     token_ids=prompts[r["qid"]]
-                    if len(token_ids)+256>4096:
+                    if len(token_ids)+cap>4096:
                         raise ValueError("Context budget exceeded")
                     content=[]
-                    stats,answer=client.complete(token_ids,256,content)
+                    stats,answer=client.complete(token_ids,cap,content)
                     if r["task"]=="gsm8k":
                         matches=FINAL_NUMBER.findall("".join(content))
                         val=Decimal(matches[-1].replace(",","")) if matches else None
                         stats.update(parsed_answer=val is not None,correct_number=val==Decimal(r["gold"]))
-                    key={"rep":rep,"k":k,"qid":r["qid"],"cap":256}
+                    key={"rep":rep,"k":k,"qid":r["qid"],"cap":cap}
                     append(args.out/(tag+".tokens.private"),{**key,"ids":answer})
                     append(dest,{**key,"task":r["task"],"band":"all","input_tokens":len(token_ids),
                                  "prompt_sha256":digest(token_ids),**stats})

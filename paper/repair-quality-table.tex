@@ -1,0 +1,11 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Python repair accuracy and latency. Pass counts are per 24 questions in the first timing pass. The final columns give speedup on all requests and on pairs where both repairs passed, pooling both passes.}
+\label{tab:quality}
+\begin{tabular}{lrrrrrr}\toprule
+Target & $K$ & Cap & Alone & Draft & All & Both pass \\ \midrule
+Qwen 4B & 16 & 256 & 13 & 13 & 0.966 & 0.969 \\
+Qwen 9B & 16 & 256 & 14 & 14 & 1.307 & 1.244 \\
+Qwen 9B (new) & 16 & 256 & 18 & 18 & 1.350 & 1.308 \\
+Llama 8B & 8 & 256 & 17 & 17 & 1.749 & 1.643 \\
+Llama 8B & 8 & 512 & 21 & 21 & 1.651 & 1.639 \\
+\bottomrule\end{tabular}\end{table}
