@@ -6,6 +6,8 @@ DASE7506 project on speculative decoding during single-GPU inference. We compare
 
 ## Main experiments against target-only decoding
 
+At the common K=8 and 256-token output cap, seven of 12 model-task comparisons were slower and three were faster by pointwise 95% paired prompt-bootstrap intervals. The other two intervals included parity. The three clear speedups were Qwen 9B on Python repair and Llama 8B on Python repair and summarization. [All 12 comparisons](paper/workload-table.tex)
+
 The study covers **three public benchmarks and 144 distinct natural prompts**: 32 translation/summarization prompts from Spec-Bench, 32 GSM8K arithmetic questions, and 80 Python repairs from HumanEvalFix (32 initial and two disjoint groups of 24). We recorded **2,032 timed natural requests**, including 1,040 with Qwen3.5-4B, 496 with Qwen3.5-9B and 496 with Llama 3.1 8B. We recorded 24 additional copy requests, 80 fixed-length standalone timings and 11 pilot requests.
 
 The official Python tests give the same pass/fail outcome for ordinary and assisted decoding on every paired request in this sample. On the shared 24 repairs, Qwen 9B passes 14 and Llama 8B passes 17 at the 256-token limit. With a 512-token limit, both Llama modes pass 21/24. Across those 24 questions the longer-cap speedup is **1.651×** (95% prompt-bootstrap interval **1.574–1.736**), or **1.639×** on pairs where both programs pass. The audit covers 816 timed responses and 157 distinct problem/answer combinations. [Functional test scores](results/code-quality/summary.json) · [Raw longer-output timings](results/llama-code-long).
