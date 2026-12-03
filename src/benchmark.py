@@ -120,12 +120,14 @@ def append(path, record):
 
 
 @contextlib.contextmanager
-def server(args, k, tag):
+def server(args, k, tag, spec_args=None):
     cmd = [str(args.server), "-m", str(args.target), "-ngl", "99", "-fa", "on",
            "--host", "127.0.0.1", "--port", str(args.port), "--parallel", "1",
            "-c", "4096", "-b", "512", "-ub", "512", "--no-cache-prompt", "--cache-ram", "0",
            "--metrics", "-t", "4"]
-    if k:
+    if spec_args is not None:
+        cmd += spec_args
+    elif k:
         cmd += ["--spec-type", "draft-simple", "-md", str(args.draft), "-ngld", "99",
                 "--spec-draft-n-max", str(k), "--spec-draft-n-min", "1", "--spec-draft-p-min", "0"]
     append(args.out / "commands.jsonl", {"tag": tag, "args": cmd})
