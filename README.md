@@ -1,12 +1,12 @@
 # Can a small draft model speed up a larger language model?
 
-DASE7506 project on speculative decoding during single-GPU inference. We compare ordinary generation with an external small-model drafter across translation, summarization, arithmetic and Python repair. The experiment varies the draft length, output cap and Qwen target checkpoint, and repeats the arithmetic and code comparisons with Llama.
+DASE7506 project on speculative decoding during single-GPU inference. We compare ordinary generation with an external small-model drafter across translation, summarization, arithmetic and Python repair. The experiment varies the draft length, output cap and Qwen target checkpoint, and compares the three model pairs across all four tasks at a common draft length and output cap.
 
 [Report](paper/main.pdf) · [Cross-workload overview](paper/workload-table.tex) · [Qwen 4B/9B comparison](results/target-comparison.json) · [Cross-family comparison](results/transfer-replication.json) · [Functional scores](results/code-quality/summary.json)
 
 ## Main experiments against target-only decoding
 
-The study covers **three public benchmarks and 144 distinct natural prompts**: 32 translation/summarization prompts from Spec-Bench, 32 GSM8K arithmetic questions, and 80 Python repairs from HumanEvalFix (32 initial and two disjoint groups of 24). We recorded **1,776 timed natural requests**: 1,040 with Qwen3.5-4B, 368 with Qwen3.5-9B, and 368 with Llama 3.1 8B. We recorded 24 additional copy requests, 80 fixed-length standalone timings and 11 pilot requests.
+The study covers **three public benchmarks and 144 distinct natural prompts**: 32 translation/summarization prompts from Spec-Bench, 32 GSM8K arithmetic questions, and 80 Python repairs from HumanEvalFix (32 initial and two disjoint groups of 24). We recorded **2,032 timed natural requests**, including 1,040 with Qwen3.5-4B, 496 with Qwen3.5-9B and 496 with Llama 3.1 8B. We recorded 24 additional copy requests, 80 fixed-length standalone timings and 11 pilot requests.
 
 The official Python tests give the same pass/fail outcome for ordinary and assisted decoding on every paired request in this sample. On the shared 24 repairs, Qwen 9B passes 14 and Llama 8B passes 17 at the 256-token limit. With a 512-token limit, both Llama modes pass 21/24. Across those 24 questions the longer-cap speedup is **1.651×** (95% prompt-bootstrap interval **1.574–1.736**), or **1.639×** on pairs where both programs pass. The audit covers 816 timed responses and 157 distinct problem/answer combinations. [Functional test scores](results/code-quality/summary.json) · [Raw longer-output timings](results/llama-code-long).
 
@@ -67,7 +67,9 @@ python3 src/summarize_transfer.py results/extension-analysis paper/transfer-tabl
 python3 src/holdout_summary.py results/holdout-analysis results/holdout-summary.json paper/holdout-table.tex
 python3 src/make_figures.py results/analysis/summary.json paper/speedup.pdf --diagnostic results/diagnostic-analysis/summary.json --extension results/extension-analysis/summary.json
 python3 src/make_tables.py results/analysis/summary.json paper/measurements.tex
+python3 src/summarize_workloads.py results results/matched-workloads > results/matched-workloads/summary.json
 python3 src/make_tables.py --workload-overview results paper/workload-table.tex
+python3 src/make_tables.py --text-metrics results/matched-workloads/summary.json paper/text-metrics.tex
 tectonic paper/main.tex
 ```
 
@@ -83,6 +85,24 @@ The GGUF vocabulary audit can be regenerated after installing the pinned engine'
 PYTHONPATH=external/llama.cpp/gguf-py python3 src/tokenizer_audit.py \
   models/Qwen3.5-4B-BF16.gguf models/Qwen3.5-0.8B-BF16.gguf tokenizer-audit.json
 ```
+
+## Matched translation and summarization
+
+At K=8 and a 256-token cap, Qwen 9B reached 0.674× on translation and 0.511× on summarization. Llama 8B reached **1.189×** on summarization (95% interval 1.150–1.236), or 1.193× on the 24 token-identical pairs. Its translation interval included parity (1.036×, 0.946–1.125). Qwen 9B used exactly the same input token sequences as the archived Qwen 4B controls.
+
+Use the same 16 translation and 16 summarization prompts with the Qwen 9B and Llama 8B checkpoints, each paired with its earlier external draft model. Keep the 256-token cap and compare the target alone to K=8 in two reversed-order timing passes. The reducer checks prompt IDs, request order, length strata, full prefill and within-target prompt token hashes against the original 4B archive. The same source prompts are templated separately for Qwen and Llama. Bootstraps resample questions within each length stratum and retain both timing passes. [Frozen protocol](paper/matched-workload-protocol.md) · [Results and metrics](results/matched-workloads/summary.json)
+
+After downloading the models described below, repeat inference on a single idle A100:
+
+```bash
+for family in qwen llama; do
+    python3 src/matched_workloads.py --family "$family" --server build/bin/llama-server \
+      --models models --data data/questions.jsonl --out "runs/matched-workloads/$family"
+done
+python3 src/summarize_workloads.py results runs/matched-workloads
+```
+
+This analysis reuses the 256-token Qwen 4B slice already in `results/raw`. To use all fresh observations, run `src/benchmark.py` with the 4B target, then place those results in a `raw` subdirectory of the first directory passed to the reducer. Each raw record archives timing and output hashes. UTF-8 token reconstruction is verified against the same streamed text outside the timed interval.
 
 ## Independent test sets
 

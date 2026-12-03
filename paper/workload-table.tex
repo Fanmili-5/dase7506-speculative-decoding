@@ -1,10 +1,10 @@
 \begin{table*}[t]\centering\small
-\caption{End-to-end speedup from adding an external draft model relative to each target decoding alone. Parentheses give 95\% paired prompt-bootstrap intervals. Dashes mark unmeasured combinations. Table~\ref{tab:main} and the later sections report the other configurations and replications.}
+\caption{End-to-end speedup from adding an external draft model relative to each target decoding alone. All rows share a 256-token output cap. Parentheses give 95\% paired prompt-bootstrap intervals. Both code rows use the same 24 prompts.}
 \label{tab:workloads}
 \begin{tabular}{lrrlll}\toprule
 Task & Prompts & $K$ & Qwen 0.8B $\to$ 4B & Qwen 0.8B $\to$ 9B & Llama 1B $\to$ 8B \\ \midrule
-Translation & 16 & 4 & 0.462 (0.425--0.511) & -- & -- \\
-Summarization & 16 & 4 & 0.432 (0.418--0.445) & -- & -- \\
+Translation & 16 & 8 & 0.417 (0.379--0.466) & 0.674 (0.584--0.810) & 1.036 (0.946--1.125) \\
+Summarization & 16 & 8 & 0.382 (0.367--0.399) & 0.511 (0.453--0.564) & 1.189 (1.150--1.236) \\
 Arithmetic & 32 & 8 & 0.616 (0.579--0.654) & 0.717 (0.581--0.855) & 1.269 (0.874--1.775) \\
 Code repair & 24 & 8 & 0.876 (0.822--0.930) & 1.184 (1.116--1.251) & 1.749 (1.641--1.866) \\
 Code repair & 24 & 16 & 0.966 (0.876--1.063) & 1.307 (1.202--1.416) & 1.581 (1.411--1.775) \\

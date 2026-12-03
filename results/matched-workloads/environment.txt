@@ -1,0 +1,9 @@
+name, driver_version, memory.total [MiB], compute_cap, power.limit [W], clocks.max.sm [MHz], clocks.max.memory [MHz]
+NVIDIA A100-PCIE-40GB, 595.71.05, 40960 MiB, 8.0, 250.00 W, 1410 MHz, 1215 MHz
+52019787efdd1e04aa1e53d4bf4cd7a0b237daba30a7f19b0878c6b54449cedc  build/bin/llama-server
+4b6d33e79484f9841c487ee87d1cf6aa8c6066f61d5d482ff09e5a007fafdf04  data/questions.jsonl
+bdf0989bcfb80729ee415edb5abdb95b8d4140788fe42fb8bd32634c188f2187  factorial-src/matched_workloads.py
+Python 3.12.3
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0

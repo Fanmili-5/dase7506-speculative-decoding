@@ -1,0 +1,326 @@
+{
+  "llama8": {
+    "peak_mib_by_pass": {
+      "0": [
+        15465,
+        15465
+      ],
+      "8": [
+        18045,
+        18045
+      ]
+    },
+    "tasks": {
+      "summarization": {
+        "assisted": {
+          "acceptance": 0.41254243344648917,
+          "accepted": 4618,
+          "ci": [
+            1.1501215152387143,
+            1.2361151322566475
+          ],
+          "decode_tps": 90.70055893864641,
+          "e2e_tps": 86.60747237834107,
+          "equal_speed": 1.193496267826179,
+          "exact": 24,
+          "median_ttft_ms": 98.71128853410482,
+          "n": 32,
+          "prompts": 16,
+          "proposed": 11194,
+          "speed": 1.1890047534977835,
+          "tok": 6060,
+          "wall_s": 69.97086779680103,
+          "wins": 30
+        },
+        "ordinary": {
+          "acceptance": null,
+          "accepted": 0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "decode_tps": 76.1680742234239,
+          "e2e_tps": 73.58553880603951,
+          "equal_speed": 1.0,
+          "exact": 32,
+          "median_ttft_ms": 93.24998082593083,
+          "n": 32,
+          "prompts": 16,
+          "proposed": 0,
+          "speed": 1.0,
+          "tok": 6122,
+          "wall_s": 83.1956944167614,
+          "wins": 0
+        },
+        "qwen4_matching_input_hashes": 0,
+        "speed_by_pass": [
+          1.1913859748924283,
+          1.186626844555438
+        ]
+      },
+      "translation": {
+        "assisted": {
+          "acceptance": 0.3447368421052632,
+          "accepted": 524,
+          "ci": [
+            0.9461482192260752,
+            1.1249634137191524
+          ],
+          "decode_tps": 80.25415628316021,
+          "e2e_tps": 76.46327303383084,
+          "equal_speed": 1.035864289636054,
+          "exact": 32,
+          "median_ttft_ms": 25.620154570788145,
+          "n": 32,
+          "prompts": 16,
+          "proposed": 1520,
+          "speed": 1.035864289636054,
+          "tok": 746,
+          "wall_s": 9.756317907944322,
+          "wins": 18
+        },
+        "ordinary": {
+          "acceptance": null,
+          "accepted": 0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "decode_tps": 76.49507878336652,
+          "e2e_tps": 73.81591758578323,
+          "equal_speed": 1.0,
+          "exact": 32,
+          "median_ttft_ms": 22.385945543646812,
+          "n": 32,
+          "prompts": 16,
+          "proposed": 0,
+          "speed": 1.0,
+          "tok": 746,
+          "wall_s": 10.106221319176257,
+          "wins": 0
+        },
+        "qwen4_matching_input_hashes": 0,
+        "speed_by_pass": [
+          1.035939347071914,
+          1.0357892515966693
+        ]
+      }
+    }
+  },
+  "qwen4": {
+    "peak_mib_by_pass": {
+      "0": [
+        8807,
+        8797
+      ],
+      "8": [
+        10381,
+        10371
+      ]
+    },
+    "tasks": {
+      "summarization": {
+        "assisted": {
+          "acceptance": 0.307480179248535,
+          "accepted": 3568,
+          "ci": [
+            0.3673762944275272,
+            0.3989607221316696
+          ],
+          "decode_tps": 38.681685291172975,
+          "e2e_tps": 37.63599178467931,
+          "equal_speed": 0.3842868706936294,
+          "exact": 24,
+          "median_ttft_ms": 159.38799502328038,
+          "n": 32,
+          "prompts": 16,
+          "proposed": 11604,
+          "speed": 0.38245475986369404,
+          "tok": 6384,
+          "wall_s": 169.6248643193394,
+          "wins": 0
+        },
+        "ordinary": {
+          "acceptance": null,
+          "accepted": 0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "decode_tps": 104.8838050140648,
+          "e2e_tps": 97.97478179805468,
+          "equal_speed": 1.0,
+          "exact": 32,
+          "median_ttft_ms": 136.32807973772287,
+          "n": 32,
+          "prompts": 16,
+          "proposed": 0,
+          "speed": 1.0,
+          "tok": 6356,
+          "wall_s": 64.87383675016463,
+          "wins": 0
+        },
+        "qwen4_matching_input_hashes": 32,
+        "speed_by_pass": [
+          0.3851195553585099,
+          0.37977878825785716
+        ]
+      },
+      "translation": {
+        "assisted": {
+          "acceptance": 0.324438202247191,
+          "accepted": 462,
+          "ci": [
+            0.3792908377012114,
+            0.46607538476424504
+          ],
+          "decode_tps": 38.51971577389665,
+          "e2e_tps": 35.5270237988079,
+          "equal_speed": 0.43298583947082625,
+          "exact": 28,
+          "median_ttft_ms": 74.56618081778288,
+          "n": 32,
+          "prompts": 16,
+          "proposed": 1424,
+          "speed": 0.4173107130508878,
+          "tok": 800,
+          "wall_s": 22.51806975249201,
+          "wins": 0
+        },
+        "ordinary": {
+          "acceptance": null,
+          "accepted": 0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "decode_tps": 104.1912321395687,
+          "e2e_tps": 84.92043250035009,
+          "equal_speed": 1.0,
+          "exact": 32,
+          "median_ttft_ms": 62.02184874564409,
+          "n": 32,
+          "prompts": 16,
+          "proposed": 0,
+          "speed": 1.0,
+          "tok": 798,
+          "wall_s": 9.397031744942069,
+          "wins": 0
+        },
+        "qwen4_matching_input_hashes": 32,
+        "speed_by_pass": [
+          0.41902407772865524,
+          0.41557413289346273
+        ]
+      }
+    }
+  },
+  "qwen9": {
+    "peak_mib_by_pass": {
+      "0": [
+        15945,
+        15945
+      ],
+      "8": [
+        17519,
+        17519
+      ]
+    },
+    "tasks": {
+      "summarization": {
+        "assisted": {
+          "acceptance": 0.2941682435919491,
+          "accepted": 3420,
+          "ci": [
+            0.4529276666818668,
+            0.5639574418478684
+          ],
+          "decode_tps": 33.43269339249563,
+          "e2e_tps": 32.407907647858536,
+          "equal_speed": 0.5137338019172969,
+          "exact": 28,
+          "median_ttft_ms": 242.4885001964867,
+          "n": 32,
+          "prompts": 16,
+          "proposed": 11626,
+          "speed": 0.510599248595676,
+          "tok": 6236,
+          "wall_s": 192.42217263020575,
+          "wins": 1
+        },
+        "ordinary": {
+          "acceptance": null,
+          "accepted": 0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "decode_tps": 67.66577542714137,
+          "e2e_tps": 63.8163932897769,
+          "equal_speed": 1.0,
+          "exact": 32,
+          "median_ttft_ms": 202.65536522492766,
+          "n": 32,
+          "prompts": 16,
+          "proposed": 0,
+          "speed": 1.0,
+          "tok": 6270,
+          "wall_s": 98.25061675813049,
+          "wins": 0
+        },
+        "qwen4_matching_input_hashes": 32,
+        "speed_by_pass": [
+          0.5674244600779307,
+          0.4611169726441588
+        ]
+      },
+      "translation": {
+        "assisted": {
+          "acceptance": 0.3645833333333333,
+          "accepted": 490,
+          "ci": [
+            0.5840360326670719,
+            0.8103348336656996
+          ],
+          "decode_tps": 38.75425039756349,
+          "e2e_tps": 35.492344935137226,
+          "equal_speed": 0.6738617260257008,
+          "exact": 32,
+          "median_ttft_ms": 83.21951515972614,
+          "n": 32,
+          "prompts": 16,
+          "proposed": 1344,
+          "speed": 0.6738617260257008,
+          "tok": 806,
+          "wall_s": 22.709122247993946,
+          "wins": 1
+        },
+        "ordinary": {
+          "acceptance": null,
+          "accepted": 0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "decode_tps": 68.35242564304845,
+          "e2e_tps": 52.67007097207293,
+          "equal_speed": 1.0,
+          "exact": 32,
+          "median_ttft_ms": 73.45444755628705,
+          "n": 32,
+          "prompts": 16,
+          "proposed": 0,
+          "speed": 1.0,
+          "tok": 806,
+          "wall_s": 15.302808314561844,
+          "wins": 0
+        },
+        "qwen4_matching_input_hashes": 32,
+        "speed_by_pass": [
+          0.7644331705563854,
+          0.5855743680122183
+        ]
+      }
+    }
+  }
+}

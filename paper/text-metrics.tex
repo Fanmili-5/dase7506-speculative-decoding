@@ -1,0 +1,11 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Matched text generation, $K=8$, capped at 256 tokens. Rates count tokens after the first. Exact matches compare the 32 assisted outputs with their own target-only counterparts.}
+\label{tab:text-metrics}\begin{tabular}{llrrr}\toprule
+Target & Task & Tok/s (off/on) & Exact & Accepted \\ \midrule
+Qwen 4B & Trans. & 104.2/38.5 & 28/32 & 32.4\% \\
+Qwen 4B & Summ. & 104.9/38.7 & 24/32 & 30.7\% \\
+Qwen 9B & Trans. & 68.4/38.8 & 32/32 & 36.5\% \\
+Qwen 9B & Summ. & 67.7/33.4 & 28/32 & 29.4\% \\
+Llama 8B & Trans. & 76.5/80.3 & 32/32 & 34.5\% \\
+Llama 8B & Summ. & 76.2/90.7 & 24/32 & 41.3\% \\
+\bottomrule\end{tabular}\end{table}
