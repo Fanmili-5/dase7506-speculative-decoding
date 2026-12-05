@@ -1,0 +1,13 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Out-of-fold replay on 528 paired requests. Slow counts cases above 110\% of ordinary latency. Exact counts agreement with ordinary output tokens.}
+\label{tab:route}\begin{tabular}{lrrrr}\toprule
+Policy & Wall (s) & Draft & Slow & Exact \\ \midrule
+Target only & 1049.8 & 0 & 0 & 528 \\
+Always draft & 1288.4 & 528 & 276 & 486 \\
+Best fixed per model & 949.0 & 176 & 18 & 514 \\
+Task only & 976.1 & 144 & 27 & 520 \\
+Model + task, mean & 926.6 & 224 & 20 & 512 \\
+Model + task, margin & 926.9 & 208 & 14 & 512 \\
+Model + task, bound & 935.0 & 180 & 6 & 514 \\
+Hindsight oracle & 901.8 & 219 & 0 & 516 \\
+\bottomrule\end{tabular}\end{table}

@@ -33,6 +33,27 @@ A separate diagnostic used four highly repetitive copying prompts, each run twic
 
 [Paper (PDF)](paper/main.pdf) · [Per-request observations](results/analysis/paired.csv) · [Numerical summary](results/analysis/summary.json) · [Token fidelity audit](results/prefix-audit.csv) · [Hardware and software](results/environment.json)
 
+## Calibrate the draft switch
+
+The selector uses the application task and model pair before generation. It enables K=8 when the one-sided bootstrap bound on savings clears a five-point margin. It defaults to K=0 for unfamiliar cells. In retrospective four-fold replay, the primary eight-prompt rule used 935.0 s compared with 1,049.8 s for ordinary decoding and 949.0 s for the calibrated per-model fixed mode. Requests slowing by over 10% fell from 18 to six relative to the per-model policy. The advantage in total wall time against that policy varied with calibration splits. [Replay protocol](paper/routing-protocol.md) · [Summary](results/routing/summary.json) · [Every paired decision](results/routing/decisions.csv)
+
+The commands below reproduce the replay and the paper table from archived timings, then build a profile and query the rule.
+
+```bash
+python3 src/route_draft.py replay results results/routing --table paper/routing-table.tex
+python3 src/route_draft.py fit results /tmp/draft-profile.json
+python3 src/route_draft.py decide /tmp/draft-profile.json llama8 humanevalfix
+```
+
+For the inference client, supply a prompt text file and two already-warmed local llama.cpp servers using the same target and template. One server runs ordinary decoding. The other uses the corresponding external draft at K=8. Use the original precision and serving settings when reusing the profile.
+
+```bash
+python3 src/route_draft.py infer /tmp/draft-profile.json qwen9 humanevalfix prompt.txt \
+  --ordinary-port 18742 --draft-port 18743
+```
+
+Each call returns the chosen draft limit, generated text and request timings. The two-endpoint client is a reference for integration. The released measurements replay the two modes from their isolated runs. A live latency measurement must charge dispatch, worker co-residency and switching if applicable.
+
 ## Reproduce the measurements
 
 The reference machine has Ubuntu 22.04, CUDA Toolkit 12.8, driver 595.71.05 and Python 3.12.3. Install Git, curl, CMake, a C++ compiler, the CUDA toolkit with nvcc, and Python 3. The benchmark uses only the Python standard library. Reserve about 20 GB of disk space plus temporary build space. From the repository root run:
