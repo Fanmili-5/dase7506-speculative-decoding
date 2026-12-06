@@ -1,0 +1,42 @@
+\subsection{Replication with the 14B target}
+The larger target fits on the same device with a sampled peak of 31,194 MiB. The study measures 1,224 timed requests across 36 of the 8B confirmation prompts, with 72 executions per method. Calibration selects the native six-token chain. The basic feedback policy reaches $1.055\times$ this chain on all pairs ($[1.031,1.078]$) and $1.035\times$ on 52 identical outputs ($[1.010,1.062]$). It also reaches $1.030\times$ the seven-row six-token chain on 52 identical outputs ($[1.003,1.059]$). Its speed over the fixed early fork on their identical outputs is $1.060\times$ ($[1.032,1.090]$). Its all-request speed over the ordinary target is $1.634\times$ ($[1.570,1.699]$). The measured throughput is 34.6 tokens/s for feedback, 32.7 for the tuned chain, and 21.1 for the ordinary target.
+
+The 14B benefit is largest on the summarization sample, where feedback reaches $1.111\times$ the tuned chain on all requests ($[1.072,1.143]$). The intervals for code repair and arithmetic include parity. The early fork uses the alternative in 322 rounds. On its 54 matched outputs it reaches $1.063\times$ its top-one ablation ($[1.047,1.080]$). The seven-row delayed fork has a comparable speed to the tuned chain when used for every round. The adaptive delayed-fork extension reaches $1.003\times$ the simpler adaptive policy on their 58 identical outputs ($[0.987,1.018]$).
+
+The 14B target-gap rule reaches $1.063\times$ the tuned chain on 54 identical outputs ($[1.036,1.091]$) and $1.090\times$ on all requests ($[1.064,1.114]$). It reaches $1.065\times$ the cache-only rule on their 56 identical outputs ($[1.037,1.100]$). The draft-gap variant reaches $1.072\times$ the tuned chain on its matched outputs. The direct target-to-draft score comparison reaches $1.001\times$ on their 68 identical outputs ($[0.983,1.020]$). The basic feedback rule uses 1,602 early forks, 1,402 deep chains and 90 target-only rounds. Its first-round ratio over the ordinary target is $0.761\times$ ($[0.746,0.775]$). An eager versus CUDA Graph four-token comparison in the same process yields $1.402\times$ for graphs with all 72 draft-assisted continuations identical. The executor overhead remains material at 14B.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{adaptive-tree-speed.pdf}
+\caption{End-to-end speed against the independently tuned native fixed chain. Each point uses paired wall times, with 95\% prompt-bootstrap intervals. The 8B and 14B panels use 120 and 72 total pairs per policy. The number of identical-output pairs varies by policy. Full counts and task scores are released with the timings.}
+\label{fig:adaptive-speed}
+\end{figure*}
+
+\subsection{Fidelity and task quality}
+The real BF16 draft test compares the two-row proposal graph with independent one-row graph calls. Their greedy predictions match at 190 of 192 evaluated positions. Repacking the tested branch cache preserves all 48 next-token decisions in the compaction checks. These finite-precision observations complement the isolated FP64 verification test.
+
+Table~\ref{tab:adaptive-tree-quality} scores all generated outputs. The basic feedback policy and each tuned chain yield the same code and arithmetic counts within each target size. Their summary ROUGE-L values differ by 0.0006 and 0.0029 for 8B and 14B, respectively. Relative to ordinary decoding, the paired difference for feedback in summary ROUGE-L is 0.0011 for 8B ($[-0.0054,0.0079]$) and $-0.0019$ for 14B ($[-0.0091,0.0030]$). These scores describe the tested prompts and the 192-token generation limit.
+
+\begin{table}[t]
+\centering
+\caption{Output quality on all requests. The pass and accuracy counts use both timing repetitions. The 8B study has 40 outputs per task and policy, and 14B has 24.}
+\label{tab:adaptive-tree-quality}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Target & Policy & Code & Math & ROUGE-L \\
+\midrule
+8B & Target only & 16/40 & 24/40 & 0.2182 \\
+   & Tuned fixed & 18/40 & 24/40 & 0.2199 \\
+   & Feedback & 18/40 & 24/40 & 0.2193 \\
+   & Target-gap & 18/40 & 24/40 & 0.2196 \\
+   & Draft-gap & 16/40 & 24/40 & 0.2212 \\
+\addlinespace[2pt]
+14B & Target only & 10/24 & 20/24 & 0.1974 \\
+    & Tuned fixed & 10/24 & 20/24 & 0.1984 \\
+    & Feedback & 10/24 & 20/24 & 0.1955 \\
+    & Target-gap & 10/24 & 20/24 & 0.1968 \\
+    & Draft-gap & 10/24 & 20/24 & 0.1968 \\
+\bottomrule
+\end{tabular}
+\end{table}

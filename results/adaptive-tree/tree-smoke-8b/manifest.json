@@ -1,0 +1,34 @@
+{
+  "target": "models/target",
+  "draft": "models/draft",
+  "draft_graph": 4096,
+  "dtype": "bf16",
+  "device": "cuda",
+  "data": "data",
+  "out": "runs/tree-smoke-8b",
+  "split": "smoke",
+  "cap": 48,
+  "reps": 1,
+  "per_task": 5,
+  "offset": 0,
+  "calibration_per_task": 5,
+  "route": null,
+  "policies": [
+    "ar",
+    "fixed4",
+    "ar-shaped",
+    "chain4",
+    "chain6",
+    "wide",
+    "wide_top1",
+    "feedback"
+  ],
+  "trace": true,
+  "stage": "smoke",
+  "selected": [
+    "smoke-code::smoke-code",
+    "smoke-math::smoke-math",
+    "smoke-text::smoke-text"
+  ],
+  "route_profile": null
+}

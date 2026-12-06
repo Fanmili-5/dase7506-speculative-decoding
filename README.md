@@ -1,6 +1,8 @@
 # Can a small draft model speed up a larger language model?
 
-DASE7506 project on speculative decoding during single-GPU inference. The adaptive study asks when the target should call an external drafter during generation. Its RTX 4080 SUPER experiment measures target-side routing, fixed widths, and a controlled change in drafter execution. [Adaptive report PDF](paper/adaptive-main.pdf) · [Adaptive report source](paper/adaptive-main.tex) · [Setup and protocol](paper/adaptive-protocol.md) · [Adaptive measurements](results/adaptive-4080)
+DASE7506 project on speculative decoding during single-GPU inference. The final study asks when the target should call an external drafter and how it should spend six draft nodes. The target can skip a round, use a deep chain, or explore two branches in one verification pass. [Report PDF](paper/adaptive-main.pdf) · [Report source](paper/adaptive-main.tex) · [Tree protocol and reproduction](paper/adaptive-tree-protocol.md) · [Tree measurements](results/adaptive-tree)
+
+The earlier RTX 4080 SUPER study measures when a small drafter repays its runtime cost. It includes fixed widths, target-side logit and hidden-state controls, a warmed CUDA Graph crossover, and the fixed-verifier-shape experiment. [Earlier setup and protocol](paper/adaptive-protocol.md) · [Earlier adaptive measurements](results/adaptive-4080)
 
 The earlier A100 study compares ordinary generation with an external small-model drafter across translation, summarization, arithmetic and Python repair. It varies draft length, output cap and target checkpoint, and compares three model pairs across all four tasks at a common draft length and output cap.
 

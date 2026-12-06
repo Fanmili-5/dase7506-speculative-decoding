@@ -1,0 +1,263 @@
+{
+  "cutoffs": [
+    5.5,
+    20.5
+  ],
+  "actions": [
+    [
+      "wide",
+      "wide",
+      "wide"
+    ],
+    [
+      "wide_late",
+      "wide_late",
+      "wide"
+    ],
+    [
+      "chain6",
+      "chain6",
+      "wide"
+    ]
+  ],
+  "pooled_actions": [
+    "wide",
+    "wide_late",
+    "wide"
+  ],
+  "cells": [
+    [
+      {
+        "prefixes": 23,
+        "cost_ms_token": {
+          "ar": 32.840984954458214,
+          "chain4": 26.05392115021294,
+          "chain6": 28.907691104043472,
+          "wide": 21.945854103458778,
+          "wide_late": 25.547700619105907
+        },
+        "used_pooled": false
+      },
+      {
+        "prefixes": 23,
+        "cost_ms_token": {
+          "ar": 33.76681151111489,
+          "chain4": 28.845085177038396,
+          "chain6": 31.17802159395069,
+          "wide": 25.9731739493353,
+          "wide_late": 28.487295714310473
+        },
+        "used_pooled": false
+      },
+      {
+        "prefixes": 0,
+        "cost_ms_token": {
+          "ar": 32.97589533030987,
+          "chain4": 48.69855168674673,
+          "chain6": 52.91858484270051,
+          "wide": 30.585067255831348,
+          "wide_late": 46.21649455899993
+        },
+        "used_pooled": true
+      }
+    ],
+    [
+      {
+        "prefixes": 25,
+        "cost_ms_token": {
+          "ar": 32.918592132627964,
+          "chain4": 19.77181729880419,
+          "chain6": 21.188875618723355,
+          "wide": 19.189064748325322,
+          "wide_late": 19.1592892368484
+        },
+        "used_pooled": false
+      },
+      {
+        "prefixes": 25,
+        "cost_ms_token": {
+          "ar": 32.95213259756565,
+          "chain4": 23.279760666984192,
+          "chain6": 24.213588663509913,
+          "wide": 23.195609515316264,
+          "wide_late": 22.475777626639665
+        },
+        "used_pooled": false
+      },
+      {
+        "prefixes": 0,
+        "cost_ms_token": {
+          "ar": 32.97589533030987,
+          "chain4": 48.69855168674673,
+          "chain6": 52.91858484270051,
+          "wide": 30.585067255831348,
+          "wide_late": 46.21649455899993
+        },
+        "used_pooled": true
+      }
+    ],
+    [
+      {
+        "prefixes": 25,
+        "cost_ms_token": {
+          "ar": 33.22893165051937,
+          "chain4": 17.286905711341017,
+          "chain6": 16.770632944250707,
+          "wide": 18.4756267313542,
+          "wide_late": 17.252754902636465
+        },
+        "used_pooled": false
+      },
+      {
+        "prefixes": 25,
+        "cost_ms_token": {
+          "ar": 32.688180543482304,
+          "chain4": 20.516618523957593,
+          "chain6": 19.115324694958094,
+          "wide": 22.186232762139166,
+          "wide_late": 20.12169375507669
+        },
+        "used_pooled": false
+      },
+      {
+        "prefixes": 0,
+        "cost_ms_token": {
+          "ar": 32.97589533030987,
+          "chain4": 48.69855168674673,
+          "chain6": 52.91858484270051,
+          "wide": 30.585067255831348,
+          "wide_late": 46.21649455899993
+        },
+        "used_pooled": true
+      }
+    ]
+  ],
+  "drafter": {
+    "cutoffs": [
+      2.0416666666666665,
+      9.375
+    ],
+    "actions": [
+      [
+        "wide",
+        "wide",
+        "wide"
+      ],
+      [
+        "chain4",
+        "wide_late",
+        "wide"
+      ],
+      [
+        "chain6",
+        "chain6",
+        "wide"
+      ]
+    ],
+    "pooled_actions": [
+      "wide",
+      "wide_late",
+      "wide"
+    ],
+    "cells": [
+      [
+        {
+          "prefixes": 23,
+          "cost_ms_token": {
+            "chain4": 27.61018418917252,
+            "chain6": 31.404792943171092,
+            "wide": 21.742580629045694,
+            "wide_late": 26.734864081327732
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 23,
+          "cost_ms_token": {
+            "chain4": 30.479349633396573,
+            "chain6": 33.73815548430021,
+            "wide": 25.885110747226527,
+            "wide_late": 29.686969704926014
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 8,
+          "cost_ms_token": {
+            "chain4": 51.68778356164694,
+            "chain6": 55.492151994258165,
+            "wide": 41.10872792080045,
+            "wide_late": 46.201495453715324
+          },
+          "used_pooled": false
+        }
+      ],
+      [
+        {
+          "prefixes": 22,
+          "cost_ms_token": {
+            "chain4": 21.01267147325463,
+            "chain6": 22.491092926689557,
+            "wide": 21.249935619861763,
+            "wide_late": 21.06603898721028
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 22,
+          "cost_ms_token": {
+            "chain4": 24.82260467315262,
+            "chain6": 25.705693668307184,
+            "wide": 25.543520336641986,
+            "wide_late": 24.733384953269475
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 7,
+          "cost_ms_token": {
+            "chain4": 48.69855168674673,
+            "chain6": 52.91858484270051,
+            "wide": 30.585067255831348,
+            "wide_late": 46.21649455899993
+          },
+          "used_pooled": true
+        }
+      ],
+      [
+        {
+          "prefixes": 28,
+          "cost_ms_token": {
+            "chain4": 16.38357877349994,
+            "chain6": 16.001395241593023,
+            "wide": 17.3781253573186,
+            "wide_late": 16.01378248542323
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 28,
+          "cost_ms_token": {
+            "chain4": 19.364073960565207,
+            "chain6": 18.23706120948296,
+            "wide": 20.87468928921054,
+            "wide_late": 18.70101705697694
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 0,
+          "cost_ms_token": {
+            "chain4": 48.69855168674673,
+            "chain6": 52.91858484270051,
+            "wide": 30.585067255831348,
+            "wide_late": 46.21649455899993
+          },
+          "used_pooled": true
+        }
+      ]
+    ]
+  },
+  "exact_window_reps": 322,
+  "total_window_reps": 330
+}

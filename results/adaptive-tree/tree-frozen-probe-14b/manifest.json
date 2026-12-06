@@ -1,0 +1,279 @@
+{
+  "route": "runs/tree-profile-14b/route.json",
+  "out": "runs/tree-frozen-probe-14b",
+  "target": "models/target14",
+  "draft": "models/draft",
+  "draft_graph": 4096,
+  "dtype": "bf16",
+  "device": "cuda",
+  "data": "data",
+  "per_task": 8,
+  "offset": 44,
+  "reps": 2,
+  "cap": 96,
+  "split": "confirmation",
+  "calibration_per_task": 5,
+  "frozen_route": {
+    "cutoffs": [
+      13.0,
+      21.125
+    ],
+    "actions": [
+      [
+        "wide",
+        "wide_late",
+        "wide"
+      ],
+      [
+        "chain6",
+        "chain6",
+        "wide"
+      ],
+      [
+        "chain6",
+        "chain6",
+        "wide"
+      ]
+    ],
+    "pooled_actions": [
+      "chain6",
+      "chain6",
+      "wide"
+    ],
+    "cells": [
+      [
+        {
+          "prefixes": 24,
+          "cost_ms_token": {
+            "ar": 51.325263765951,
+            "chain4": 32.63794436283848,
+            "chain6": 35.24564889973247,
+            "wide": 30.666296948876344,
+            "wide_late": 31.2764326032872
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 24,
+          "cost_ms_token": {
+            "ar": 50.91784421044091,
+            "chain4": 37.342237733194935,
+            "chain6": 39.784043749141226,
+            "wide": 35.79913536933336,
+            "wide_late": 35.54586835929917
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 0,
+          "cost_ms_token": {
+            "ar": 49.56069185088078,
+            "chain4": 54.002219904214144,
+            "chain6": 56.85140362338108,
+            "wide": 35.01622658222914,
+            "wide_late": 55.32944475611051
+          },
+          "used_pooled": true
+        }
+      ],
+      [
+        {
+          "prefixes": 23,
+          "cost_ms_token": {
+            "ar": 49.91573650065971,
+            "chain4": 22.58601600444445,
+            "chain6": 21.485240547917783,
+            "wide": 23.61048909801024,
+            "wide_late": 22.893242898487276
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 23,
+          "cost_ms_token": {
+            "ar": 50.144180453018,
+            "chain4": 26.605068095108514,
+            "chain6": 24.77338040092339,
+            "wide": 28.127672737119376,
+            "wide_late": 27.158026102810137
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 0,
+          "cost_ms_token": {
+            "ar": 49.56069185088078,
+            "chain4": 54.002219904214144,
+            "chain6": 56.85140362338108,
+            "wide": 35.01622658222914,
+            "wide_late": 55.32944475611051
+          },
+          "used_pooled": true
+        }
+      ],
+      [
+        {
+          "prefixes": 26,
+          "cost_ms_token": {
+            "ar": 48.749249106129774,
+            "chain4": 20.511854828699775,
+            "chain6": 18.695439853064425,
+            "wide": 21.85950612591714,
+            "wide_late": 20.642887614667416
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 26,
+          "cost_ms_token": {
+            "ar": 49.05113491874475,
+            "chain4": 23.489903399477836,
+            "chain6": 20.95563617813123,
+            "wide": 25.429652638963816,
+            "wide_late": 23.779901683978412
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 0,
+          "cost_ms_token": {
+            "ar": 49.56069185088078,
+            "chain4": 54.002219904214144,
+            "chain6": 56.85140362338108,
+            "wide": 35.01622658222914,
+            "wide_late": 55.32944475611051
+          },
+          "used_pooled": true
+        }
+      ]
+    ],
+    "drafter": {
+      "cutoffs": [
+        2.2916666666666665,
+        9.791666666666666
+      ],
+      "actions": [
+        [
+          "wide",
+          "wide",
+          "wide"
+        ],
+        [
+          "chain6",
+          "chain6",
+          "wide"
+        ],
+        [
+          "chain6",
+          "chain6",
+          "wide"
+        ]
+      ],
+      "pooled_actions": [
+        "chain6",
+        "chain6",
+        "wide"
+      ],
+      "cells": [
+        [
+          {
+            "prefixes": 21,
+            "cost_ms_token": {
+              "chain4": 40.162158431485295,
+              "chain6": 40.82201642851378,
+              "wide": 33.92983342592533,
+              "wide_late": 39.09671016037464
+            },
+            "used_pooled": false
+          },
+          {
+            "prefixes": 21,
+            "cost_ms_token": {
+              "chain4": 45.66409372879813,
+              "chain6": 45.42702115301428,
+              "wide": 39.20831096072037,
+              "wide_late": 44.279498513787985
+            },
+            "used_pooled": false
+          },
+          {
+            "prefixes": 12,
+            "cost_ms_token": {
+              "chain4": 63.678940339013934,
+              "chain6": 69.24603794786063,
+              "wide": 38.09183814953412,
+              "wide_late": 64.54388368874788
+            },
+            "used_pooled": false
+          }
+        ],
+        [
+          {
+            "prefixes": 25,
+            "cost_ms_token": {
+              "chain4": 22.898458810523152,
+              "chain6": 22.635180653343276,
+              "wide": 23.843055869313492,
+              "wide_late": 22.846695291353207
+            },
+            "used_pooled": false
+          },
+          {
+            "prefixes": 25,
+            "cost_ms_token": {
+              "chain4": 26.715371208265424,
+              "chain6": 26.110934326425195,
+              "wide": 28.27749756732206,
+              "wide_late": 26.544299743631306
+            },
+            "used_pooled": false
+          },
+          {
+            "prefixes": 3,
+            "cost_ms_token": {
+              "chain4": 54.002219904214144,
+              "chain6": 56.85140362338108,
+              "wide": 35.01622658222914,
+              "wide_late": 55.32944475611051
+            },
+            "used_pooled": true
+          }
+        ],
+        [
+          {
+            "prefixes": 27,
+            "cost_ms_token": {
+              "chain4": 19.22744941111887,
+              "chain6": 17.732557482444324,
+              "wide": 21.124762961907045,
+              "wide_late": 19.294596757390536
+            },
+            "used_pooled": false
+          },
+          {
+            "prefixes": 27,
+            "cost_ms_token": {
+              "chain4": 22.277099764323793,
+              "chain6": 20.064034940090757,
+              "wide": 24.84558355950174,
+              "wide_late": 22.6421417464735
+            },
+            "used_pooled": false
+          },
+          {
+            "prefixes": 0,
+            "cost_ms_token": {
+              "chain4": 54.002219904214144,
+              "chain6": 56.85140362338108,
+              "wide": 35.01622658222914,
+              "wide_late": 55.32944475611051
+            },
+            "used_pooled": true
+          }
+        ]
+      ]
+    },
+    "exact_window_reps": 322,
+    "total_window_reps": 322
+  }
+}
