@@ -1,0 +1,1985 @@
+{
+  "calibration-k4": {
+    "counts": {
+      "gsm8k/audit": {
+        "missing_final_line": 8,
+        "correct": 2
+      },
+      "gsm8k/ucb": {
+        "missing_final_line": 8,
+        "correct": 2
+      },
+      "gsm8k/random": {
+        "missing_final_line": 8,
+        "correct": 2
+      },
+      "gsm8k/ar": {
+        "missing_final_line": 8,
+        "correct": 2
+      },
+      "gsm8k/sd": {
+        "missing_final_line": 8,
+        "correct": 2
+      },
+      "gsm8k/history": {
+        "missing_final_line": 8,
+        "correct": 2
+      },
+      "gsm8k/margin": {
+        "missing_final_line": 8,
+        "correct": 2
+      },
+      "gsm8k/layer": {
+        "missing_final_line": 8,
+        "correct": 2
+      },
+      "gsm8k/drift": {
+        "missing_final_line": 8,
+        "correct": 2
+      }
+    },
+    "request_scores": [
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:194",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1095",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:564",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:300",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:583",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      }
+    ]
+  },
+  "test-k4": {
+    "counts": {
+      "gsm8k/layer": {
+        "incorrect": 2,
+        "correct": 4,
+        "missing_final_line": 14
+      },
+      "gsm8k/drift": {
+        "incorrect": 2,
+        "correct": 4,
+        "missing_final_line": 14
+      },
+      "gsm8k/audit": {
+        "incorrect": 4,
+        "correct": 4,
+        "missing_final_line": 12
+      },
+      "gsm8k/ucb": {
+        "incorrect": 4,
+        "correct": 4,
+        "missing_final_line": 12
+      },
+      "gsm8k/random": {
+        "incorrect": 2,
+        "correct": 4,
+        "missing_final_line": 14
+      },
+      "gsm8k/ar": {
+        "incorrect": 2,
+        "correct": 4,
+        "missing_final_line": 14
+      },
+      "gsm8k/sd": {
+        "incorrect": 4,
+        "correct": 4,
+        "missing_final_line": 12
+      },
+      "gsm8k/history": {
+        "incorrect": 4,
+        "correct": 4,
+        "missing_final_line": 12
+      },
+      "gsm8k/margin": {
+        "incorrect": 2,
+        "correct": 4,
+        "missing_final_line": 14
+      }
+    },
+    "request_scores": [
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      }
+    ]
+  }
+}

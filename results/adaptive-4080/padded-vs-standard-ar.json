@@ -1,0 +1,37 @@
+{
+  "standard": "test-k4",
+  "padded": "numeric-fixed-k4",
+  "input_identical_pairs": 36,
+  "output_identical_pairs": 22,
+  "exact_standard_over_padded_wall_speedup": 0.8983528853973038,
+  "joint_exact_methods": {
+    "ar": {
+      "standard_ar_over_padded_exact": 0.8983528853973038,
+      "ci95": [
+        0.8787123832823789,
+        0.9181224686842585
+      ]
+    },
+    "sd": {
+      "standard_ar_over_padded_exact": 1.0291027459828581,
+      "ci95": [
+        1.0006808968411713,
+        1.056362676259036
+      ]
+    },
+    "margin": {
+      "standard_ar_over_padded_exact": 1.0491822524478436,
+      "ci95": [
+        1.0190981215692396,
+        1.0769770577592332
+      ]
+    },
+    "layer": {
+      "standard_ar_over_padded_exact": 1.0300425524944974,
+      "ci95": [
+        0.9897953079443432,
+        1.0613135881123485
+      ]
+    }
+  }
+}

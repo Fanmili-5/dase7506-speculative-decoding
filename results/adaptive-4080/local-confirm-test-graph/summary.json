@@ -1,0 +1,96 @@
+{
+  "intervention": "single",
+  "measurement_rows": 236,
+  "matched_rows": 221,
+  "by_lag": {
+    "0": {
+      "n": 221,
+      "sd_faster": 137,
+      "ar_faster": 79,
+      "within_2_ms": 5,
+      "draft_action_speedup": 1.139077574560645,
+      "in_sample_oracle_speedup": 1.2125841431363416,
+      "cross_repeat_oracle": {
+        "speedup": 1.2040364233607108,
+        "cross_evaluated_pairs": 442
+      },
+      "cross_repeat_route_once": {
+        "speedup": 1.1635868310974866,
+        "cross_evaluated_pairs": 442
+      },
+      "signals": {
+        "margin": {
+          "auc_speedup": 0.7587765033020507,
+          "auc_first_token_accepted": 0.7455962059620597,
+          "within_prompt_ranking": {
+            "pairs": 242,
+            "prompts": 25,
+            "auc": 0.6818181818181818
+          },
+          "activation": 0.9457013574660633,
+          "offline_speedup": 1.1353658714642583
+        },
+        "layer": {
+          "auc_speedup": 0.7495655196385124,
+          "auc_first_token_accepted": 0.7423441734417344,
+          "within_prompt_ranking": {
+            "pairs": 242,
+            "prompts": 25,
+            "auc": 0.6528925619834711
+          },
+          "activation": 0.751131221719457,
+          "offline_speedup": 1.1439092849478492,
+          "auc_added_score_alone": 0.5541797010775112,
+          "within_margin": {
+            "pairs": 578,
+            "fraction_ordered_correctly": 0.49653979238754326
+          },
+          "within_task_age_shuffle": {
+            "auc_increment": -0.009210983663538341,
+            "null_at_least_as_large": 0.965
+          }
+        },
+        "drift": {
+          "auc_speedup": 0.7610358011817866,
+          "auc_first_token_accepted": 0.7483739837398374,
+          "within_prompt_ranking": {
+            "pairs": 242,
+            "prompts": 25,
+            "auc": 0.6611570247933884
+          },
+          "activation": 0.9230769230769231,
+          "offline_speedup": 1.1350255742051683,
+          "auc_added_score_alone": 0.4806221758776503,
+          "within_margin": {
+            "pairs": 578,
+            "fraction_ordered_correctly": 0.5674740484429066
+          },
+          "within_task_age_shuffle": {
+            "auc_increment": 0.0022592978797358887,
+            "null_at_least_as_large": 0.155
+          }
+        },
+        "alignment": {
+          "auc_speedup": 0.7528675703858185,
+          "auc_first_token_accepted": 0.7422764227642277,
+          "within_prompt_ranking": {
+            "pairs": 242,
+            "prompts": 25,
+            "auc": 0.6694214876033058
+          },
+          "activation": 0.9864253393665159,
+          "offline_speedup": 1.1410578681657155,
+          "auc_added_score_alone": 0.5757299270072993,
+          "within_margin": {
+            "pairs": 578,
+            "fraction_ordered_correctly": 0.4749134948096886
+          },
+          "within_task_age_shuffle": {
+            "auc_increment": -0.005908932916232179,
+            "null_at_least_as_large": 0.92
+          }
+        }
+      }
+    }
+  }
+}

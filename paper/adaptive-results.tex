@@ -1,0 +1,143 @@
+\section{Results}
+\subsection{Eager drafting}
+\begin{table}[t]
+\centering
+\caption{Eager drafting speedup over target-only decoding for Qwen3-0.6B and Qwen3-8B. The screen uses 30 prompts and two timing repetitions. Fixed speculation uses \(K=4\). The timing bandit can change the width each round. Confidence intervals resample whole prompts.}
+\label{tab:eager-main}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Policy & Matches & \shortstack{All\\speedup} & \shortstack{Matched speedup\\{[95\% CI]}} \\
+\midrule
+Target only & 60/60 & 1.000 & 1.000 \\
+Fixed & 42/60 & 0.839 & 0.916 [0.878, 0.954] \\
+Margin & 44/60 & 0.981 & 1.015 [0.978, 1.053] \\
+Layer & 52/60 & 0.951 & 0.955 [0.889, 1.017] \\
+Drift & 48/60 & 0.964 & 0.979 [0.916, 1.038] \\
+Catch-up audit & 42/60 & 0.919 & 0.930 [0.879, 0.982] \\
+History gate & 40/60 & 0.893 & 0.930 [0.883, 0.981] \\
+Random & 48/60 & 0.889 & 0.912 [0.862, 0.962] \\
+Timing bandit & 38/60 & 0.925 & 0.983 [0.931, 1.037] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Full requests.}
+Table~\ref{tab:eager-main} shows that the target-state gates recovered some of the slowdown of fixed eager speculation. The observed gains over target-only were small. On the 42 exact fixed-speculation pairs, the target alone spent 31.52\,ms per emitted token. The assisted run spent 9.77\,ms per token on verification and other decode work and 24.69\,ms per token drafting. The initial draft call also raised first-token latency. The full-request margin gate restored first-token time close to that of the target-only baseline while proposing less frequently.
+
+The four-way exact cohort of target-only, fixed K=4, layer, and drift contains 38 runs. Fixed, layer, and drift reach \(0.924\times\), \(1.011\times\), and \(1.020\times\) on those same continuations. The intervals for the two gates include parity. Mean stemmed ROUGE-L F1 across 20 summarization runs is 0.217 with the target alone and 0.208 with fixed K=4 drafting. The layer and drift gates score 0.216 and 0.213. These task scores are descriptive and include responses whose tokens differ.
+
+\paragraph{Fixed draft width.}
+On 16 calibration pairs that preserve the same target output at every tested width, eager speculation reaches \(0.960\times\), \(0.864\times\), \(0.787\times\), and \(0.636\times\) at widths 2, 4, 8, and 16. These runs use the same 96-token cap. A separate timing block on the same 30 held-out prompts measures \(0.695\times\) for fixed \(K=8\) at the 128-token cap. The drift gate reaches \(0.953\times\) over all requests and \(0.992\times\) on the 48 exact-output pairs, with a 95\% interval of \([0.947,1.035]\) for the latter.
+
+\paragraph{Local action value.}
+The held-out prefix experiment has 144 measured windows, of which 136 preserve the reference output in both arms and repetitions. In the 68 synchronized cases, speculation was faster in 27 and slower in 39 by more than 2\,ms. The cross-repetition selection rule reached \(1.055\times\) over target-only when it chose separately for each window, and \(1.032\times\) when it chose once per prompt for the same windows. Margin and layer-augmented scores had pooled AUCs of 0.821 and 0.829 for identifying a net benefit. Their AUC was 0.682 on the 22 comparisons between faster and slower windows from the same prompt. The layer gate's offline selection reached \(1.014\times\), and its live result reached \(0.955\times\) on exact-output pairs.
+
+Drafting only on the first round of each window gives a narrower estimate of one routing decision. The synchronized one-round experiment has 68 exact windows. It favors drafting in 34 windows, favors target-only in 33, and lies within 2\,ms in one. Taking the one-round action in all windows reaches \(0.955\times\). The cross-repetition selection reference reaches \(1.021\times\), compared with \(1.009\times\) for one choice per prompt. The tested layer score reaches \(0.990\times\) with its calibrated threshold in this replay. These estimates characterize the local action and do not include live routing overhead.
+
+\paragraph{Accounting for future cache cost.}
+The one-round cost profile gathers 180 held-out observations, with 170 matching the target reference. Teacher-forced acceptance agrees with the actual proposal acceptance on 165 of the matching observations. Median speculative round costs across tested warm cache lags range from 125.7 to 130.1\,ms. In the measured-cost model, unrestricted lookahead improves on the local greedy rule by only \(0.063\%\). The 16-token horizon loses \(2.0\%\) under the same replay. This screen leaves the multi-step policy as an exploratory result.
+
+\paragraph{Greedy reproducibility.}
+Every target-only output recurs in both timing repetitions. The timing-driven bandit returns the same tokens twice for 22 of 30 prompts. In a separate same-model numerical control, fixed-width verification matches the equally padded target baseline in all six cases for each tested adaptive gate. The matched variable-width control agrees in two of six cases for those gates. A replay of the first divergent decision captures different top-ranked tokens from serial and batched target forwards at the same committed prefix.
+
+The real 0.6B-to-8B pair also agrees under shared target width seven. Fixed \(K=4\), margin, and layer each match all 36 output sequences from the equally padded target alone. The margin gate reaches \(1.103\times\) over padded target-only and \(1.093\times\) over padded fixed speculation (95\% interval \([1.060,1.125]\) for the latter). Layer reaches \(1.081\times\) and \(1.070\times\), respectively. Of these runs, 22 also match the ordinary single-position target reference recorded in the earlier block. On those 22 the margin gate reaches \(1.049\times\) over the ordinary target in the separate block. The reference and execution-shape choices therefore matter for both the fidelity count and the latency estimate.
+
+\subsection{Draft execution cost}
+In one process, we interleave target-only decoding, eager drafting, and CUDA Graph drafting. All three modes share the target weights and forward path. Each mode uses 15 calibration prompts at a 96-token cap in two timing passes. The two draft modes use the same Qwen3-0.6B weights and width \(K=4\). Among the 30 request groups, 22 produce identical outputs under all three modes.
+
+Figure~\ref{fig:runtime} shows the difference in those 22 groups. CUDA Graph drafting reaches \(1.335\times\) over target-only (95\% interval \([1.295,1.394]\)). On all 30 groups, the speedups over target-only are \(1.257\times\) and \(0.807\times\) for graph and eager drafting. The two draft implementations agree token for token in all 30 groups, and graph drafting reaches \(1.558\times\) over eager (\([1.488,1.642]\)). Among the 22 groups that also agree with target-only, draft work falls from 25.69 to 13.19\,ms per emitted token. Removing both repetitions of the first eager question leaves a \(1.531\times\) speedup over eager in that subset. This check addresses the initial eager call in the first crossover.
+
+Among synchronized, token-identical 16-token calibration windows, selecting a threshold to maximize measured savings picks drafting in 5 of 38 windows with eager \(K=4\), 0 of 39 with eager \(K=8\), and all 38 with graph \(K=4\). The margin, layer and drift scores select the same windows in these three sensitivity checks. The thresholds and counts use calibration windows and are distinct from the held-out policies in Table~\ref{tab:eager-main}, which target a common activation rate.
+
+Across the two \(K=4\) probe blocks, 38 synchronized windows have identical inputs and reference outputs in both backends. Nineteen switch from a target-only advantage to a drafting advantage, using a 2\,ms band. Thirteen favor drafting in both blocks. The median paired changes are \(-145.5\)\,ms in speculative time and \(+19.8\)\,ms in target-only time. Because the windows were measured in separate blocks, the within-process crossover in Figure~\ref{fig:runtime} provides the cleaner estimate of the execution change.
+
+\subsection{Routing with graph drafting}
+\begin{table}[t]
+\centering
+\caption{Graph drafting with 30 held-out prompts and two timing passes. End-to-end speedup is relative to the target alone. The matched column uses token-identical responses. Calibration selected fixed $K=8$.}
+\label{tab:graph-main}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Policy & Matches & All & Matched [95\% CI] \\
+\midrule
+Fixed $K=4$ & 42/60 & 1.276 & 1.383 [1.320, 1.448] \\
+Fixed $K=8$ & 38/60 & 1.208 & 1.358 [1.286, 1.434] \\
+Margin & 42/60 & 1.235 & 1.269 [1.214, 1.329] \\
+Layer & 46/60 & 1.202 & 1.236 [1.175, 1.293] \\
+Drift & 44/60 & 1.194 & 1.246 [1.178, 1.313] \\
+Timing bandit & 40/60 & 1.271 & 1.402 [1.320, 1.503] \\
+Profiled bandit & 40/60 & 1.249 & 1.314 [1.233, 1.399] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With graph drafting, both fixed widths and all three target-side gates accelerate full requests relative to target-only decoding. Table~\ref{tab:graph-main} uses the same holdout as the eager screens. Fixed \(K=4\) reaches \(1.383\times\) with exact matches, compared with \(0.916\times\) in the separate eager block. Timing-bandit and fixed \(K=4\) differ by only \(1.005\times\) on the 38 pairs with identical tokens under both policies and the target alone (95\% interval \([0.967,1.045]\)). The timing bandit repeats its own response on 23 of 30 prompts. Fixed \(K=4\) and the profiled bandit each repeat on all 30.
+
+Within a 34-run cohort jointly exact under the target, both fixed widths, and the timing bandit, end-to-end speedups are \(1.380\times\), \(1.402\times\), and \(1.388\times\) for fixed \(K=4\), fixed \(K=8\), and the bandit. Their corresponding first-round speedups are \(0.579\times\), \(0.468\times\), and \(0.979\times\). The single-decision margin control with the shared threshold uses the target alone in all requests. The fresh 256-token block therefore includes a separate threshold fitted on first-token states and a fixed-width policy that starts drafting after the first token.
+
+The validation-selected \(K=8\) has exact-output speedups of \(1.679\times\) on 18 code repair pairs and \(1.452\times\) on 14 arithmetic pairs. On six exact summarization pairs it reaches \(0.824\times\). Across all 20 summarization pairs it reaches \(0.855\times\). These task contrasts motivate separate checks of whether the controller responds to the current phase of an individual request.
+
+\paragraph{Frozen output-head gate.}
+On 1,024 token rows omitted from the projection fit, the aligned mapping has relative squared reconstruction error 0.852, compared with 0.995 for shuffled correspondences. The graph \(K=8\) one-round screen obtains 136 exact windows out of 144. In the 68 synchronized windows, the alignment gate drafts in 67 and reaches \(1.083\times\) in replay. The margin gate reaches \(1.083\times\), and taking that one speculative action in every window reaches \(1.088\times\). The corresponding AUCs for alignment and margin are 0.726 and 0.729. Both have within-prompt AUC 0.625. The alignment gate misses the prespecified criteria for a standalone full-request comparison. Its readout also enters the separate width-controller comparison.
+
+\subsection{Increasing the target to 14B}
+We keep Qwen3-0.6B, eager execution, and the held-out inputs, and replace Qwen3-8B with Qwen3-14B. Fixed \(K=4\) reaches \(1.166\times\) across all 60 pairs (95\% interval \([1.118,1.213]\)), compared with \(0.839\times\) with the 8B target (\([0.815,0.865]\)). Among the 42 exact 14B pairs it reaches \(1.333\times\) (\([1.289,1.374]\)). With graph drafting and the 8B target, the corresponding fixed-width speedup is \(1.383\times\) on its 42 exact pairs.
+
+On 34 prompt--repetition pairs with identical input tokens across the three execution settings and exact fixed-versus-target agreement within each setting, the fixed-draft speedups are \(0.968\times\) with 8B eager, \(1.458\times\) with 8B graphs, and \(1.412\times\) with 14B eager. We compare each target with its own output. In a separate 14B joint exact cohort with the target, fixed, margin, layer and drift, the four assisted speedups are \(1.383\times\), \(1.363\times\), \(1.384\times\), and \(1.365\times\). The layer gate's direct comparison with fixed on their shared exact target outputs is \(1.004\times\) with interval \([0.986,1.023]\).
+
+The longer fixed \(K=8\) with the 14B target reaches \(0.982\times\) across all pairs and \(1.126\times\) on 42 exact pairs. On the 36 pairs with exact outputs at both 14B widths, the \(K=4\) and \(K=8\) estimates are \(1.358\times\) and \(1.314\times\). The device-wide sampled peak for the main 14B run is \(30{,}532\) MiB, with both models resident.
+
+\subsection{Longer generations}
+On 18 independent prompts at a 256-token limit, all 396 timings complete with exact per-prompt reversal of method order. The graph and eager \(K=4\) drafters each receive an explicit warmup. Their outputs agree directly in all 36 repetitions. Graph drafting reaches \(1.497\times\) over eager drafting (95\% interval \([1.446,1.564]\)). On the 24 pairs where both also match the ordinary target reference, graph drafting is \(1.460\times\) over eager (\([1.387,1.547]\)) and \(1.327\times\) over the target.
+
+Delaying fixed \(K=8\) speculation until the first token keeps all-request time close to standard graph \(K=8\). The speed ratio is \(0.991\times\) over the fixed policy across all 36 pairs. On the 18 pairs where both also match the target, delaying reaches \(1.023\times\) in total time and \(2.239\times\) in first-round speed. The two \(K=8\) implementations match each other directly in 22 of 36 pairs and give a direct matched speed ratio of \(1.010\times\) (\([0.978,1.039]\)).
+
+The separate first-token threshold uses 12 exact calibration pairs. The tuned once-only margin policy reaches \(1.027\times\) over the repeated margin gate on 26 jointly exact pairs (\([0.977,1.087]\)). The profiled bandit reaches \(1.011\times\) over graph \(K=4\) on their 16 jointly exact pairs (\([0.967,1.055]\)). These controls leave the relative throughput of the alternatives close to parity.
+
+All methods pass the official HumanEvalFix tests on 8 of 12 requests. GSM8K accuracy ranges from 8 to 12 correct final numbers out of 12, with missing final lines accounting for the remainder. Stemmed ROUGE-L F1 ranges from 0.189 to 0.199 across policies, compared with 0.198 for the target alone. The timing repeats duplicate questions, and these small quality counts are descriptive.
+
+
+\subsection{Adaptive draft width}
+\paragraph{Graph width controller.}
+The width-profile calibration paths supply 1,276 eligible positions for fitting a 0/4/8 action table. The measured K=4 and K=8 profiles each have 172 exact out of 180 one-round comparisons, and the teacher-forced and actual accepted depths agree on all 172 for each width. In the 60 held-out comparisons, the pooled, margin and output-head policies each take 2,004 positive-width actions. Every such action uses \(K=4\). For all 60 requests, the three policies agree on output tokens, drafted and accepted token counts, total decoding rounds, and cache catch-up rows. The output-head and margin policies reach \(0.983\times\) and \(0.998\times\) over the pooled policy on jointly exact outputs.
+
+The fitted tables give \(K=8\) only to the highest-score region of a cold draft cache. The initial pooled choice calls \(K=4\), keeping the request in warm states whose selected positive width is four. The separate fresh block defers the first width choice until a target score is available.
+
+
+\paragraph{Eager width controller.}
+The allowed widths are 0, 2 and 4. The pooled policy always uses the target alone. The trained target-state policies invoke four-token drafting in the highest-score bin and use the target alone elsewhere. Each uses two-token drafts only near the output cap. In the 60 held-out runs the margin policy reaches \(1.017\times\) on all requests and \(1.028\times\) on its 46 token-identical pairs (\([0.984,1.076]\)). On their common exact target outputs, it reaches \(1.044\times\) over tuned fixed \(K=2\) (\([0.994,1.083]\)) and \(1.028\times\) over the pooled controller (\([1.010,1.045]\)). The output-head policy reaches \(1.021\times\) on its 42 exact pairs, with an interval of \([0.975,1.072]\). The threshold for independent testing considers both the fixed and pooled controls.
+
+
+\paragraph{More positions per request.}
+A fresh single-round \(K=2\) eager intervention uses up to eight positions per prompt. It yields 222 exact windows of 236. Drafting is faster in 127 and slower in 83 by more than 2\,ms. Taking that action in every window reaches \(0.988\times\) over target-only, since the losses are larger. The cross-repetition selection reference reaches \(1.017\times\) by choosing separately for each window and \(1.007\times\) by choosing once per prompt. In 292 same-prompt comparisons with opposite timing signs, margin, layer, drift and output-head AUCs are 0.604, 0.592, 0.610 and 0.592. This test uses a separate prompt pool and is a local intervention.
+
+
+The corresponding graph \(K=8\) intervention yields 221 exact windows. Taking the first-round draft action at every position reaches \(1.139\times\). Cross-repetition choice is \(1.204\times\) for separate positions and \(1.164\times\) for one choice per prompt. With the calibrated cutoffs, margin reaches \(1.135\times\), layer \(1.144\times\), and the output-head score \(1.141\times\). On 242 opposite-outcome comparisons within the same prompt, their AUCs are 0.682, 0.653 and 0.669. The graph and eager diagnostics each use their own calibrated fixed width.
+
+
+\paragraph{Cost of reading the target.}
+A separate ablation computes all routing features while keeping either target-only decoding or fixed graph \(K=8\) in place. Adding the readouts changes total speed to \(0.952\times\) for target-only (\([0.897,1.004]\)) and \(0.972\times\) for fixed speculation (\([0.950,0.991]\)). All 30 pairs in each comparison retain the same output tokens. These timings cover the full feature bundle at every round. Individual gates read smaller subsets.
+
+
+\subsection{Fixed-shape confirmation}
+The fixed-width follow-up reuses the seven-position target verification shape and tests 24 fresh prompts at a 192-token cap. All eight assisted policies match the padded target on all 48 pairs. The plain margin gate reaches \(1.068\times\) over the padded target (95\% interval \([1.028,1.107]\)). Fixed \(K=4\) reaches \(0.938\times\), and fixed \(K=2\) reaches \(1.037\times\). The margin gate is \(1.030\times\) over fixed \(K=2\) (\([0.995,1.064]\)). The cost-aware margin-width policy uses both positive widths and reaches \(1.022\times\) over fixed \(K=2\) (\([0.992,1.053]\)). The output-head-width policy reaches \(0.990\times\) over fixed \(K=2\) (\([0.953,1.024]\)).
+
+The ordinary width-one target runs in the same process. Thirty outputs agree with the padded target and all padded drafters. On those 30 pairs, fixed \(K=2\), the margin gate and the margin-width gate reach \(0.952\times\), \(0.955\times\), and \(0.961\times\) over the ordinary target. The corresponding intervals are \([0.910,1.001]\), \([0.894,1.024]\), and \([0.906,1.023]\). In the same cohort, the padded target alone reaches \(0.863\times\). The padded results establish a repeatable advantage of routing over fixed \(K=4\) with common target arithmetic. The ordinary reference shows how much that computational constraint costs.
+
+
+\subsection{Tracking draft evidence}
+We compare the two-source filter, its two single-source ablations, and deferred width selection on 30 fresh prompts at 128 tokens. The two-source filter reaches \(1.152\times\) on all 60 runs and \(1.206\times\) on 40 exact pairs relative to target-only. On common exact outputs, it reaches \(1.059\times\) over always-on graph \(K=8\) (\([1.012,1.105]\)), \(1.008\times\) over the delayed \(K=8\) control (\([0.947,1.073]\)), and \(1.013\times\) over fixed \(K=4\) (\([0.970,1.052]\)). Against \(K=4\) it cuts first-round time on the common exact runs, with a speed ratio of \(1.636\times\). Its total all-output ratio against the same control is \(0.986\times\).
+
+The two-source filter reaches \(1.014\times\) over the acceptance-only ablation and \(1.026\times\) over the target-only-evidence ablation on their exact pairs. Both intervals cross parity. Deferring the width decision allows both target-state variants to invoke an eight-token draft four times each. The margin-width policy reaches \(1.006\times\) over the deferred pooled control (\([0.991,1.022]\)). Fixed and pooled controls account for much of the gain in this setting.
+
+
+\subsection{Eager confirmation}
+Both eager target-state controllers passed the prespecified screen. We evaluated them on a separate 30-prompt block at 256 tokens, completing 360 timings. The screening rule ranked the margin variant first. The margin and output-head controllers reach \(1.001\times\) and \(1.004\times\) over target-only across all 60 pairs per method. Their 95\% intervals are \([0.965,1.035]\) and \([0.978,1.030]\). The comparably timed fixed \(K=2\) reaches \(0.911\times\) (\([0.881,0.940]\)).
+
+Among common exact outputs with both fixed \(K=2\) and the target, the margin policy reaches \(1.067\times\) on 30 pairs (\([1.045,1.088]\)) and the output-head policy reaches \(1.081\times\) on 28 pairs (\([1.064,1.097]\)). They reach \(1.028\times\) and \(1.021\times\) over the corresponding common exact pooled controls. The intervals are \([0.991,1.057]\) and \([1.002,1.038]\). On the 28 exact outputs shared by the two state controllers and the target, the output-head policy reaches \(0.987\times\) over the simpler margin policy. The pooled rule uses the target alone in this regime.
+
+In this confirmation, the margin and target-only methods both pass 14 of 20 code requests and solve 10 of 20 arithmetic requests. The output-head results are 12 of 20 and eight of 20. Stemmed ROUGE-L F1 is 0.200 for target-only, 0.203 for margin and 0.200 for output-head. The timing repetitions contain ten distinct questions in each task.

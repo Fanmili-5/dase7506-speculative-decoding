@@ -1,0 +1,34 @@
+{
+  "tuned_fixed": "sd_selected",
+  "tested": {
+    "width_pooled": {
+      "joint_exact_runs": 42,
+      "all_vs_tuned_fixed": 1.0766997815308506,
+      "joint_exact_vs_tuned_fixed": 1.0215155845449138,
+      "joint_exact_vs_target": 0.9768716313966895,
+      "joint_exact_vs_pooled": null,
+      "eligible": false
+    },
+    "width_margin": {
+      "joint_exact_runs": 34,
+      "all_vs_tuned_fixed": 1.0970677697416076,
+      "joint_exact_vs_tuned_fixed": 1.0442401141693658,
+      "joint_exact_vs_target": 1.0342375235522179,
+      "joint_exact_vs_pooled": 1.028049695038804,
+      "eligible": true
+    },
+    "width_alignment": {
+      "joint_exact_runs": 34,
+      "all_vs_tuned_fixed": 1.085637248612127,
+      "joint_exact_vs_tuned_fixed": 1.0234143742163568,
+      "joint_exact_vs_target": 1.0136112696639776,
+      "joint_exact_vs_pooled": 1.0203697523524702,
+      "eligible": true
+    }
+  },
+  "selected": "width_margin",
+  "qualified": [
+    "width_margin",
+    "width_alignment"
+  ]
+}

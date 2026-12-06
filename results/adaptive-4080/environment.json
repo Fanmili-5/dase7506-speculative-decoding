@@ -1,0 +1,15 @@
+{
+  "gpus": [
+    {
+      "name": "NVIDIA GeForce RTX 4080 SUPER",
+      "driver": "595.71.05",
+      "memory_mib": "32760"
+    }
+  ],
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.3",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.1",
+  "cuda": "12.8"
+}

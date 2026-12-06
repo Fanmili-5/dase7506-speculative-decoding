@@ -1,0 +1,11 @@
+{
+  "held_out_token_rows": 1024,
+  "aligned": {
+    "relative_squared_error": 0.8515602946281433,
+    "mean_row_cosine": 0.41085779666900635
+  },
+  "shuffled_anchors": {
+    "relative_squared_error": 0.994520902633667,
+    "mean_row_cosine": 0.18806400895118713
+  }
+}

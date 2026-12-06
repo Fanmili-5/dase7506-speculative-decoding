@@ -21,7 +21,7 @@ def llama_chat(text):
             + "<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n")
 
 
-def load(data_dir, code_holdout=False, code_confirmation=False):
+def load(data_dir, code_holdout=False, code_confirmation=False, *, all_examples=False):
     examples = []
     for task,sha in SOURCES.items():
         if (code_holdout or code_confirmation) and task != "humanevalfix":
@@ -45,7 +45,9 @@ def load(data_dir, code_holdout=False, code_confirmation=False):
                 gold=None
             rows.append(dict(qid=qid,task=task,band="all",text=text,gold=gold))
         ordered = sorted(rows,key=lambda x:digest(["dase7506-extension-1",x["qid"]]))
-        if code_confirmation:
+        if all_examples:
+            examples.extend(ordered)
+        elif code_confirmation:
             examples.extend(ordered[56:80])
         else:
             examples.extend(ordered[32:56] if code_holdout else ordered[:32])

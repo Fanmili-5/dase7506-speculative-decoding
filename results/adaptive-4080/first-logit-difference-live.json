@@ -1,0 +1,154 @@
+[
+  {
+    "qid": "smoke-text",
+    "rep": 0,
+    "policy": "margin",
+    "first_divergent_position": 20,
+    "verify_round_start": 17,
+    "drafted": 4,
+    "observed_ar_token": 827,
+    "observed_policy_token": 36820,
+    "serial": {
+      "top_ids": [
+        827,
+        36820,
+        8651,
+        8865,
+        387
+      ],
+      "top_scores": [
+        19.125,
+        19.125,
+        18.625,
+        18.5,
+        17.625
+      ],
+      "greedy": 827
+    },
+    "batched": {
+      "top_ids": [
+        827,
+        36820,
+        8651,
+        8865,
+        387
+      ],
+      "top_scores": [
+        19.125,
+        19.125,
+        18.75,
+        18.625,
+        17.625
+      ],
+      "greedy": 827
+    },
+    "max_absolute_logit_difference": 0.25,
+    "live_replay": {
+      "ar": {
+        "same_reference_prefix": true,
+        "same_recorded_tokens": true,
+        "committed_token": 827,
+        "target_calls_containing_position": [
+          {
+            "cached_positions": 42,
+            "input_tokens": [
+              311
+            ],
+            "top_ids": [
+              827,
+              36820,
+              8651,
+              8865,
+              387
+            ],
+            "top_scores": [
+              19.25,
+              19.0,
+              18.625,
+              18.375,
+              17.625
+            ],
+            "greedy": 827
+          }
+        ]
+      },
+      "margin": {
+        "same_reference_prefix": true,
+        "same_recorded_tokens": true,
+        "committed_token": 36820,
+        "target_calls_containing_position": [
+          {
+            "cached_positions": 39,
+            "input_tokens": [
+              14381,
+              279,
+              3100,
+              311,
+              827
+            ],
+            "top_ids": [
+              36820,
+              827,
+              8651,
+              8865,
+              387
+            ],
+            "top_scores": [
+              19.25,
+              19.125,
+              18.625,
+              18.5,
+              17.625
+            ],
+            "greedy": 36820
+          }
+        ]
+      }
+    }
+  },
+  {
+    "qid": "smoke-text",
+    "rep": 0,
+    "policy": "ucb",
+    "first_divergent_position": 20,
+    "verify_round_start": 17,
+    "drafted": 6,
+    "observed_ar_token": 827,
+    "observed_policy_token": 36820,
+    "serial": {
+      "top_ids": [
+        827,
+        36820,
+        8651,
+        8865,
+        387
+      ],
+      "top_scores": [
+        19.125,
+        19.125,
+        18.625,
+        18.5,
+        17.625
+      ],
+      "greedy": 827
+    },
+    "batched": {
+      "top_ids": [
+        827,
+        36820,
+        8651,
+        8865,
+        387
+      ],
+      "top_scores": [
+        19.125,
+        19.0,
+        18.625,
+        18.5,
+        17.5
+      ],
+      "greedy": 827
+    },
+    "max_absolute_logit_difference": 0.28125
+  }
+]

@@ -1,0 +1,230 @@
+{
+  "all": {
+    "paired_runs": 60,
+    "joint_exact_runs": 34,
+    "joint_exact_prompts": 17,
+    "reference": "ar",
+    "policies": {
+      "ar": {
+        "wall_speedup_all": 1.0,
+        "wall_speedup_joint_exact": 1.0,
+        "decode_speedup_joint_exact": 1.0,
+        "ttft_speedup_joint_exact": 1.0,
+        "wall_ci95_joint_exact": null,
+        "decode_tokens_per_second_joint_exact": 32.407388970619536,
+        "joint_exact_runs_faster": 0,
+        "joint_exact_runs_5pct_slower": 0
+      },
+      "sd": {
+        "wall_speedup_all": 1.2764110175985826,
+        "wall_speedup_joint_exact": 1.380443548154474,
+        "decode_speedup_joint_exact": 1.3903423195947393,
+        "ttft_speedup_joint_exact": 0.5791021614652896,
+        "wall_ci95_joint_exact": [
+          1.318368385568284,
+          1.432481494511701
+        ],
+        "decode_tokens_per_second_joint_exact": 45.057364353420134,
+        "joint_exact_runs_faster": 31,
+        "joint_exact_runs_5pct_slower": 2
+      },
+      "sd_selected": {
+        "wall_speedup_all": 1.2077134874908944,
+        "wall_speedup_joint_exact": 1.4017119377005256,
+        "decode_speedup_joint_exact": 1.410988490148295,
+        "ttft_speedup_joint_exact": 0.46788598988351254,
+        "wall_ci95_joint_exact": [
+          1.3311756337403182,
+          1.471879035522832
+        ],
+        "decode_tokens_per_second_joint_exact": 45.726452833302965,
+        "joint_exact_runs_faster": 30,
+        "joint_exact_runs_5pct_slower": 4
+      },
+      "ucb": {
+        "wall_speedup_all": 1.2709198673282063,
+        "wall_speedup_joint_exact": 1.3878161448926432,
+        "decode_speedup_joint_exact": 1.3976475771770018,
+        "ttft_speedup_joint_exact": 0.9793792255057568,
+        "wall_ci95_joint_exact": [
+          1.3228299349478003,
+          1.4518667952653634
+        ],
+        "decode_tokens_per_second_joint_exact": 45.29410867741908,
+        "joint_exact_runs_faster": 29,
+        "joint_exact_runs_5pct_slower": 2
+      }
+    }
+  },
+  "gsm8k": {
+    "paired_runs": 20,
+    "joint_exact_runs": 12,
+    "joint_exact_prompts": 6,
+    "reference": "ar",
+    "policies": {
+      "ar": {
+        "wall_speedup_all": 1.0,
+        "wall_speedup_joint_exact": 1.0,
+        "decode_speedup_joint_exact": 1.0,
+        "ttft_speedup_joint_exact": 1.0,
+        "wall_ci95_joint_exact": null,
+        "decode_tokens_per_second_joint_exact": 33.20764443375489,
+        "joint_exact_runs_faster": 0,
+        "joint_exact_runs_5pct_slower": 0
+      },
+      "sd": {
+        "wall_speedup_all": 1.3612220047454187,
+        "wall_speedup_joint_exact": 1.3660964063783811,
+        "decode_speedup_joint_exact": 1.3743482873347481,
+        "ttft_speedup_joint_exact": 0.497045422344992,
+        "wall_ci95_joint_exact": [
+          1.2102541608253383,
+          1.4848537128220278
+        ],
+        "decode_tokens_per_second_joint_exact": 45.63886925395232,
+        "joint_exact_runs_faster": 11,
+        "joint_exact_runs_5pct_slower": 1
+      },
+      "sd_selected": {
+        "wall_speedup_all": 1.418955126463003,
+        "wall_speedup_joint_exact": 1.4834938798252357,
+        "decode_speedup_joint_exact": 1.490623329831163,
+        "ttft_speedup_joint_exact": 0.41656664259478526,
+        "wall_ci95_joint_exact": [
+          1.3970151792680745,
+          1.5991164813646301
+        ],
+        "decode_tokens_per_second_joint_exact": 49.500089521693006,
+        "joint_exact_runs_faster": 12,
+        "joint_exact_runs_5pct_slower": 0
+      },
+      "ucb": {
+        "wall_speedup_all": 1.3304663202796967,
+        "wall_speedup_joint_exact": 1.404553535735823,
+        "decode_speedup_joint_exact": 1.4129932124217446,
+        "ttft_speedup_joint_exact": 0.9559169763087948,
+        "wall_ci95_joint_exact": [
+          1.3420226576905656,
+          1.467393596684615
+        ],
+        "decode_tokens_per_second_joint_exact": 46.92217618541039,
+        "joint_exact_runs_faster": 12,
+        "joint_exact_runs_5pct_slower": 0
+      }
+    }
+  },
+  "humanevalfix": {
+    "paired_runs": 20,
+    "joint_exact_runs": 18,
+    "joint_exact_prompts": 9,
+    "reference": "ar",
+    "policies": {
+      "ar": {
+        "wall_speedup_all": 1.0,
+        "wall_speedup_joint_exact": 1.0,
+        "decode_speedup_joint_exact": 1.0,
+        "ttft_speedup_joint_exact": 1.0,
+        "wall_ci95_joint_exact": null,
+        "decode_tokens_per_second_joint_exact": 31.609806838367245,
+        "joint_exact_runs_faster": 0,
+        "joint_exact_runs_5pct_slower": 0
+      },
+      "sd": {
+        "wall_speedup_all": 1.5616376214510723,
+        "wall_speedup_joint_exact": 1.525682757500601,
+        "decode_speedup_joint_exact": 1.5381614060266429,
+        "ttft_speedup_joint_exact": 0.5860246735047576,
+        "wall_ci95_joint_exact": [
+          1.4697205338358934,
+          1.5740426354382584
+        ],
+        "decode_tokens_per_second_joint_exact": 48.620984930733556,
+        "joint_exact_runs_faster": 18,
+        "joint_exact_runs_5pct_slower": 0
+      },
+      "sd_selected": {
+        "wall_speedup_all": 1.7338670163294603,
+        "wall_speedup_joint_exact": 1.6786810902904932,
+        "decode_speedup_joint_exact": 1.6961783426476442,
+        "ttft_speedup_joint_exact": 0.4532402765170884,
+        "wall_ci95_joint_exact": [
+          1.558025201014116,
+          1.7919306718225123
+        ],
+        "decode_tokens_per_second_joint_exact": 53.615869774513925,
+        "joint_exact_runs_faster": 18,
+        "joint_exact_runs_5pct_slower": 0
+      },
+      "ucb": {
+        "wall_speedup_all": 1.5875888675623577,
+        "wall_speedup_joint_exact": 1.5368236076877368,
+        "decode_speedup_joint_exact": 1.5495285836011077,
+        "ttft_speedup_joint_exact": 0.9859296003461953,
+        "wall_ci95_joint_exact": [
+          1.4180970795352246,
+          1.6596736465678255
+        ],
+        "decode_tokens_per_second_joint_exact": 48.98029921815981,
+        "joint_exact_runs_faster": 17,
+        "joint_exact_runs_5pct_slower": 0
+      }
+    }
+  },
+  "summarization": {
+    "paired_runs": 20,
+    "joint_exact_runs": 4,
+    "joint_exact_prompts": 2,
+    "reference": "ar",
+    "policies": {
+      "ar": {
+        "wall_speedup_all": 1.0,
+        "wall_speedup_joint_exact": 1.0,
+        "decode_speedup_joint_exact": 1.0,
+        "ttft_speedup_joint_exact": 1.0,
+        "wall_ci95_joint_exact": null,
+        "decode_tokens_per_second_joint_exact": 33.750635230507136,
+        "joint_exact_runs_faster": 0,
+        "joint_exact_runs_5pct_slower": 0
+      },
+      "sd": {
+        "wall_speedup_all": 1.0422529268272192,
+        "wall_speedup_joint_exact": 0.9979974054248978,
+        "decode_speedup_joint_exact": 0.997931639718079,
+        "ttft_speedup_joint_exact": 0.6978062958680021,
+        "wall_ci95_joint_exact": [
+          0.9561866127363667,
+          1.0412353467916815
+        ],
+        "decode_tokens_per_second_joint_exact": 33.68082675710675,
+        "joint_exact_runs_faster": 2,
+        "joint_exact_runs_5pct_slower": 1
+      },
+      "sd_selected": {
+        "wall_speedup_all": 0.854856026530612,
+        "wall_speedup_joint_exact": 0.7540786665626276,
+        "decode_speedup_joint_exact": 0.7468189999354182,
+        "ttft_speedup_joint_exact": 0.5974508405107765,
+        "wall_ci95_joint_exact": [
+          0.7057369894129478,
+          0.8065446232858604
+        ],
+        "decode_tokens_per_second_joint_exact": 25.20561565003243,
+        "joint_exact_runs_faster": 0,
+        "joint_exact_runs_5pct_slower": 4
+      },
+      "ucb": {
+        "wall_speedup_all": 1.0374224047383163,
+        "wall_speedup_joint_exact": 0.9568935367498662,
+        "decode_speedup_joint_exact": 0.9552682592264785,
+        "ttft_speedup_joint_exact": 0.9938949471804768,
+        "wall_ci95_joint_exact": [
+          0.9407540869089954,
+          0.9727417583753803
+        ],
+        "decode_tokens_per_second_joint_exact": 32.24091056443441,
+        "joint_exact_runs_faster": 0,
+        "joint_exact_runs_5pct_slower": 2
+      }
+    }
+  }
+}

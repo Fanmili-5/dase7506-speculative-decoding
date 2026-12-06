@@ -1,0 +1,554 @@
+{
+  "all": {
+    "drift": {
+      "pairs": 6,
+      "matched": 6,
+      "wall_speedup_all": 0.9404576780825245,
+      "wall_speedup_matched": 0.9404576780825245,
+      "decode_speedup_matched": 0.9394259542813087,
+      "ttft_speedup_matched": 1.2380394979745692,
+      "matched_ci95": [
+        0.9404576780825245,
+        0.9404576780825245
+      ],
+      "matched_pairs_faster": 2,
+      "matched_pairs_over_5pct_slower": 2,
+      "matched_decode_tokens_per_s": 28.981199803142268,
+      "first_difference_median": null,
+      "asked_per_round": 0.6271186440677966,
+      "draft_tokens_per_output": 0.734375,
+      "accepted_per_draft": 0.9432624113475178,
+      "total_seconds": 13.419075571000576,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 6,
+          "speedup": 0.8768035743996594,
+          "ci95": [
+            0.8768035743996594,
+            0.8768035743996594
+          ]
+        },
+        "margin": {
+          "matched_pairs": 6,
+          "speedup": 1.0421062868723827,
+          "ci95": [
+            1.0421062868723827,
+            1.0421062868723827
+          ]
+        }
+      }
+    },
+    "layer": {
+      "pairs": 6,
+      "matched": 6,
+      "wall_speedup_all": 1.0027614415178114,
+      "wall_speedup_matched": 1.0027614415178114,
+      "decode_speedup_matched": 1.0057820179326098,
+      "ttft_speedup_matched": 1.0094757530437146,
+      "matched_ci95": [
+        1.0027614415178114,
+        1.0027614415178114
+      ],
+      "matched_pairs_faster": 5,
+      "matched_pairs_over_5pct_slower": 1,
+      "matched_decode_tokens_per_s": 31.028277947049414,
+      "first_difference_median": null,
+      "asked_per_round": 0.7058823529411765,
+      "draft_tokens_per_output": 0.7395833333333334,
+      "accepted_per_draft": 0.9929577464788732,
+      "total_seconds": 12.58531903102994,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 6,
+          "speedup": 0.934890358900149,
+          "ci95": [
+            0.934890358900149,
+            0.934890358900149
+          ]
+        },
+        "margin": {
+          "matched_pairs": 6,
+          "speedup": 1.1111441022731783,
+          "ci95": [
+            1.1111441022731783,
+            1.1111441022731783
+          ]
+        }
+      }
+    },
+    "margin": {
+      "pairs": 6,
+      "matched": 6,
+      "wall_speedup_all": 0.9024585015268156,
+      "wall_speedup_matched": 0.9024585015268156,
+      "decode_speedup_matched": 0.9037771476105956,
+      "ttft_speedup_matched": 0.9656839146110401,
+      "matched_ci95": [
+        0.9024585015268156,
+        0.9024585015268156
+      ],
+      "matched_pairs_faster": 4,
+      "matched_pairs_over_5pct_slower": 2,
+      "matched_decode_tokens_per_s": 27.881437566258022,
+      "first_difference_median": null,
+      "asked_per_round": 0.72,
+      "draft_tokens_per_output": 0.7395833333333334,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 13.98410301655531,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 6,
+          "speedup": 0.8413763408252364,
+          "ci95": [
+            0.8413763408252364,
+            0.8413763408252364
+          ]
+        }
+      }
+    },
+    "sd": {
+      "pairs": 6,
+      "matched": 6,
+      "wall_speedup_all": 1.0725979062373787,
+      "wall_speedup_matched": 1.0725979062373787,
+      "decode_speedup_matched": 1.0733218118863643,
+      "ttft_speedup_matched": 0.4312860023878882,
+      "matched_ci95": [
+        1.0725979062373787,
+        1.0725979062373787
+      ],
+      "matched_pairs_faster": 5,
+      "matched_pairs_over_5pct_slower": 0,
+      "matched_decode_tokens_per_s": 33.11187405626515,
+      "first_difference_median": null,
+      "asked_per_round": 0.975609756097561,
+      "draft_tokens_per_output": 0.8125,
+      "accepted_per_draft": 0.967948717948718,
+      "total_seconds": 11.765893425792456,
+      "vs_other_controls": {
+        "margin": {
+          "matched_pairs": 6,
+          "speedup": 1.1885287848945014,
+          "ci95": [
+            1.1885287848945014,
+            1.1885287848945014
+          ]
+        }
+      }
+    }
+  },
+  "smoke-code": {
+    "drift": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 0.9422476723786879,
+      "wall_speedup_matched": 0.9422476723786879,
+      "decode_speedup_matched": 0.9411380739606358,
+      "ttft_speedup_matched": 1.0022413065878504,
+      "matched_ci95": [
+        0.9422476723786879,
+        0.9422476723786879
+      ],
+      "matched_pairs_faster": 0,
+      "matched_pairs_over_5pct_slower": 1,
+      "matched_decode_tokens_per_s": 24.888162661516862,
+      "first_difference_median": null,
+      "asked_per_round": 0.6666666666666666,
+      "draft_tokens_per_output": 0.71875,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 5.208600075915456,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 0.8979742968297685,
+          "ci95": [
+            0.8979742968297685,
+            0.8979742968297685
+          ]
+        },
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 1.0880132216033636,
+          "ci95": [
+            1.0880132216033636,
+            1.0880132216033636
+          ]
+        }
+      }
+    },
+    "layer": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 0.8679309270230262,
+      "wall_speedup_matched": 0.8679309270230262,
+      "decode_speedup_matched": 0.8690845725465964,
+      "ttft_speedup_matched": 0.7423386775855849,
+      "matched_ci95": [
+        0.8679309270230262,
+        0.8679309270230262
+      ],
+      "matched_pairs_faster": 1,
+      "matched_pairs_over_5pct_slower": 1,
+      "matched_decode_tokens_per_s": 22.982725709021995,
+      "first_difference_median": null,
+      "asked_per_round": 0.75,
+      "draft_tokens_per_output": 0.75,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 5.6545874159783125,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 0.8271494711393456,
+          "ci95": [
+            0.8271494711393456,
+            0.8271494711393456
+          ]
+        },
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 1.0021996888096272,
+          "ci95": [
+            1.0021996888096272,
+            1.0021996888096272
+          ]
+        }
+      }
+    },
+    "margin": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 0.8660259394551598,
+      "wall_speedup_matched": 0.8660259394551598,
+      "decode_speedup_matched": 0.8683381908993496,
+      "ttft_speedup_matched": 0.7125006931237234,
+      "matched_ci95": [
+        0.8660259394551598,
+        0.8660259394551598
+      ],
+      "matched_pairs_faster": 1,
+      "matched_pairs_over_5pct_slower": 1,
+      "matched_decode_tokens_per_s": 22.962987831702804,
+      "first_difference_median": null,
+      "asked_per_round": 0.75,
+      "draft_tokens_per_output": 0.75,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 5.667025748640299,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 0.82533399319032,
+          "ci95": [
+            0.82533399319032,
+            0.82533399319032
+          ]
+        }
+      }
+    },
+    "sd": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 1.0493036111447993,
+      "wall_speedup_matched": 1.0493036111447993,
+      "decode_speedup_matched": 1.0504131140426891,
+      "ttft_speedup_matched": 0.33080751897489397,
+      "matched_ci95": [
+        1.0493036111447993,
+        1.0493036111447993
+      ],
+      "matched_pairs_faster": 1,
+      "matched_pairs_over_5pct_slower": 0,
+      "matched_decode_tokens_per_s": 27.777913961196692,
+      "first_difference_median": null,
+      "asked_per_round": 1.0,
+      "draft_tokens_per_output": 0.796875,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 4.67718899063766,
+      "vs_other_controls": {
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 1.2116306952710265,
+          "ci95": [
+            1.2116306952710265,
+            1.2116306952710265
+          ]
+        }
+      }
+    }
+  },
+  "smoke-math": {
+    "drift": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 1.0299194174328161,
+      "wall_speedup_matched": 1.0299194174328161,
+      "decode_speedup_matched": 1.0283950898297127,
+      "ttft_speedup_matched": 1.1358109508472454,
+      "matched_ci95": [
+        1.0299194174328161,
+        1.0299194174328161
+      ],
+      "matched_pairs_faster": 1,
+      "matched_pairs_over_5pct_slower": 0,
+      "matched_decode_tokens_per_s": 34.927593594666035,
+      "first_difference_median": null,
+      "asked_per_round": 0.65,
+      "draft_tokens_per_output": 0.765625,
+      "accepted_per_draft": 0.8979591836734694,
+      "total_seconds": 3.713954035192728,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 0.9476903217721203,
+          "ci95": [
+            0.9476903217721203,
+            0.9476903217721203
+          ]
+        },
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 1.3077195660641092,
+          "ci95": [
+            1.3077195660641092,
+            1.3077195660641092
+          ]
+        }
+      }
+    },
+    "layer": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 1.084623632614984,
+      "wall_speedup_matched": 1.084623632614984,
+      "decode_speedup_matched": 1.0907902615475857,
+      "ttft_speedup_matched": 0.8744767489241693,
+      "matched_ci95": [
+        1.084623632614984,
+        1.084623632614984
+      ],
+      "matched_pairs_faster": 2,
+      "matched_pairs_over_5pct_slower": 0,
+      "matched_decode_tokens_per_s": 37.04673362322465,
+      "first_difference_median": null,
+      "asked_per_round": 0.631578947368421,
+      "draft_tokens_per_output": 0.71875,
+      "accepted_per_draft": 0.9782608695652174,
+      "total_seconds": 3.526636578142643,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 0.9980269349194901,
+          "ci95": [
+            0.9980269349194901,
+            0.9980269349194901
+          ]
+        },
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 1.3771791483664004,
+          "ci95": [
+            1.3771791483664004,
+            1.3771791483664004
+          ]
+        }
+      }
+    },
+    "margin": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 0.787569020269844,
+      "wall_speedup_matched": 0.787569020269844,
+      "decode_speedup_matched": 0.7867714087545363,
+      "ttft_speedup_matched": 0.7812192442515793,
+      "matched_ci95": [
+        0.787569020269844,
+        0.787569020269844
+      ],
+      "matched_pairs_faster": 1,
+      "matched_pairs_over_5pct_slower": 1,
+      "matched_decode_tokens_per_s": 26.721278902091623,
+      "first_difference_median": null,
+      "asked_per_round": 0.9285714285714286,
+      "draft_tokens_per_output": 0.78125,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 4.856810359284282,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 0.7246892578233864,
+          "ci95": [
+            0.7246892578233864,
+            0.7246892578233864
+          ]
+        }
+      }
+    },
+    "sd": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 1.086767896401994,
+      "wall_speedup_matched": 1.086767896401994,
+      "decode_speedup_matched": 1.086127943146104,
+      "ttft_speedup_matched": 0.39271883130418683,
+      "matched_ci95": [
+        1.086767896401994,
+        1.086767896401994
+      ],
+      "matched_pairs_faster": 2,
+      "matched_pairs_over_5pct_slower": 0,
+      "matched_decode_tokens_per_s": 36.88838634604846,
+      "first_difference_median": null,
+      "asked_per_round": 0.9285714285714286,
+      "draft_tokens_per_output": 0.796875,
+      "accepted_per_draft": 0.9803921568627451,
+      "total_seconds": 3.519678294658661,
+      "vs_other_controls": {
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 1.379901784391717,
+          "ci95": [
+            1.379901784391717,
+            1.379901784391717
+          ]
+        }
+      }
+    }
+  },
+  "smoke-text": {
+    "drift": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 0.8644922556267322,
+      "wall_speedup_matched": 0.8644922556267322,
+      "decode_speedup_matched": 0.8640466459360596,
+      "ttft_speedup_matched": 1.6242908254081458,
+      "matched_ci95": [
+        0.8644922556267322,
+        0.8644922556267322
+      ],
+      "matched_pairs_faster": 1,
+      "matched_pairs_over_5pct_slower": 1,
+      "matched_decode_tokens_per_s": 28.814307753834914,
+      "first_difference_median": null,
+      "asked_per_round": 0.5714285714285714,
+      "draft_tokens_per_output": 0.71875,
+      "accepted_per_draft": 0.9347826086956522,
+      "total_seconds": 4.496521459892392,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 0.7937304808463088,
+          "ci95": [
+            0.7937304808463088,
+            0.7937304808463088
+          ]
+        },
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 0.7695430655664073,
+          "ci95": [
+            0.7695430655664073,
+            0.7695430655664073
+          ]
+        }
+      }
+    },
+    "layer": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 1.1419211088965593,
+      "wall_speedup_matched": 1.1419211088965593,
+      "decode_speedup_matched": 1.1453128091735825,
+      "ttft_speedup_matched": 1.61400267832024,
+      "matched_ci95": [
+        1.1419211088965593,
+        1.1419211088965593
+      ],
+      "matched_pairs_faster": 2,
+      "matched_pairs_over_5pct_slower": 0,
+      "matched_decode_tokens_per_s": 38.193997874020965,
+      "first_difference_median": null,
+      "asked_per_round": 0.75,
+      "draft_tokens_per_output": 0.75,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 3.404095036908984,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 1.0484507928829487,
+          "ci95": [
+            1.0484507928829487,
+            1.0484507928829487
+          ]
+        },
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 1.0165012642457687,
+          "ci95": [
+            1.0165012642457687,
+            1.0165012642457687
+          ]
+        }
+      }
+    },
+    "margin": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 1.1233838550548687,
+      "wall_speedup_matched": 1.1233838550548687,
+      "decode_speedup_matched": 1.1261869737315438,
+      "ttft_speedup_matched": 1.6767812125399135,
+      "matched_ci95": [
+        1.1233838550548687,
+        1.1233838550548687
+      ],
+      "matched_pairs_faster": 2,
+      "matched_pairs_over_5pct_slower": 0,
+      "matched_decode_tokens_per_s": 37.55618773834353,
+      "first_difference_median": null,
+      "asked_per_round": 0.55,
+      "draft_tokens_per_output": 0.6875,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 3.4602669086307287,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 1.0314308793908744,
+          "ci95": [
+            1.0314308793908744,
+            1.0314308793908744
+          ]
+        }
+      }
+    },
+    "sd": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 1.0891508849514941,
+      "wall_speedup_matched": 1.0891508849514941,
+      "decode_speedup_matched": 1.0906914972054593,
+      "ttft_speedup_matched": 0.6120470660750424,
+      "matched_ci95": [
+        1.0891508849514941,
+        1.0891508849514941
+      ],
+      "matched_pairs_faster": 2,
+      "matched_pairs_over_5pct_slower": 0,
+      "matched_decode_tokens_per_s": 36.372481292282856,
+      "first_difference_median": null,
+      "asked_per_round": 1.0,
+      "draft_tokens_per_output": 0.84375,
+      "accepted_per_draft": 0.9259259259259259,
+      "total_seconds": 3.5690261404961348,
+      "vs_other_controls": {
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 0.9695269164236809,
+          "ci95": [
+            0.9695269164236809,
+            0.9695269164236809
+          ]
+        }
+      }
+    }
+  }
+}

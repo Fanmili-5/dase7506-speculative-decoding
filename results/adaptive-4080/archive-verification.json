@@ -1,0 +1,178 @@
+{
+  "blocks": {
+    "calibration-fast-draft": {
+      "stage": "full",
+      "rows": 180
+    },
+    "calibration-k4": {
+      "stage": "full",
+      "rows": 270
+    },
+    "confirm-padded-k4": {
+      "stage": "full",
+      "rows": 480
+    },
+    "confirm-width-eager": {
+      "stage": "full",
+      "rows": 360
+    },
+    "confirmation-long": {
+      "stage": "full",
+      "rows": 396
+    },
+    "fast-draft-calibration-k16": {
+      "stage": "full",
+      "rows": 60
+    },
+    "fast-draft-calibration-k2": {
+      "stage": "full",
+      "rows": 60
+    },
+    "fast-draft-calibration-k8": {
+      "stage": "full",
+      "rows": 60
+    },
+    "fast-draft-cross-over": {
+      "stage": "full",
+      "rows": 90
+    },
+    "feature-overhead": {
+      "stage": "full",
+      "rows": 120
+    },
+    "fixed-calibration-k16": {
+      "stage": "full",
+      "rows": 60
+    },
+    "fixed-calibration-k2": {
+      "stage": "full",
+      "rows": 60
+    },
+    "fixed-calibration-k8": {
+      "stage": "full",
+      "rows": 60
+    },
+    "fixed-target14-k8": {
+      "stage": "full",
+      "rows": 120
+    },
+    "local-confirm-cal-eager": {
+      "stage": "probe",
+      "rows": 45
+    },
+    "local-confirm-cal-graph": {
+      "stage": "probe",
+      "rows": 45
+    },
+    "local-confirm-test-eager": {
+      "stage": "probe",
+      "rows": 236
+    },
+    "local-confirm-test-graph": {
+      "stage": "probe",
+      "rows": 236
+    },
+    "long-route-calibration": {
+      "stage": "full",
+      "rows": 60
+    },
+    "numeric-fixed-k4": {
+      "stage": "full",
+      "rows": 144
+    },
+    "probe-alignment-calibration": {
+      "stage": "probe",
+      "rows": 90
+    },
+    "probe-alignment-test": {
+      "stage": "probe",
+      "rows": 144
+    },
+    "probe-calibration-fast-draft": {
+      "stage": "probe",
+      "rows": 90
+    },
+    "probe-calibration-k4": {
+      "stage": "probe",
+      "rows": 90
+    },
+    "probe-calibration-k8": {
+      "stage": "probe",
+      "rows": 90
+    },
+    "probe-calibration-target14": {
+      "stage": "probe",
+      "rows": 86
+    },
+    "probe-single-calibration": {
+      "stage": "probe",
+      "rows": 90
+    },
+    "probe-single-test": {
+      "stage": "probe",
+      "rows": 144
+    },
+    "probe-test-k4": {
+      "stage": "probe",
+      "rows": 144
+    },
+    "probe-test-k8": {
+      "stage": "probe",
+      "rows": 144
+    },
+    "small-control-bf16-paired": {
+      "stage": "smoke",
+      "rows": 42
+    },
+    "small-control-fixed-width": {
+      "stage": "smoke",
+      "rows": 30
+    },
+    "small-control-fp16": {
+      "stage": "smoke",
+      "rows": 42
+    },
+    "smoke-k4": {
+      "stage": "smoke",
+      "rows": 27
+    },
+    "test-fast-draft": {
+      "stage": "full",
+      "rows": 720
+    },
+    "test-k4": {
+      "stage": "full",
+      "rows": 540
+    },
+    "test-k8": {
+      "stage": "full",
+      "rows": 540
+    },
+    "test-phase-graph": {
+      "stage": "full",
+      "rows": 720
+    },
+    "test-target14": {
+      "stage": "full",
+      "rows": 600
+    },
+    "test-width-policy": {
+      "stage": "full",
+      "rows": 420
+    },
+    "test-width-policy-eager": {
+      "stage": "full",
+      "rows": 420
+    }
+  },
+  "stage_counts": {
+    "full": 23,
+    "probe": 14,
+    "smoke": 4
+  },
+  "rows_by_stage": {
+    "full": 6540,
+    "probe": 1674,
+    "smoke": 141
+  }
+}

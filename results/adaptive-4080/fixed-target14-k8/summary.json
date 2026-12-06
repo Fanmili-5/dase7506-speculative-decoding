@@ -1,0 +1,157 @@
+{
+  "all": {
+    "sd": {
+      "pairs": 60,
+      "matched": 42,
+      "matched_prompts": 21,
+      "wall_speedup_all": 0.9815207176577244,
+      "wall_speedup_matched": 1.1261808184138977,
+      "decode_speedup_matched": 1.1293446351488636,
+      "ttft_speedup_matched": 0.4712769360572538,
+      "matched_ci95": [
+        1.0393647734347122,
+        1.2087538173546086
+      ],
+      "repeat_agreement": {
+        "questions": 30,
+        "target_consistent": 30,
+        "policy_consistent": 30
+      },
+      "matched_pairs_faster": 32,
+      "matched_pairs_over_5pct_slower": 10,
+      "matched_decode_tokens_per_s": 24.455930066603575,
+      "first_difference_median": 90.0,
+      "asked_per_round": 0.9945429740791268,
+      "draft_time_share": 0.7695858460923469,
+      "draft_tokens_per_output": 1.6152080344332855,
+      "accepted_per_draft": 0.4896073903002309,
+      "total_seconds": 337.92257389985025,
+      "draft_width_counts": {
+        "8": 1382,
+        "7": 8,
+        "6": 12,
+        "4": 14,
+        "3": 8,
+        "2": 20,
+        "1": 10,
+        "5": 4
+      },
+      "vs_other_controls": {}
+    }
+  },
+  "gsm8k": {
+    "sd": {
+      "pairs": 20,
+      "matched": 12,
+      "matched_prompts": 6,
+      "wall_speedup_all": 1.2265306969529945,
+      "wall_speedup_matched": 1.3059670395213532,
+      "decode_speedup_matched": 1.311438758112736,
+      "ttft_speedup_matched": 0.3699554031086933,
+      "matched_ci95": [
+        1.1479532605491558,
+        1.4822730676383775
+      ],
+      "repeat_agreement": {
+        "questions": 10,
+        "target_consistent": 10,
+        "policy_consistent": 10
+      },
+      "matched_pairs_faster": 12,
+      "matched_pairs_over_5pct_slower": 0,
+      "matched_decode_tokens_per_s": 27.919131278398563,
+      "first_difference_median": 77.0,
+      "asked_per_round": 1.0,
+      "draft_time_share": 0.7797378636841823,
+      "draft_tokens_per_output": 1.3140900195694716,
+      "accepted_per_draft": 0.6336559940431868,
+      "total_seconds": 78.37915710732341,
+      "draft_width_counts": {
+        "8": 334,
+        "2": 2,
+        "4": 2,
+        "6": 4
+      },
+      "vs_other_controls": {}
+    }
+  },
+  "humanevalfix": {
+    "sd": {
+      "pairs": 20,
+      "matched": 20,
+      "matched_prompts": 10,
+      "wall_speedup_all": 1.4944562278893996,
+      "wall_speedup_matched": 1.4944562278893996,
+      "decode_speedup_matched": 1.508265227772054,
+      "ttft_speedup_matched": 0.44717401320097533,
+      "matched_ci95": [
+        1.4294555115324632,
+        1.5512821728642356
+      ],
+      "repeat_agreement": {
+        "questions": 10,
+        "target_consistent": 10,
+        "policy_consistent": 10
+      },
+      "matched_pairs_faster": 20,
+      "matched_pairs_over_5pct_slower": 0,
+      "matched_decode_tokens_per_s": 32.87548867578334,
+      "first_difference_median": null,
+      "asked_per_round": 0.9939393939393939,
+      "draft_time_share": 0.7724398477234526,
+      "draft_tokens_per_output": 1.055790363482671,
+      "accepted_per_draft": 0.8182546036829463,
+      "total_seconds": 73.97450427152216,
+      "draft_width_counts": {
+        "8": 310,
+        "2": 8,
+        "6": 2,
+        "5": 2,
+        "4": 2,
+        "7": 2,
+        "1": 2
+      },
+      "vs_other_controls": {}
+    }
+  },
+  "summarization": {
+    "sd": {
+      "pairs": 20,
+      "matched": 10,
+      "matched_prompts": 5,
+      "wall_speedup_all": 0.673560591274886,
+      "wall_speedup_matched": 0.7174941283421253,
+      "decode_speedup_matched": 0.7101605504473443,
+      "ttft_speedup_matched": 0.5879810867661284,
+      "matched_ci95": [
+        0.6026768946770299,
+        0.8370494783579996
+      ],
+      "repeat_agreement": {
+        "questions": 10,
+        "target_consistent": 10,
+        "policy_consistent": 10
+      },
+      "matched_pairs_faster": 0,
+      "matched_pairs_over_5pct_slower": 10,
+      "matched_decode_tokens_per_s": 15.431177817323691,
+      "first_difference_median": 98.0,
+      "asked_per_round": 0.9924433249370277,
+      "draft_time_share": 0.7640910325856531,
+      "draft_tokens_per_output": 2.37265625,
+      "accepted_per_draft": 0.29074744813961145,
+      "total_seconds": 185.56891252100468,
+      "draft_width_counts": {
+        "8": 738,
+        "7": 6,
+        "6": 6,
+        "4": 10,
+        "3": 8,
+        "2": 10,
+        "1": 8,
+        "5": 2
+      },
+      "vs_other_controls": {}
+    }
+  }
+}

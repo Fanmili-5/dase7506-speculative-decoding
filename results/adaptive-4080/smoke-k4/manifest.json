@@ -1,0 +1,51 @@
+{
+  "arguments": {
+    "stage": "smoke",
+    "draft": "models/draft",
+    "target": "models/target",
+    "data": "data",
+    "out": "runs/smoke-k4",
+    "device": "cuda",
+    "dtype": "bf16",
+    "split": "calibration",
+    "calibration_per_task": 5,
+    "per_task": 3,
+    "cap": 40,
+    "k": 4,
+    "reps": 1,
+    "horizon": 16,
+    "anchors": [
+      8,
+      24,
+      48
+    ],
+    "lags": [
+      0,
+      8
+    ],
+    "cooldown": 4,
+    "policies": [
+      "ar",
+      "sd",
+      "history",
+      "margin",
+      "layer",
+      "drift",
+      "audit",
+      "ucb",
+      "random"
+    ],
+    "thresholds": null,
+    "schedule": null,
+    "trace": true
+  },
+  "ordered_prompt_keys": [
+    "smoke-code::smoke-code",
+    "smoke-math::smoke-math",
+    "smoke-text::smoke-text"
+  ],
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.1",
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 4080 SUPER"
+}

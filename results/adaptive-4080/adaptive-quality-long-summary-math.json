@@ -1,0 +1,1966 @@
+{
+  "confirmation-long": {
+    "counts": {
+      "gsm8k/history": {
+        "correct": 10,
+        "missing_final_line": 2
+      },
+      "gsm8k/margin": {
+        "correct": 10,
+        "missing_final_line": 2
+      },
+      "gsm8k/margin_once": {
+        "missing_final_line": 4,
+        "correct": 8
+      },
+      "gsm8k/margin_once_tuned": {
+        "missing_final_line": 4,
+        "correct": 8
+      },
+      "gsm8k/drift": {
+        "correct": 10,
+        "missing_final_line": 2
+      },
+      "gsm8k/ucb_profiled": {
+        "correct": 12
+      },
+      "gsm8k/sd_eager": {
+        "missing_final_line": 2,
+        "correct": 10
+      },
+      "gsm8k/sd_selected": {
+        "missing_final_line": 4,
+        "correct": 8
+      },
+      "gsm8k/ar": {
+        "missing_final_line": 4,
+        "correct": 8
+      },
+      "gsm8k/sd": {
+        "missing_final_line": 2,
+        "correct": 10
+      },
+      "gsm8k/sd_delayed": {
+        "correct": 12
+      }
+    },
+    "request_scores": [
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "history",
+        "rep": 0,
+        "rougeL_f1": 0.199203187250996
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "margin",
+        "rep": 0,
+        "rougeL_f1": 0.199203187250996
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "margin_once",
+        "rep": 0,
+        "rougeL_f1": 0.199203187250996
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "rougeL_f1": 0.199203187250996
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "drift",
+        "rep": 0,
+        "rougeL_f1": 0.18972332015810278
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "rougeL_f1": 0.19607843137254902
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "sd_eager",
+        "rep": 0,
+        "rougeL_f1": 0.22608695652173913
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "sd_selected",
+        "rep": 0,
+        "rougeL_f1": 0.19305019305019303
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "ar",
+        "rep": 0,
+        "rougeL_f1": 0.199203187250996
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "sd",
+        "rep": 0,
+        "rougeL_f1": 0.22608695652173913
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "sd_delayed",
+        "rep": 0,
+        "rougeL_f1": 0.199203187250996
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "rougeL_f1": 0.16342412451361868
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "drift",
+        "rep": 0,
+        "rougeL_f1": 0.1787709497206704
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "rougeL_f1": 0.1758241758241758
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "sd_eager",
+        "rep": 0,
+        "rougeL_f1": 0.13333333333333333
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "sd_selected",
+        "rep": 0,
+        "rougeL_f1": 0.13333333333333333
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "ar",
+        "rep": 0,
+        "rougeL_f1": 0.1758241758241758
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "sd",
+        "rep": 0,
+        "rougeL_f1": 0.13333333333333333
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "sd_delayed",
+        "rep": 0,
+        "rougeL_f1": 0.16279069767441862
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "history",
+        "rep": 0,
+        "rougeL_f1": 0.16406250000000003
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "margin",
+        "rep": 0,
+        "rougeL_f1": 0.17886178861788618
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "margin_once",
+        "rep": 0,
+        "rougeL_f1": 0.1758241758241758
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "margin_once",
+        "rep": 0,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "drift",
+        "rep": 0,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "sd_eager",
+        "rep": 0,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "sd_selected",
+        "rep": 0,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "ar",
+        "rep": 0,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "sd",
+        "rep": 0,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "sd_delayed",
+        "rep": 0,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "history",
+        "rep": 0,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "margin",
+        "rep": 0,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "sd",
+        "rep": 0,
+        "rougeL_f1": 0.17073170731707318
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "sd_delayed",
+        "rep": 0,
+        "rougeL_f1": 0.19753086419753085
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "history",
+        "rep": 0,
+        "rougeL_f1": 0.1728395061728395
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "margin",
+        "rep": 0,
+        "rougeL_f1": 0.17073170731707318
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "margin_once",
+        "rep": 0,
+        "rougeL_f1": 0.17073170731707318
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "rougeL_f1": 0.17073170731707318
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "drift",
+        "rep": 0,
+        "rougeL_f1": 0.1728395061728395
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "rougeL_f1": 0.17427385892116182
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "sd_eager",
+        "rep": 0,
+        "rougeL_f1": 0.17073170731707318
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "sd_selected",
+        "rep": 0,
+        "rougeL_f1": 0.17073170731707318
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "ar",
+        "rep": 0,
+        "rougeL_f1": 0.17073170731707318
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "margin",
+        "rep": 0,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "margin_once",
+        "rep": 0,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "drift",
+        "rep": 0,
+        "rougeL_f1": 0.21714285714285714
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "sd_eager",
+        "rep": 0,
+        "rougeL_f1": 0.21714285714285714
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "sd_selected",
+        "rep": 0,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "ar",
+        "rep": 0,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "sd",
+        "rep": 0,
+        "rougeL_f1": 0.21714285714285714
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "sd_delayed",
+        "rep": 0,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "history",
+        "rep": 0,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "sd_delayed",
+        "rep": 0,
+        "rougeL_f1": 0.17801047120418848
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "history",
+        "rep": 0,
+        "rougeL_f1": 0.17801047120418848
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "margin",
+        "rep": 0,
+        "rougeL_f1": 0.17801047120418848
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "margin_once",
+        "rep": 0,
+        "rougeL_f1": 0.18604651162790697
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "rougeL_f1": 0.17801047120418848
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "drift",
+        "rep": 0,
+        "rougeL_f1": 0.17801047120418848
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "rougeL_f1": 0.18848167539267016
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "sd_eager",
+        "rep": 0,
+        "rougeL_f1": 0.1878453038674033
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "sd_selected",
+        "rep": 0,
+        "rougeL_f1": 0.17777777777777778
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "ar",
+        "rep": 0,
+        "rougeL_f1": 0.18604651162790697
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "sd",
+        "rep": 0,
+        "rougeL_f1": 0.1878453038674033
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "ar",
+        "rep": 1,
+        "rougeL_f1": 0.17073170731707318
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "sd_selected",
+        "rep": 1,
+        "rougeL_f1": 0.17073170731707318
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "sd_eager",
+        "rep": 1,
+        "rougeL_f1": 0.17073170731707318
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "rougeL_f1": 0.17427385892116182
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "drift",
+        "rep": 1,
+        "rougeL_f1": 0.1728395061728395
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "rougeL_f1": 0.17073170731707318
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "margin_once",
+        "rep": 1,
+        "rougeL_f1": 0.17073170731707318
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "margin",
+        "rep": 1,
+        "rougeL_f1": 0.17073170731707318
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "history",
+        "rep": 1,
+        "rougeL_f1": 0.1728395061728395
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "sd_delayed",
+        "rep": 1,
+        "rougeL_f1": 0.19753086419753085
+      },
+      {
+        "task": "summarization",
+        "qid": 246,
+        "policy": "sd",
+        "rep": 1,
+        "rougeL_f1": 0.17073170731707318
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "sd_delayed",
+        "rep": 1,
+        "rougeL_f1": 0.199203187250996
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "sd",
+        "rep": 1,
+        "rougeL_f1": 0.22608695652173913
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "ar",
+        "rep": 1,
+        "rougeL_f1": 0.199203187250996
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "sd_selected",
+        "rep": 1,
+        "rougeL_f1": 0.19305019305019303
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "sd_eager",
+        "rep": 1,
+        "rougeL_f1": 0.22608695652173913
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "rougeL_f1": 0.19607843137254902
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "drift",
+        "rep": 1,
+        "rougeL_f1": 0.18972332015810278
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "rougeL_f1": 0.199203187250996
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "margin_once",
+        "rep": 1,
+        "rougeL_f1": 0.199203187250996
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "margin",
+        "rep": 1,
+        "rougeL_f1": 0.199203187250996
+      },
+      {
+        "task": "summarization",
+        "qid": 257,
+        "policy": "history",
+        "rep": 1,
+        "rougeL_f1": 0.199203187250996
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "history",
+        "rep": 1,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "sd_delayed",
+        "rep": 1,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "sd",
+        "rep": 1,
+        "rougeL_f1": 0.21714285714285714
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "ar",
+        "rep": 1,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "sd_selected",
+        "rep": 1,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "sd_eager",
+        "rep": 1,
+        "rougeL_f1": 0.21714285714285714
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "drift",
+        "rep": 1,
+        "rougeL_f1": 0.21714285714285714
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "margin_once",
+        "rep": 1,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "summarization",
+        "qid": 313,
+        "policy": "margin",
+        "rep": 1,
+        "rougeL_f1": 0.22754491017964068
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "margin_once",
+        "rep": 1,
+        "rougeL_f1": 0.1758241758241758
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "margin",
+        "rep": 1,
+        "rougeL_f1": 0.17886178861788618
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "history",
+        "rep": 1,
+        "rougeL_f1": 0.16406250000000003
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "sd_delayed",
+        "rep": 1,
+        "rougeL_f1": 0.16279069767441862
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "sd",
+        "rep": 1,
+        "rougeL_f1": 0.13333333333333333
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "ar",
+        "rep": 1,
+        "rougeL_f1": 0.1758241758241758
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "sd_selected",
+        "rep": 1,
+        "rougeL_f1": 0.13333333333333333
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "sd_eager",
+        "rep": 1,
+        "rougeL_f1": 0.13333333333333333
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "rougeL_f1": 0.1758241758241758
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "drift",
+        "rep": 1,
+        "rougeL_f1": 0.1787709497206704
+      },
+      {
+        "task": "summarization",
+        "qid": 298,
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "rougeL_f1": 0.16342412451361868
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "sd",
+        "rep": 1,
+        "rougeL_f1": 0.1878453038674033
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "ar",
+        "rep": 1,
+        "rougeL_f1": 0.18604651162790697
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "sd_selected",
+        "rep": 1,
+        "rougeL_f1": 0.17777777777777778
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "sd_eager",
+        "rep": 1,
+        "rougeL_f1": 0.1878453038674033
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "rougeL_f1": 0.18848167539267016
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "drift",
+        "rep": 1,
+        "rougeL_f1": 0.17801047120418848
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "rougeL_f1": 0.17801047120418848
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "margin_once",
+        "rep": 1,
+        "rougeL_f1": 0.18604651162790697
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "margin",
+        "rep": 1,
+        "rougeL_f1": 0.17801047120418848
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "history",
+        "rep": 1,
+        "rougeL_f1": 0.17801047120418848
+      },
+      {
+        "task": "summarization",
+        "qid": 320,
+        "policy": "sd_delayed",
+        "rep": 1,
+        "rougeL_f1": 0.17801047120418848
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "margin",
+        "rep": 1,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "history",
+        "rep": 1,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "sd_delayed",
+        "rep": 1,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "sd",
+        "rep": 1,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "ar",
+        "rep": 1,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "sd_selected",
+        "rep": 1,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "sd_eager",
+        "rep": 1,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "drift",
+        "rep": 1,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "summarization",
+        "qid": 283,
+        "policy": "margin_once",
+        "rep": 1,
+        "rougeL_f1": 0.22900763358778625
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "correct"
+      }
+    ],
+    "summary_rougeL": {
+      "history": {
+        "runs": 12,
+        "mean": 0.19511136806590848,
+        "paired_with_ar": 12,
+        "mean_delta_vs_ar": -0.0029483195653546615
+      },
+      "margin": {
+        "runs": 12,
+        "mean": 0.19722661635959512,
+        "paired_with_ar": 12,
+        "mean_delta_vs_ar": -0.0008330712716680214
+      },
+      "margin_once": {
+        "runs": 12,
+        "mean": 0.19805968763126314,
+        "paired_with_ar": 12,
+        "mean_delta_vs_ar": 0.0
+      },
+      "margin_once_tuned": {
+        "runs": 12,
+        "mean": 0.1946536723422172,
+        "paired_with_ar": 12,
+        "mean_delta_vs_ar": -0.0034060152890459383
+      },
+      "drift": {
+        "runs": 12,
+        "mean": 0.19424912299774075,
+        "paired_with_ar": 12,
+        "mean_delta_vs_ar": -0.0038105646335223945
+      },
+      "ucb_profiled": {
+        "runs": 12,
+        "mean": 0.1985351142129973,
+        "paired_with_ar": 12,
+        "mean_delta_vs_ar": 0.0004754265817341387
+      },
+      "sd_eager": {
+        "runs": 12,
+        "mean": 0.19402463196169872,
+        "paired_with_ar": 12,
+        "mean_delta_vs_ar": -0.004035055669564427
+      },
+      "sd_selected": {
+        "runs": 12,
+        "mean": 0.18857425920763404,
+        "paired_with_ar": 12,
+        "mean_delta_vs_ar": -0.009485428423629108
+      },
+      "ar": {
+        "runs": 12,
+        "mean": 0.19805968763126314,
+        "paired_with_ar": 12,
+        "mean_delta_vs_ar": 0.0
+      },
+      "sd": {
+        "runs": 12,
+        "mean": 0.19402463196169872,
+        "paired_with_ar": 12,
+        "mean_delta_vs_ar": -0.004035055669564427
+      },
+      "sd_delayed": {
+        "runs": 12,
+        "mean": 0.19901462734909348,
+        "paired_with_ar": 12,
+        "mean_delta_vs_ar": 0.0009549397178303295
+      }
+    }
+  }
+}

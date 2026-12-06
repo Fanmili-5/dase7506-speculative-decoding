@@ -1,0 +1,163 @@
+{
+  "probe_sha256": "317e35ee7ccdbd00cbd350e14bf79c689cfdbd2be9abaaa7e42c7c7617d26287",
+  "matched_windows": 41,
+  "target_activation": 0.5,
+  "lag": 0,
+  "criterion": "saving",
+  "cutoffs": {
+    "margin": 22.875,
+    "layer": 40.75,
+    "drift": 22.45096445083618,
+    "alignment": 40.7326740026474
+  },
+  "calibration_candidates": {
+    "margin": [
+      {
+        "threshold": 0.75,
+        "selected": 41,
+        "saved_ms": -677.1265724673867
+      },
+      {
+        "threshold": 3.25,
+        "selected": 36,
+        "saved_ms": -473.1396185234189
+      },
+      {
+        "threshold": 4.75,
+        "selected": 32,
+        "saved_ms": -322.87677470594645
+      },
+      {
+        "threshold": 17.875,
+        "selected": 21,
+        "saved_ms": -548.609308898449
+      },
+      {
+        "threshold": 22.875,
+        "selected": 11,
+        "saved_ms": 1.073438674211502
+      },
+      {
+        "threshold": 25.625,
+        "selected": 6,
+        "saved_ms": -36.096067167818546
+      },
+      {
+        "threshold": 38.75,
+        "selected": 0,
+        "saved_ms": 0
+      }
+    ],
+    "layer": [
+      {
+        "threshold": 0.08333337306976318,
+        "selected": 41,
+        "saved_ms": -677.1265724673867
+      },
+      {
+        "threshold": 3.5,
+        "selected": 36,
+        "saved_ms": -344.4735836237669
+      },
+      {
+        "threshold": 4.166666746139526,
+        "selected": 31,
+        "saved_ms": -349.35147501528263
+      },
+      {
+        "threshold": 19.458333373069763,
+        "selected": 21,
+        "saved_ms": -548.609308898449
+      },
+      {
+        "threshold": 23.5,
+        "selected": 11,
+        "saved_ms": -125.53680129349232
+      },
+      {
+        "threshold": 26.625,
+        "selected": 6,
+        "saved_ms": -65.02004899084568
+      },
+      {
+        "threshold": 40.75,
+        "selected": 0,
+        "saved_ms": 0
+      }
+    ],
+    "drift": [
+      {
+        "threshold": 0.9022500514984131,
+        "selected": 41,
+        "saved_ms": -677.1265724673867
+      },
+      {
+        "threshold": 3.303341865539551,
+        "selected": 36,
+        "saved_ms": -283.0573935061693
+      },
+      {
+        "threshold": 5.1640284061431885,
+        "selected": 31,
+        "saved_ms": -329.8449534922838
+      },
+      {
+        "threshold": 17.456294059753418,
+        "selected": 21,
+        "saved_ms": -548.609308898449
+      },
+      {
+        "threshold": 22.45096445083618,
+        "selected": 11,
+        "saved_ms": 1.073438674211502
+      },
+      {
+        "threshold": 25.29285764694214,
+        "selected": 6,
+        "saved_ms": -65.02004899084568
+      },
+      {
+        "threshold": 39.424712896347046,
+        "selected": 0,
+        "saved_ms": 0
+      }
+    ],
+    "alignment": [
+      {
+        "threshold": -1.0166165828704834,
+        "selected": 41,
+        "saved_ms": -677.1265724673867
+      },
+      {
+        "threshold": 3.0568472146987915,
+        "selected": 36,
+        "saved_ms": -447.32261821627617
+      },
+      {
+        "threshold": 4.501469254493713,
+        "selected": 31,
+        "saved_ms": -349.6558526530862
+      },
+      {
+        "threshold": 18.06247966364026,
+        "selected": 21,
+        "saved_ms": -548.609308898449
+      },
+      {
+        "threshold": 24.035855293273926,
+        "selected": 11,
+        "saved_ms": -98.50483667105436
+      },
+      {
+        "threshold": 27.59069001674652,
+        "selected": 6,
+        "saved_ms": -36.096067167818546
+      },
+      {
+        "threshold": 40.7326740026474,
+        "selected": 0,
+        "saved_ms": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "probe_sha256": "eab010d4b269051ab6e0e4c519ca54a1258be1cc2051a96b2592773713a5a6eb",
+  "matched_windows": 40,
+  "target_activation": 0.5,
+  "lag": 0,
+  "criterion": "activation",
+  "cutoffs": {
+    "margin": 17.5,
+    "layer": 17.916666746139526,
+    "drift": 16.648691415786743
+  }
+}

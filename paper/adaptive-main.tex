@@ -1,0 +1,115 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage[margin=18mm,top=19mm,bottom=20mm,columnsep=7mm]{geometry}
+\usepackage{amsmath,balance,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\teamname}{DASE7506 project team}
+\InputIfFileExists{team.tex}{}{}
+\title{When Should a Target Model Use an External Drafter?}
+\author{\teamname}
+\date{DASE7506 working draft}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study when a target language model should call an external drafter during greedy generation. We implement target-state gates and calibrate their expected output per verification round using measured costs. On one RTX 4080 SUPER, fixed four-token drafting with Qwen3-0.6B reaches \(0.839\times\) the wall speed of the unassisted 8B target, \(1.276\times\) with a graph drafter and the same target, and \(1.166\times\) with a 14B target and eager drafting. In a fresh eager trial, the margin controller reaches \(1.067\times\) over tuned fixed speculation on 30 jointly exact pairs. On all 60 pairs it reaches \(1.001\times\) over the target alone. A shared verification shape preserves agreement among the padded routes in all 48 fresh pairs, while its arithmetic can change the output and timing relative to the ordinary target. The project uses this \href{https://github.com/Fanmili-5/dase7506-speculative-decoding}{public Git repository}.
+\end{abstract}
+
+\section{Research question}
+Can one frozen target model save end-to-end generation time by choosing, at each decoding round, whether to invoke a frozen external drafter? We test this question in single-GPU greedy inference. The choice must precede the drafter's forward pass if it is to save all the work of a rejected draft. We compare the routing decision with tuned fixed widths. We measure how a shared target verification shape changes both latency and the comparability of greedy outputs.
+
+A speculative cycle can replace several target-only steps with one verification pass. The cycle also incurs the small model's sequential proposal work and sometimes the cost of restoring its cache. The payoff therefore depends on both the output prefix and the implementation of the drafter. We test interpretable signals already available to the target, including whether the latest prediction stabilizes across layers and whether the representation fits the drafter's output head. A matched-prefix experiment measures local action value, and full requests measure the outcome after the controller changes subsequent decision points.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.99\textwidth]{adaptive-runtime.pdf}
+\caption{Controlled drafter execution on Qwen3-0.6B and Qwen3-8B. Panel (a) uses 22 token-identical groups from 11 calibration prompts. The task counts are 10 code repair, six math, and six summarization groups. Horizontal bars are paired 95\% intervals resampling whole prompts. The dashed line marks target-only parity. Panel (b) decomposes aggregate decode time over the same emitted tokens.}
+\label{fig:runtime}
+\end{figure*}
+
+\section{Decoding and routing}
+\paragraph{Round and cache state.}
+Let \(K\) be the maximum proposal width. In an unassisted round, the target evaluates the last committed token and emits one token. In an assisted round, the drafter proposes up to \(K\) tokens and the target verifies the block. If \(a\) proposed tokens match consecutively, the controller commits those \(a\) tokens and the target's next token. The decoder rolls each cache back to the surviving prefix and stops at EOS or the output cap. A controller that skips drafting leaves the draft cache idle, so a later invocation must process the missed committed tokens. The unfused target path and the greedy selector are shared across policies.
+
+\paragraph{Target-side scores.}
+For the most recent committed prediction, let \(m=z_{(1)}-z_{(2)}\) be the final gap between the two largest logits. The margin gate drafts when \(m\) exceeds its calibrated threshold. The layer gate reads three intermediate hidden states and scores the final four token candidates at each layer. It adds a signed agreement count to \(m\). The drift gate adds a score derived from the cosine change between the final hidden states at the two latest consecutive token positions. Both scores use information from a completed target call.
+
+\paragraph{Drafter output-head score.}
+The output-head gate uses the same four candidates and fits a projection from checkpoint weights. Draw shared token rows from the small head \(D\) and target head \(T\). Solve
+\[
+  W=(D^\top D+\lambda I)^{-1}D^\top T
+\]
+so that \(D W\) reconstructs the sampled target rows. Given the normalized target hidden state \(h\), score the four candidates with the corresponding rows of \(D\) applied to \(Wh\). The gate augments the ordinary margin with a bounded function of the projected score gap. The gate consumes one extra matrix-vector product and a four-row readout. The small model still proposes with its full output vocabulary when the gate calls it.
+
+\paragraph{Cache-based alternatives.}
+A catch-up audit reads draft predictions of already committed tokens during the same forward pass that brings a lagging draft cache up to date. It uses those predictions to decide whether to continue proposing. This mechanism pays for the initial draft forward. A separate finite-horizon diagnostic estimates the possible gain of considering how a decision changes future cache lag. It uses observed one-round costs and checks teacher-forced draft agreement against actual one-round proposals. Its hindsight values use future information.
+
+\paragraph{Choosing a draft width.}
+Let \(C_k(\ell)\) denote the profiled wall time of a round at width \(k\) and draft-cache lag \(\ell\), including catch-up. For true acceptance depth \(A\), the verifier can emit at most \(1+\min(A,k)\) tokens. We calibrate an estimate of this quantity on teacher-forced target paths and choose over \(\mathcal{K}=\{0,k_s,k_l\}\) using
+\[
+  k^*=\operatorname*{argmin}_{k\in\mathcal{K}}
+       \frac{C_k(\ell)}{1+\operatorname{E}[\min(A,k)\mid s]} .
+\]
+At \(k=0\), the decoder pays for one target step. We use separate bins for a cold cache and its measured warm lags. The acceptance estimate either pools all calibration prefixes or bins them into equal-frequency thirds according to the target margin or the output-head score. These three policies share the action costs and differ in the predictor. If even the optimistic cost \(C_k(\ell)/(k+1)\) exceeds the cost of a target step, that width cannot repay its latency at that lag under this cost model.
+
+\paragraph{Tracking recent evidence.}
+A two-state filter estimates whether a speculative round will emit enough tokens to repay its cost. We label calibration positions with the break-even acceptance count, then estimate transitions for each possible number of committed tokens and emissions for three bins of the target layer score. Draft verification reveals the current state when a full-width decision is observable. Without a draft result, the target score updates the filter and the transition propagates it to the next position. All variants begin with one target-only token and one shared draft round. Later decisions use the current posterior mean of committed tokens with the profiled cache-lag cost. The target-only and acceptance-only variants remove one source of evidence at a time.
+
+\section{Experimental protocol}
+\paragraph{Workloads and models.}
+We use Qwen3-0.6B and Qwen3-8B with pinned BF16 safetensors and shared tokenizer IDs \cite{qwen}. The prompts cover HumanEvalFix Python repair, GSM8K arithmetic, and Spec-Bench summarization \cite{octo,gsm,specbench}. A deterministic hash orders prompt IDs. The first five prompts per task calibrate thresholds, and the next ten per task form the first held-out screen. An additional confirmation pool excludes the original sampling pools. The base screen caps each response at 128 tokens and disables thinking mode. All timings use a single active request.
+
+\paragraph{Hardware and time.}
+We use one RTX 4080 SUPER reporting \(32{,}760\) MiB, PyTorch 2.8 with CUDA 12.8, and Transformers 4.57.1. GPU samples taken every 0.5\,s during the graph holdout peak at \(18{,}310\) MiB with both models resident. We shuffle prompt order on both passes and rotate method order across prompts. The first screens reverse the rotated list on the second pass. The width-controller and longer-cap studies reverse each prompt's exact order. Request time includes prefill, feature extraction, cache updates, drafting, and target verification. Model loading and external tokenization occur before measurement. We also record time after target prefill and time to completion of the first decoding round. Speedup is the sum of paired target-only times divided by the sum for the compared policy. Prompt-level stratified bootstrap intervals keep the timing repetitions together.
+
+\paragraph{Controls.}
+We compare target-only decoding, fixed speculation, final-margin gating, recent-acceptance gating with periodic re-probes, random draft activation, and a sliding-window timing bandit inspired by BanditSpec \cite{bandit}. Follow-up controls include a margin decision made once per request and a bandit using pre-profiled arm costs. A cross-over interleaves eager and CUDA Graph drafting in one process with shared resident model weights. It keeps the same target execution path and measures a runtime change separately from the routing rule.
+
+\paragraph{Task quality.}
+We measure exact final-number accuracy in GSM8K, the fraction of HumanEvalFix candidates that pass the upstream tests, and stemmed ROUGE-L F1 against the Spec-Bench summaries \cite{rouge}. These metrics and token agreement answer different questions. We track whether the response reached its generation cap to identify incomplete answers.
+
+\paragraph{Paired prefix intervention.}
+At 8, 24, and 48 generated tokens of the target-only continuation, we compare target-only and speculative generation over the next 16 tokens. The two arms start from the same committed tokens and run twice in reversed order. We test synchronized draft caches and caches eight tokens behind. The local timer charges catch-up and excludes construction of the shared target prefix. An exact-match analysis requires both arms to produce the reference tokens in both repetitions. We also choose the faster arm on one repetition and measure that choice on the other to check how much of the apparent opportunity survives timing noise.
+
+\input{adaptive-results.tex}
+
+\section{Related work}
+Speculative decoding uses a cheaper proposal mechanism and target verification to preserve the target distribution under its mathematical acceptance rule \cite{leviathan}. BanditSpec chooses among speculative settings using acceptance feedback \cite{bandit}. TurboSpec and CurveK estimate the throughput of different draft widths with explicit serving cost models \cite{turbo,curvek}. SpecRouter trains a target-state payoff predictor and chooses the lowest predicted current cost per committed token \cite{specrouter}. We examine explicit target-state signals and an output-head score built from frozen weights. AdaptiveSpec uses draft confidence and acceptance history to adjust tree proposals \cite{adaptivespec}. Our filter makes the call decision from target observations and available verification outcomes. Long et al.\ compare drafters under matched training and serving conditions and show that acceptance gains depend on their runtime cost \cite{acceptcost}. Kim et al.\ isolate CUDA Graph capture with the same Qwen3-0.6B and Qwen3-8B model pair \cite{runtime}. We use that runtime change to test the speed available to an adaptive controller with one external drafter. Vega-Fafnir shows that finite-precision cached verification can change a greedy continuation \cite{vega}. We measure exact tokens and fixed-width controls separately.
+
+\balance
+\section{Discussion}
+The drafter repays its work when each verification round replaces enough serial target steps. The controlled crossover and the target-size comparison move this break-even point in two different ways. Graph capture reduces the cost of proposing tokens at a fixed target size. A larger target increases the cost of the serial steps a draft can replace. Changing either quantity also changes the benchmark against which a routing method must compete.
+
+The graph width experiment shows why proposal choices must be audited alongside latency. Three fitted rules choose the same actions when their initial choice keeps the drafter in warm cache states. With the action counts fixed, timing differences reflect execution variability and feature cost. The short eager probe also leaves little local headroom under its measured costs. Cheap target-side signals can rank some positions, while a separately optimized fixed drafter can already capture much of the available speedup.
+
+A shared target verification width lets us compare routing on identical continuations. It changes the execution contract and can change the token sequence relative to width-one decoding. We report both reference choices and charge the actual wall time of each. Reporting time to the first completed round separately also matters. One target-only token before fixed speculation recovers much of the first-round delay in the longer-cap comparison.
+
+\section{Limitations}
+The measurements apply to batch-size-one greedy inference on one GPU using a Python execution loop. Exact-match latency estimates describe requests whose continuations agree. Overall estimates also include changed token sequences. All 14 unassisted GSM8K responses that omitted their required final line at the 128-token cap reached that cap. The matched-prefix experiment estimates local action value at predetermined token positions. Complete requests capture the controller's trajectory.
+
+\section{Conclusion}
+External drafting saves time when the drafter is cheap enough relative to the target work it replaces. In the tested eager setting, conditioning the call on the target's margin reduces the slowdown of a tuned fixed-width drafter and gives roughly target-only latency across all fresh requests. The frozen output-head projection and the two-source state filter do not consistently improve on the simpler controls. The choice of greedy reference and the cost of a common verification shape are part of the resulting speed and fidelity comparison.
+
+\IfFileExists{contributions.tex}{\input{contributions.tex}}{}
+\clearpage
+\balance
+\begin{thebibliography}{12}
+\raggedright
+\bibitem{leviathan} Y. Leviathan, M. Kalman, and Y. Matias. \href{https://proceedings.mlr.press/v202/leviathan23a.html}{Fast inference from transformers via speculative decoding}. ICML, 2023.
+\bibitem{qwen} A. Yang et al. \href{https://arxiv.org/abs/2505.09388}{Qwen3 technical report}. arXiv:2505.09388, 2025.
+\bibitem{octo} N. Muennighoff et al. \href{https://proceedings.iclr.cc/paper_files/paper/2024/hash/1ec299a5229034141e58aeded0d0b9de-Abstract-Conference.html}{OctoPack: Instruction tuning code large language models}. ICLR, 2024.
+\bibitem{gsm} K. Cobbe et al. \href{https://arxiv.org/abs/2110.14168}{Training verifiers to solve math word problems}. arXiv:2110.14168, 2021.
+\bibitem{specbench} H. Xia et al. \href{https://aclanthology.org/2024.findings-acl.456/}{Unlocking efficiency in large language model inference: A comprehensive survey of speculative decoding}. Findings of ACL, 2024.
+\bibitem{rouge} C.-Y. Lin. \href{https://aclanthology.org/W04-1013/}{ROUGE: A package for automatic evaluation of summaries}. Text Summarization Branches Out, 2004.
+\bibitem{bandit} Y. Hou et al. \href{https://proceedings.mlr.press/v267/hou25h.html}{BanditSpec: Adaptive speculative decoding via bandit algorithms}. ICML, 2025.
+\bibitem{turbo} X. Liu et al. \href{https://arxiv.org/abs/2406.14066}{TurboSpec: Closed-loop speculation control system for optimizing LLM serving goodput}. arXiv:2406.14066, revised 2025.
+\bibitem{curvek} G. Wang et al. \href{https://arxiv.org/abs/2612.05252}{CurveK: Throughput-curve estimation for batched speculative decoding}. arXiv:2612.05252, 2026.
+\bibitem{specrouter} S. Bhansali et al. \href{https://arxiv.org/abs/2612.00644}{SpecRouter: Reusable payoff prediction for cost-aware speculative decoding}. arXiv:2612.00644, 2026.
+\bibitem{runtime} S. Kim, J. Kim, Y. Cho, and J. Seo. \href{https://www.mdpi.com/2079-9292/15/14/3179}{Runtime-controlled evaluation of speculative decoding methods}. Electronics 15(14), 3179, 2026.
+\bibitem{acceptcost} Y. Long et al. \href{https://arxiv.org/abs/2610.24993}{When does better acceptance pay? A controlled study of speculative decoding}. arXiv:2610.24993, 2026.
+\bibitem{adaptivespec} O. Urb\'an, Y. D. Kwon, S. I. Venieris, and C. Mascolo. \href{https://arxiv.org/abs/2609.02897}{Margins, not windows: Training-free per-step lossy speculative decoding}. arXiv:2609.02897, 2026.
+\bibitem{vega} Mohammed Nayeem Khan and Navin Kumar R. \href{https://arxiv.org/abs/2611.27554}{Vega-Fafnir: Is greedy decoding the same decoding? Where rounding noise in speculative verification comes from and what removing it costs}. arXiv:2611.27554, 2026.
+\end{thebibliography}
+\end{document}

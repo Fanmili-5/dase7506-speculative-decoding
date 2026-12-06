@@ -1,10 +1,12 @@
 # Can a small draft model speed up a larger language model?
 
-DASE7506 project on speculative decoding during single-GPU inference. We compare ordinary generation with an external small-model drafter across translation, summarization, arithmetic and Python repair. The experiment varies the draft length, output cap and Qwen target checkpoint, and compares the three model pairs across all four tasks at a common draft length and output cap.
+DASE7506 project on speculative decoding during single-GPU inference. The adaptive study asks when the target should call an external drafter during generation. Its RTX 4080 SUPER experiment measures target-side routing, fixed widths, and a controlled change in drafter execution. [Adaptive report PDF](paper/adaptive-main.pdf) · [Adaptive report source](paper/adaptive-main.tex) · [Setup and protocol](paper/adaptive-protocol.md) · [Adaptive measurements](results/adaptive-4080)
+
+The earlier A100 study compares ordinary generation with an external small-model drafter across translation, summarization, arithmetic and Python repair. It varies draft length, output cap and target checkpoint, and compares three model pairs across all four tasks at a common draft length and output cap.
 
 [Report](paper/main.pdf) · [Cross-workload overview](paper/workload-table.tex) · [Qwen 4B/9B comparison](results/target-comparison.json) · [Cross-family comparison](results/transfer-replication.json) · [Functional scores](results/code-quality/summary.json)
 
-## Main experiments against target-only decoding
+## Earlier A100 experiments against target-only decoding
 
 At the common K=8 and 256-token output cap, seven of 12 model-task comparisons were slower and three were faster by pointwise 95% paired prompt-bootstrap intervals. The other two intervals included parity. The three clear speedups were Qwen 9B on Python repair and Llama 8B on Python repair and summarization. [All 12 comparisons](paper/workload-table.tex)
 
@@ -53,6 +55,10 @@ python3 src/route_draft.py infer /tmp/draft-profile.json qwen9 humanevalfix prom
 ```
 
 Each call returns the chosen draft limit, generated text and request timings. The two-endpoint client is a reference for integration. The released measurements replay the two modes from their isolated runs. A live latency measurement must charge dispatch, worker co-residency and switching if applicable.
+
+## Route during generation
+
+The adaptive-decoding implementation lets the target decide at each generation round whether to call its external draft model. It includes final-margin, intermediate-layer, hidden-state and output-head signals, a catch-up audit, fixed speculative decoding, acceptance history, a sliding-window bandit and a finite-horizon controller. The [adaptive protocol](paper/adaptive-protocol.md) gives the pinned checkpoint and data setup, calibration and held-out splits, timing controls, and exact-token checks. The [workshop report source](paper/adaptive-main.tex) describes the separate RTX 4080 SUPER measurements from the PyTorch executor.
 
 ## Reproduce the measurements
 

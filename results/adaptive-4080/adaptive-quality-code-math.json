@@ -1,0 +1,4549 @@
+{
+  "test-k4": {
+    "counts": {
+      "humanevalfix/sd": {
+        "syntax_error": 12,
+        "pass": 8
+      },
+      "humanevalfix/history": {
+        "syntax_error": 12,
+        "pass": 8
+      },
+      "humanevalfix/margin": {
+        "syntax_error": 12,
+        "pass": 8
+      },
+      "humanevalfix/layer": {
+        "syntax_error": 12,
+        "pass": 8
+      },
+      "humanevalfix/drift": {
+        "syntax_error": 12,
+        "pass": 8
+      },
+      "humanevalfix/audit": {
+        "syntax_error": 12,
+        "pass": 8
+      },
+      "humanevalfix/ucb": {
+        "syntax_error": 12,
+        "pass": 8
+      },
+      "humanevalfix/random": {
+        "syntax_error": 12,
+        "pass": 8
+      },
+      "humanevalfix/ar": {
+        "syntax_error": 12,
+        "pass": 8
+      },
+      "gsm8k/layer": {
+        "incorrect": 2,
+        "correct": 4,
+        "missing_final_line": 14
+      },
+      "gsm8k/drift": {
+        "incorrect": 2,
+        "correct": 4,
+        "missing_final_line": 14
+      },
+      "gsm8k/audit": {
+        "incorrect": 4,
+        "correct": 4,
+        "missing_final_line": 12
+      },
+      "gsm8k/ucb": {
+        "incorrect": 4,
+        "correct": 4,
+        "missing_final_line": 12
+      },
+      "gsm8k/random": {
+        "incorrect": 2,
+        "correct": 4,
+        "missing_final_line": 14
+      },
+      "gsm8k/ar": {
+        "incorrect": 2,
+        "correct": 4,
+        "missing_final_line": 14
+      },
+      "gsm8k/sd": {
+        "incorrect": 4,
+        "correct": 4,
+        "missing_final_line": 12
+      },
+      "gsm8k/history": {
+        "incorrect": 4,
+        "correct": 4,
+        "missing_final_line": 12
+      },
+      "gsm8k/margin": {
+        "incorrect": 2,
+        "correct": 4,
+        "missing_final_line": 14
+      }
+    },
+    "request_scores": [
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "layer",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "audit",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "ucb",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "random",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/159",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1059",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:659",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/68",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:902",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/0",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/62",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/64",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:632",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/127",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:405",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/149",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "syntax_error"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:597",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/98",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:317",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/15",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:386",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "incorrect"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:127",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:1190",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "random",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "ucb",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "audit",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "layer",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/2",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "pass"
+      }
+    ]
+  },
+  "confirmation-long": {
+    "counts": {
+      "gsm8k/history": {
+        "correct": 10,
+        "missing_final_line": 2
+      },
+      "gsm8k/margin": {
+        "correct": 10,
+        "missing_final_line": 2
+      },
+      "gsm8k/margin_once": {
+        "missing_final_line": 4,
+        "correct": 8
+      },
+      "gsm8k/margin_once_tuned": {
+        "missing_final_line": 4,
+        "correct": 8
+      },
+      "gsm8k/drift": {
+        "correct": 10,
+        "missing_final_line": 2
+      },
+      "gsm8k/ucb_profiled": {
+        "correct": 12
+      },
+      "gsm8k/sd_eager": {
+        "missing_final_line": 2,
+        "correct": 10
+      },
+      "gsm8k/sd_selected": {
+        "missing_final_line": 4,
+        "correct": 8
+      },
+      "gsm8k/ar": {
+        "missing_final_line": 4,
+        "correct": 8
+      },
+      "gsm8k/sd": {
+        "missing_final_line": 2,
+        "correct": 10
+      },
+      "gsm8k/sd_delayed": {
+        "correct": 12
+      },
+      "humanevalfix/ar": {
+        "failed_test": 4,
+        "pass": 8
+      },
+      "humanevalfix/sd": {
+        "failed_test": 4,
+        "pass": 8
+      },
+      "humanevalfix/sd_delayed": {
+        "failed_test": 4,
+        "pass": 8
+      },
+      "humanevalfix/history": {
+        "failed_test": 4,
+        "pass": 8
+      },
+      "humanevalfix/margin": {
+        "failed_test": 4,
+        "pass": 8
+      },
+      "humanevalfix/margin_once": {
+        "failed_test": 4,
+        "pass": 8
+      },
+      "humanevalfix/margin_once_tuned": {
+        "failed_test": 4,
+        "pass": 8
+      },
+      "humanevalfix/drift": {
+        "failed_test": 4,
+        "pass": 8
+      },
+      "humanevalfix/ucb_profiled": {
+        "failed_test": 4,
+        "pass": 8
+      },
+      "humanevalfix/sd_eager": {
+        "failed_test": 4,
+        "pass": 8
+      },
+      "humanevalfix/sd_selected": {
+        "failed_test": 4,
+        "pass": 8
+      }
+    },
+    "request_scores": [
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "correct"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "drift",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "ucb_profiled",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "sd_eager",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "sd_selected",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "ar",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "sd",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "sd_delayed",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "history",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "margin",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "margin_once",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "margin_once_tuned",
+        "rep": 0,
+        "outcome": "pass"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:740",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/18",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/77",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/3",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:247",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:598",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "missing_final_line"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:720",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:792",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/91",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "gsm8k",
+        "qid": "gsm8k:test:595",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "correct"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/134",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "failed_test"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "margin_once_tuned",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "margin_once",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "margin",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "history",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "sd_delayed",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "sd",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "ar",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "sd_selected",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "sd_eager",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "ucb_profiled",
+        "rep": 1,
+        "outcome": "pass"
+      },
+      {
+        "task": "humanevalfix",
+        "qid": "Python/56",
+        "policy": "drift",
+        "rep": 1,
+        "outcome": "pass"
+      }
+    ]
+  }
+}

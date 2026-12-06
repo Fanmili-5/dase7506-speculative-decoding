@@ -1,0 +1,46 @@
+{
+  "exact_pairs": 12,
+  "calibration_prompts": 15,
+  "selected": {
+    "cutoff": 1.75,
+    "drafted_requests": 12,
+    "total_saved_s": 22.907419607043266
+  },
+  "measured_candidates": [
+    {
+      "cutoff": 1.75,
+      "drafted_requests": 12,
+      "total_saved_s": 22.907419607043266
+    },
+    {
+      "cutoff": 3.0,
+      "drafted_requests": 10,
+      "total_saved_s": 20.156069118529558
+    },
+    {
+      "cutoff": 3.25,
+      "drafted_requests": 8,
+      "total_saved_s": 17.423065504059196
+    },
+    {
+      "cutoff": 6.0,
+      "drafted_requests": 6,
+      "total_saved_s": 13.7899848818779
+    },
+    {
+      "cutoff": 7.0,
+      "drafted_requests": 4,
+      "total_saved_s": 7.851124651730061
+    },
+    {
+      "cutoff": 7.25,
+      "drafted_requests": 2,
+      "total_saved_s": 2.3612169213593006
+    },
+    {
+      "cutoff": 8.25,
+      "drafted_requests": 0,
+      "total_saved_s": 0
+    }
+  ]
+}

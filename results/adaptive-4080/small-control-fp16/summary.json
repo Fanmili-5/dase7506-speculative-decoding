@@ -1,0 +1,745 @@
+{
+  "all": {
+    "audit": {
+      "pairs": 6,
+      "matched": 4,
+      "wall_speedup_all": 1.0461988233948776,
+      "wall_speedup_matched": 1.079671664459081,
+      "matched_ci95": [
+        1.079671664459081,
+        1.079671664459081
+      ],
+      "asked_per_round": 0.2037037037037037,
+      "draft_tokens_per_output": 0.4375,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 9.259061710909009,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 4,
+          "speedup": 1.1157794554154488,
+          "ci95": [
+            1.1157794554154488,
+            1.1157794554154488
+          ]
+        },
+        "margin": {
+          "matched_pairs": 4,
+          "speedup": 1.0879822871943092,
+          "ci95": [
+            1.0879822871943092,
+            1.0879822871943092
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 4,
+          "speedup": 0.9468034535360936,
+          "ci95": [
+            0.9468034535360936,
+            0.9468034535360936
+          ]
+        }
+      }
+    },
+    "drift": {
+      "pairs": 6,
+      "matched": 6,
+      "wall_speedup_all": 0.9510194981764516,
+      "wall_speedup_matched": 0.9510194981764516,
+      "matched_ci95": [
+        0.9510194981764516,
+        0.9510194981764516
+      ],
+      "asked_per_round": 0.6727272727272727,
+      "draft_tokens_per_output": 0.734375,
+      "accepted_per_draft": 0.9716312056737588,
+      "total_seconds": 10.185721203684807,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 4,
+          "speedup": 1.0000581427055197,
+          "ci95": [
+            1.0000581427055197,
+            1.0000581427055197
+          ]
+        },
+        "margin": {
+          "matched_pairs": 6,
+          "speedup": 0.9915574903390074,
+          "ci95": [
+            0.9915574903390074,
+            0.9915574903390074
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 4,
+          "speedup": 0.8486072213060464,
+          "ci95": [
+            0.8486072213060464,
+            0.8486072213060464
+          ]
+        }
+      }
+    },
+    "layer": {
+      "pairs": 6,
+      "matched": 4,
+      "wall_speedup_all": 0.9991362392572684,
+      "wall_speedup_matched": 1.0390243315709307,
+      "matched_ci95": [
+        1.0390243315709307,
+        1.0390243315709307
+      ],
+      "asked_per_round": 0.6428571428571429,
+      "draft_tokens_per_output": 0.7291666666666666,
+      "accepted_per_draft": 0.9714285714285714,
+      "total_seconds": 9.695193795487285,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 4,
+          "speedup": 1.0737727412939357,
+          "ci95": [
+            1.0737727412939357,
+            1.0737727412939357
+          ]
+        },
+        "margin": {
+          "matched_pairs": 4,
+          "speedup": 1.0470220771047405,
+          "ci95": [
+            1.0470220771047405,
+            1.0470220771047405
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 4,
+          "speedup": 0.9111583250934453,
+          "ci95": [
+            0.9111583250934453,
+            0.9111583250934453
+          ]
+        }
+      }
+    },
+    "margin": {
+      "pairs": 6,
+      "matched": 6,
+      "wall_speedup_all": 0.9591168514609313,
+      "wall_speedup_matched": 0.9591168514609313,
+      "matched_ci95": [
+        0.9591168514609313,
+        0.9591168514609313
+      ],
+      "asked_per_round": 0.6666666666666666,
+      "draft_tokens_per_output": 0.75,
+      "accepted_per_draft": 0.9583333333333334,
+      "total_seconds": 10.099728154018521,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 4,
+          "speedup": 1.0255492837965432,
+          "ci95": [
+            1.0255492837965432,
+            1.0255492837965432
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 4,
+          "speedup": 0.8702379300472917,
+          "ci95": [
+            0.8702379300472917,
+            0.8702379300472917
+          ]
+        }
+      }
+    },
+    "sd": {
+      "pairs": 6,
+      "matched": 4,
+      "wall_speedup_all": 0.967882401221026,
+      "wall_speedup_matched": 0.9676389533961051,
+      "matched_ci95": [
+        0.9676389533961051,
+        0.9676389533961051
+      ],
+      "asked_per_round": 1.0,
+      "draft_tokens_per_output": 0.796875,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 10.008260771632195,
+      "vs_other_controls": {
+        "margin": {
+          "matched_pairs": 4,
+          "speedup": 0.9750872198925821,
+          "ci95": [
+            0.9750872198925821,
+            0.9750872198925821
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 4,
+          "speedup": 0.848557883854889,
+          "ci95": [
+            0.848557883854889,
+            0.848557883854889
+          ]
+        }
+      }
+    },
+    "ucb": {
+      "pairs": 6,
+      "matched": 4,
+      "wall_speedup_all": 1.0670856297616076,
+      "wall_speedup_matched": 1.140333466705001,
+      "matched_ci95": [
+        1.140333466705001,
+        1.140333466705001
+      ],
+      "asked_per_round": 0.74,
+      "draft_tokens_per_output": 0.7552083333333334,
+      "accepted_per_draft": 0.9793103448275862,
+      "total_seconds": 9.07782768085599,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 4,
+          "speedup": 1.1784699889383257,
+          "ci95": [
+            1.1784699889383257,
+            1.1784699889383257
+          ]
+        },
+        "margin": {
+          "matched_pairs": 4,
+          "speedup": 1.149111025240714,
+          "ci95": [
+            1.149111025240714,
+            1.149111025240714
+          ]
+        }
+      }
+    }
+  },
+  "smoke-code": {
+    "audit": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 0.8528857091585565,
+      "wall_speedup_matched": 0.8528857091585565,
+      "matched_ci95": [
+        0.8528857091585565,
+        0.8528857091585565
+      ],
+      "asked_per_round": 0.19444444444444445,
+      "draft_tokens_per_output": 0.4375,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 3.367210464552045,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 0.8884844480563426,
+          "ci95": [
+            0.8884844480563426,
+            0.8884844480563426
+          ]
+        },
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 1.1557052845244324,
+          "ci95": [
+            1.1557052845244324,
+            1.1557052845244324
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 2,
+          "speedup": 0.8855070097452399,
+          "ci95": [
+            0.8855070097452399,
+            0.8855070097452399
+          ]
+        }
+      }
+    },
+    "drift": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 0.7071162092737666,
+      "wall_speedup_matched": 0.7071162092737666,
+      "matched_ci95": [
+        0.7071162092737666,
+        0.7071162092737666
+      ],
+      "asked_per_round": 0.6666666666666666,
+      "draft_tokens_per_output": 0.71875,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 4.061348965391517,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 0.7366306506977692,
+          "ci95": [
+            0.7366306506977692,
+            0.7366306506977692
+          ]
+        },
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 0.9581798956824249,
+          "ci95": [
+            0.9581798956824249,
+            0.9581798956824249
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 2,
+          "speedup": 0.7341620961548978,
+          "ci95": [
+            0.7341620961548978,
+            0.7341620961548978
+          ]
+        }
+      }
+    },
+    "layer": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 0.958524829283128,
+      "wall_speedup_matched": 0.958524829283128,
+      "matched_ci95": [
+        0.958524829283128,
+        0.958524829283128
+      ],
+      "asked_per_round": 0.7058823529411765,
+      "draft_tokens_per_output": 0.734375,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 2.996109852567315,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 0.998532857039109,
+          "ci95": [
+            0.998532857039109,
+            0.998532857039109
+          ]
+        },
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 1.2988518844374835,
+          "ci95": [
+            1.2988518844374835,
+            1.2988518844374835
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 2,
+          "speedup": 0.9951866307883883,
+          "ci95": [
+            0.9951866307883883,
+            0.9951866307883883
+          ]
+        }
+      }
+    },
+    "margin": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 0.7379785491848081,
+      "wall_speedup_matched": 0.7379785491848081,
+      "matched_ci95": [
+        0.7379785491848081,
+        0.7379785491848081
+      ],
+      "asked_per_round": 0.75,
+      "draft_tokens_per_output": 0.75,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 3.8915029279887676,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 0.7687811589629877,
+          "ci95": [
+            0.7687811589629877,
+            0.7687811589629877
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 2,
+          "speedup": 0.7662048634740145,
+          "ci95": [
+            0.7662048634740145,
+            0.7662048634740145
+          ]
+        }
+      }
+    },
+    "sd": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 0.9599331885035666,
+      "wall_speedup_matched": 0.9599331885035666,
+      "matched_ci95": [
+        0.9599331885035666,
+        0.9599331885035666
+      ],
+      "asked_per_round": 1.0,
+      "draft_tokens_per_output": 0.796875,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 2.9917141310870647,
+      "vs_other_controls": {
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 1.3007602857345053,
+          "ci95": [
+            1.3007602857345053,
+            1.3007602857345053
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 2,
+          "speedup": 0.9966488571436267,
+          "ci95": [
+            0.9966488571436267,
+            0.9966488571436267
+          ]
+        }
+      }
+    },
+    "ucb": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 0.9631608782000851,
+      "wall_speedup_matched": 0.9631608782000851,
+      "matched_ci95": [
+        0.9631608782000851,
+        0.9631608782000851
+      ],
+      "asked_per_round": 0.75,
+      "draft_tokens_per_output": 0.75,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 2.981688469648361,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 1.0033624107752228,
+          "ci95": [
+            1.0033624107752228,
+            1.0033624107752228
+          ]
+        },
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 1.305133976135241,
+          "ci95": [
+            1.305133976135241,
+            1.305133976135241
+          ]
+        }
+      }
+    }
+  },
+  "smoke-math": {
+    "audit": {
+      "pairs": 2,
+      "matched": 0,
+      "wall_speedup_all": 0.9750888206410576,
+      "wall_speedup_matched": null,
+      "matched_ci95": null,
+      "asked_per_round": 0.2222222222222222,
+      "draft_tokens_per_output": 0.4375,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 2.9634602554142475,
+      "vs_other_controls": {}
+    },
+    "drift": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 0.913971544301264,
+      "wall_speedup_matched": 0.913971544301264,
+      "matched_ci95": [
+        0.913971544301264,
+        0.913971544301264
+      ],
+      "asked_per_round": 0.7222222222222222,
+      "draft_tokens_per_output": 0.78125,
+      "accepted_per_draft": 0.92,
+      "total_seconds": 3.1616268400102854,
+      "vs_other_controls": {
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 1.0280230551164398,
+          "ci95": [
+            1.0280230551164398,
+            1.0280230551164398
+          ]
+        }
+      }
+    },
+    "layer": {
+      "pairs": 2,
+      "matched": 0,
+      "wall_speedup_all": 0.916383836053249,
+      "wall_speedup_matched": null,
+      "matched_ci95": null,
+      "asked_per_round": 0.6,
+      "draft_tokens_per_output": 0.75,
+      "accepted_per_draft": 0.9166666666666666,
+      "total_seconds": 3.153304163366556,
+      "vs_other_controls": {}
+    },
+    "margin": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 0.8890574386950323,
+      "wall_speedup_matched": 0.8890574386950323,
+      "matched_ci95": [
+        0.8890574386950323,
+        0.8890574386950323
+      ],
+      "asked_per_round": 0.7222222222222222,
+      "draft_tokens_per_output": 0.8125,
+      "accepted_per_draft": 0.8846153846153846,
+      "total_seconds": 3.250225283205509,
+      "vs_other_controls": {}
+    },
+    "sd": {
+      "pairs": 2,
+      "matched": 0,
+      "wall_speedup_all": 0.9684555374855236,
+      "wall_speedup_matched": null,
+      "matched_ci95": null,
+      "asked_per_round": 1.0,
+      "draft_tokens_per_output": 0.796875,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 2.983758008107543,
+      "vs_other_controls": {}
+    },
+    "ucb": {
+      "pairs": 2,
+      "matched": 0,
+      "wall_speedup_all": 0.9270182892098279,
+      "wall_speedup_matched": null,
+      "matched_ci95": null,
+      "asked_per_round": 0.7222222222222222,
+      "draft_tokens_per_output": 0.765625,
+      "accepted_per_draft": 0.9387755102040817,
+      "total_seconds": 3.1171304807066917,
+      "vs_other_controls": {}
+    }
+  },
+  "smoke-text": {
+    "audit": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 1.3404415016369797,
+      "wall_speedup_matched": 1.3404415016369797,
+      "matched_ci95": [
+        1.3404415016369797,
+        1.3404415016369797
+      ],
+      "asked_per_round": 0.19444444444444445,
+      "draft_tokens_per_output": 0.4375,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 2.9283909909427166,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 1.377134626117443,
+          "ci95": [
+            1.377134626117443,
+            1.377134626117443
+          ]
+        },
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 1.0101109967805209,
+          "ci95": [
+            1.0101109967805209,
+            1.0101109967805209
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 2,
+          "speedup": 1.0172851711792505,
+          "ci95": [
+            1.0172851711792505,
+            1.0172851711792505
+          ]
+        }
+      }
+    },
+    "drift": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 1.3248984605812915,
+      "wall_speedup_matched": 1.3248984605812915,
+      "matched_ci95": [
+        1.3248984605812915,
+        1.3248984605812915
+      ],
+      "asked_per_round": 0.631578947368421,
+      "draft_tokens_per_output": 0.703125,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 2.9627453982830048,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 1.3611661112610967,
+          "ci95": [
+            1.3611661112610967,
+            1.3611661112610967
+          ]
+        },
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 0.9983982911722653,
+          "ci95": [
+            0.9983982911722653,
+            0.9983982911722653
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 2,
+          "speedup": 1.0054892776906705,
+          "ci95": [
+            1.0054892776906705,
+            1.0054892776906705
+          ]
+        }
+      }
+    },
+    "layer": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 1.1070447296007337,
+      "wall_speedup_matched": 1.1070447296007337,
+      "matched_ci95": [
+        1.1070447296007337,
+        1.1070447296007337
+      ],
+      "asked_per_round": 0.631578947368421,
+      "draft_tokens_per_output": 0.703125,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 3.5457797795534134,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 1.1373488719441882,
+          "ci95": [
+            1.1373488719441882,
+            1.1373488719441882
+          ]
+        },
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 0.8342311499099363,
+          "ci95": [
+            0.8342311499099363,
+            0.8342311499099363
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 2,
+          "speedup": 0.8401561618911761,
+          "ci95": [
+            0.8401561618911761,
+            0.8401561618911761
+          ]
+        }
+      }
+    },
+    "margin": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 1.3270239665831831,
+      "wall_speedup_matched": 1.3270239665831831,
+      "matched_ci95": [
+        1.3270239665831831,
+        1.3270239665831831
+      ],
+      "asked_per_round": 0.55,
+      "draft_tokens_per_output": 0.6875,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 2.9579999428242445,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 1.3633498006721236,
+          "ci95": [
+            1.3633498006721236,
+            1.3633498006721236
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 2,
+          "speedup": 1.0071023624350153,
+          "ci95": [
+            1.0071023624350153,
+            1.0071023624350153
+          ]
+        }
+      }
+    },
+    "sd": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 0.9733554557524181,
+      "wall_speedup_matched": 0.9733554557524181,
+      "matched_ci95": [
+        0.9733554557524181,
+        0.9733554557524181
+      ],
+      "asked_per_round": 1.0,
+      "draft_tokens_per_output": 0.796875,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 4.032788632437587,
+      "vs_other_controls": {
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 0.73348747291928,
+          "ci95": [
+            0.73348747291928,
+            0.73348747291928
+          ]
+        },
+        "ucb": {
+          "matched_pairs": 2,
+          "speedup": 0.7386969667934961,
+          "ci95": [
+            0.7386969667934961,
+            0.7386969667934961
+          ]
+        }
+      }
+    },
+    "ucb": {
+      "pairs": 2,
+      "matched": 2,
+      "wall_speedup_all": 1.3176654291373597,
+      "wall_speedup_matched": 1.3176654291373597,
+      "matched_ci95": [
+        1.3176654291373597,
+        1.3176654291373597
+      ],
+      "asked_per_round": 0.75,
+      "draft_tokens_per_output": 0.75,
+      "accepted_per_draft": 1.0,
+      "total_seconds": 2.9790087305009365,
+      "vs_other_controls": {
+        "sd": {
+          "matched_pairs": 2,
+          "speedup": 1.353735083468336,
+          "ci95": [
+            1.353735083468336,
+            1.353735083468336
+          ]
+        },
+        "margin": {
+          "matched_pairs": 2,
+          "speedup": 0.9929477253753602,
+          "ci95": [
+            0.9929477253753602,
+            0.9929477253753602
+          ]
+        }
+      }
+    }
+  }
+}
