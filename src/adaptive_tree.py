@@ -21,7 +21,7 @@ def branch_template(depth, stem=0):
 
 
 def acceptance_path(tokens, parents, predictions, allowed=None):
-    """Follow the target's greedy child and emit its own token at the frontier."""
+    """Follow the target's predicted child and emit its own token at the frontier."""
     children = {(parent, token): i for i, (parent, token) in enumerate(zip(parents, tokens))
                 if i and (allowed is None or i <= allowed)}
     path = [0]
@@ -33,6 +33,14 @@ def acceptance_path(tokens, parents, predictions, allowed=None):
 def logit_gap(logits):
     values = logits.topk(2).values.float()
     return float((values[0] - values[1]).item())
+
+
+def sample_rows(logits, uniforms, temperature):
+    """One inverse-CDF target draw per row, with caller-supplied uniforms."""
+    dtype = torch.float64 if logits.dtype == torch.float64 else torch.float32
+    cdf = (logits.to(dtype) / temperature).softmax(dim=-1).cumsum(dim=-1)
+    draws = (uniforms[:, None] * cdf[:, -1:]).contiguous()
+    return torch.searchsorted(cdf, draws, right=True).squeeze(-1).clamp_max(logits.size(-1) - 1)
 
 
 def compact_cache(cache, base, path):
@@ -138,7 +146,7 @@ class TreeDecoder(Decoder):
 
     @torch.inference_mode()
     def run_topology(self, prompt, *, cap, mode, shape=7, cutoffs=None, actions=None, max_rounds=None,
-                     seeded_draft_lag=None, observe_target=False):
+                     seeded_draft_lag=None, observe_target=False, temperature=0.0, seed=0):
         """Run one live request, or a controlled one-round intervention from a known prefix."""
         target_cache = DynamicCache(config=self.target.config)
         draft_cache = self._draft_cache()
@@ -149,9 +157,15 @@ class TreeDecoder(Decoder):
         last_accepted = 0
         zero_run = 0
         policy_cooldown = False
+        choose_shape = mode in {"feedback", "feedback_locus", "feedback_shape"}
+        allow_skip = mode in {"feedback", "feedback_locus", "chain6_skip"}
         read_margin = mode == "target" or observe_target
         torch.cuda.synchronize(self.device)
         start = perf_counter()
+        tape = None
+        if temperature > 0:
+            rng = torch.Generator(device=self.device).manual_seed(seed)
+            tape = torch.rand(cap, generator=rng, device=self.device)
         if len(prompt) > 1:
             self._forward(self.target, prompt[:-1], target_cache, 1)
         if seeded_draft_lag is not None:
@@ -168,10 +182,10 @@ class TreeDecoder(Decoder):
             lag_bin = 2 if draft_cache.get_seq_length() == 0 else int(lag > 1)
             action = mode
             prepared = None
-            if mode in {"feedback", "feedback_locus"}:
-                if zero_run >= 2 and not policy_cooldown:
+            if choose_shape or allow_skip:
+                if allow_skip and zero_run >= 2 and not policy_cooldown:
                     action = "ar"
-                elif feedback == "full":
+                elif not choose_shape or feedback == "full":
                     action = "chain6"
                 elif mode == "feedback_locus" and last_accepted >= 2:
                     action = "wide_late"
@@ -217,11 +231,18 @@ class TreeDecoder(Decoder):
             if read_margin:
                 values = logits.topk(2, dim=-1).values.float()
                 gaps = values[:, 0] - values[:, 1]
-                margins, greedy = torch.stack((gaps, logits.argmax(dim=-1).float())).tolist()
-                greedy = [int(token) for token in greedy]
+            if tape is not None:
+                depths = branch_template(depth, stem)[0] if branched else range(len(tokens))
+                indices = torch.tensor(list(depths), device=self.device) + cap - remaining
+                predictions = sample_rows(logits, tape[indices], temperature)
             else:
-                greedy = logits.argmax(dim=-1).tolist()
-            path, confirmed = acceptance_path(tokens, parents, greedy, depth + stem if action == "wide_top1" else None)
+                predictions = logits.argmax(dim=-1)
+            if read_margin:
+                margins, predictions = torch.stack((gaps, predictions.float())).tolist()
+                predictions = [int(token) for token in predictions]
+            else:
+                predictions = predictions.tolist()
+            path, confirmed = acceptance_path(tokens, parents, predictions, depth + stem if action == "wide_top1" else None)
             accepted = len(path) - 1
             for i, token in enumerate(confirmed):
                 if token in self.eos:
@@ -250,6 +271,7 @@ class TreeDecoder(Decoder):
                 policy_cooldown = True
             now = perf_counter()
             steps.append({"action": action, "drafted": len(tokens) - 1, "accepted": min(accepted, len(confirmed)),
+                          "deliberate_skip": action == "ar" and remaining > 1 and (allow_skip or mode == "target"),
                           "position": base + 1 - len(prompt), "count": len(confirmed), "lag": lag,
                           "draft_ms": draft_ms, "step_ms": (now - begin) * 1000, "target_margin": margin,
                           "branch_two": branched and len(path) > stem + 1 and path[stem + 1] > stem + depth,

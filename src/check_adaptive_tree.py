@@ -8,7 +8,7 @@ import torch
 from transformers import DynamicCache, Qwen3Config, Qwen3ForCausalLM
 
 from adaptive_decode import Decoder
-from adaptive_tree import PackedDraftPair, TreeDecoder, acceptance_path, branch_template, compact_cache
+from adaptive_tree import PackedDraftPair, TreeDecoder, acceptance_path, branch_template, compact_cache, sample_rows
 
 
 @torch.inference_mode()
@@ -25,6 +25,7 @@ def check_target():
     tree.__dict__.update(plain.__dict__)
     tree.layouts = {}
     rng = random.Random(365)
+    sample_rng = random.Random(797)
     checked_nodes = checked_replays = 0
 
     def new_tokens(count):
@@ -50,7 +51,12 @@ def check_target():
             while parents[ancestors[-1]] != -1:
                 ancestors.append(parents[ancestors[-1]])
             sequence = [nodes[index] for index in reversed(ancestors)]
-            torch.testing.assert_close(actual[node], logits(base + sequence), atol=1e-12, rtol=1e-9)
+            independent = logits(base + sequence)
+            torch.testing.assert_close(actual[node], independent, atol=1e-12, rtol=1e-9)
+            draws = torch.tensor([sample_rng.random() for _ in range(51)], dtype=torch.float64)
+            samples = sample_rows(actual[node].expand(51, -1), draws, 0.7)
+            reference = sample_rows(independent.expand(51, -1), draws, 0.7)
+            torch.testing.assert_close(samples, reference)
             checked_nodes += 1
 
         # Force a round that rejects at the root, keeps the top-one branch, or keeps the alternative.
@@ -78,7 +84,8 @@ def check_target():
         torch.testing.assert_close(after, logits(expected_prefix), atol=1e-12, rtol=1e-9)
         checked_replays += 1
 
-    print(f"{checked_nodes} node logits and {checked_replays} KV-repair continuations matched independent replay")
+    print(f"{checked_nodes} node logits, {checked_nodes * 51} coupled samples, and "
+          f"{checked_replays} KV-repair continuations matched independent replay")
 
 
 @torch.inference_mode()

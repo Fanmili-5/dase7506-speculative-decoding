@@ -12,6 +12,7 @@ The confirmation runs use one RTX 4080 SUPER with 32,760 MiB and frozen Qwen3 BF
 | `tree-quality-{8b,14b}.json` | Per-request task scores and aggregate counts for the full confirmation sets. |
 | `tree-draft-cache-check.json` | Real BF16 agreement of packed draft calls and cache-compaction continuation. |
 | `tree-frozen-probe-{8b,14b}` | Independent one-round measurements with the previously selected rules. |
+| `decision-tradeoff.json` | Direct paired controller comparisons and proposal-time/verification-round counts. |
 
 The 8B and 14B confirmation runs contain 1,920 and 1,224 complete timing rows. The paired bootstrap resamples distinct prompts within task and keeps timing repeats together. Use all-request timings for the operational outcome and the exact-output subset for speed on identical continuations.
 
@@ -23,3 +24,7 @@ python src/adaptive_tree_summary.py results/adaptive-tree/tree-confirm-8b/observ
 ```
 
 The matching 14B command uses `tree-confirm-14b`, `tree-quality-14b.json`, and `fixed6`. The manifests record the selected prompts and fixed rules. The aggregate series in the report can be regenerated without downloading checkpoints by using the stored per-request observations.
+
+```bash
+python src/adaptive_tree_tradeoff.py results/adaptive-tree > /tmp/dase7506-routing-tradeoff.json
+```

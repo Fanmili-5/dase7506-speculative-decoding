@@ -1,0 +1,14 @@
+{
+  "python": "3.12.3",
+  "architecture": "x86_64",
+  "kernel": "5.15.0-25-generic",
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "huggingface-hub": "0.36.0",
+    "tokenizers": "0.22.1",
+    "safetensors": "0.6.2",
+    "rouge-score": "0.1.2"
+  },
+  "gpu": "NVIDIA GeForce RTX 4080 SUPER, 32760 MiB, 595.71.05"
+}

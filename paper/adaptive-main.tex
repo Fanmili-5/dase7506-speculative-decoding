@@ -7,19 +7,19 @@
 \raggedbottom
 \newcommand{\teamname}{DASE7506 project team}
 \InputIfFileExists{team.tex}{}{}
-\title{When Should a Target Model Fork an External Draft?}
+\title{When Should a Target Model Use an External Draft? A Fixed-Shape Study of Adaptive Speculative Decoding}
 \author{\teamname}
 \date{DASE7506 course project}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-We ask whether a large language model can use its verification feedback to choose when and where to fork an external small model's proposal. We implement deep chains and early and delayed forks with the same target verification shape, branch-local attention, and greedy target verification. \input{adaptive-tree-headline.tex}
+We ask when a language model should use a frozen external drafter and whether to spend its proposal budget on a long chain or alternatives. Our controller uses the target's recent verification outcome and keeps a seven-row verification shape across draft actions. \input{adaptive-tree-headline.tex}
 Source, pinned inputs, setup instructions and per-request data are in the \href{https://github.com/Fanmili-5/dase7506-speculative-decoding}{public Git repository}.
 \end{abstract}
 
 \section{Research question}
-When a target language model generates an answer, can it use the last verification result to decide when a small draft model should participate and where that model should explore alternatives? We compare several uses of the same six proposal slots. A chain spends them on depth. A fork covers two plausible continuations, at the cost of fewer deep tokens along either branch. A target-only round skips proposal work. We evaluate the decision by end-to-end latency, exact output agreement and benchmark quality on a single GPU.
+When a target language model generates an answer, can it use the last verification result to decide whether to call a small draft model and whether to spend its proposal budget on depth or breadth? A chain spends six proposal slots on depth. An early fork covers two continuations with fewer tokens on each path. A target-only round skips proposal work inside the same seven-row interface. We implement all three actions with one frozen external drafter and evaluate both the pre-draft decision and a policy that first pays for the draft's confidence. We track end-to-end latency, exact token agreement and task quality.
 
 The payoff depends on both the target and the draft runtime. On the same 8B target, our initial four-token configuration achieved $0.839\times$ target-only wall speed with an eager drafter and $1.276\times$ when the drafter's per-token forwards used CUDA Graphs. Replacing the 8B target with 14B while retaining the eager drafter brought the ratio to $1.166\times$. An explicitly warmed cross-over on independently selected inputs found a $1.497\times$ advantage for draft CUDA Graphs over eager drafting on 36 equal-output pairs. These effects set the control for the branch experiment. We use tuned CUDA Graph chains as the main performance reference.
 
@@ -45,21 +45,26 @@ Five hashed examples per task are reserved for calibration. We select the best n
 Ordinary target-only decoding provides the unconditional reference. A seven-row target-only control measures the influence of sharing the verifier shape. Fixed chains, static early and delayed forks, the fork with its alternative acceptance disabled, the feedback policy and its fork-position variant isolate the sources of any improvement. The cost-calibrated policy uses a target score before drafting. Its pooled comparison uses the same cache costs and action set. A separate control uses the draft score after the first draft forward. In the 14B run, a four-token eager drafter shares the same target and requests as its CUDA Graph counterpart.
 
 \paragraph{Metrics and statistics.}
-Speedup is the sum of the paired reference wall times divided by the sum for the proposed method. We compute 95\% intervals by resampling whole prompts within task and keeping both timing repetitions together. We report both all-request speedup and the result on pairs whose token sequences agree. A three-way check also requires agreement with the shared-shape target. We log emitted tokens, first-round latency, action counts and visits to alternative branches. Code quality uses upstream HumanEvalFix tests. Arithmetic uses the exact final-number format. Summaries use stemmed ROUGE-L F1 \cite{rouge}.
+Speedup is the sum of the paired reference wall times divided by the sum for the proposed method. We compute 95\% intervals by resampling whole prompts within task and keeping both timing repetitions together. All-request speedup is the primary end-to-end estimate. We also report speedup on pairs whose token sequences agree. A three-way check requires agreement with the shared-shape target. We log emitted tokens, first-round latency, action counts and visits to alternative branches. Code quality uses upstream HumanEvalFix tests. Arithmetic uses the exact final-number format. Summaries use stemmed ROUGE-L F1 \cite{rouge}.
+\IfFileExists{adaptive-tree-transfer-results.tex}{\input{adaptive-tree-transfer-design.tex}}{}
 
 \input{adaptive-tree-results.tex}
+\InputIfFileExists{adaptive-tree-transfer-results.tex}{}{}
+\InputIfFileExists{adaptive-tree-sampling-results.tex}{}{}
 
 \section{Related work and limitations}
-Speculative decoding amortizes multiple target steps through greedy verification or an acceptance rule that preserves the target's sampling distribution \cite{leviathan}. BanditSpec adapts settings from observed feedback, while CurveK models throughput over widths \cite{bandit,curvek}. OPT-Tree allocates a draft tree using predicted acceptance. TALON reallocates a fixed node budget using draft confidence, and AdaptiveSpec applies per-step tree shaping with confidence and acceptance history \cite{opttree,talon,adaptivespec}. SpecRouter uses learned predictors of the current payoff of different draft actions, including multiple tree shapes \cite{specrouter}. Woo and Kim verify packed trees and repair KV within a static NPU graph \cite{woo}. Our comparison measures the effect of moving the fork location using the verifier's most recent result with a single frozen external draft, a shared verification width and explicit cache compaction. The original graph-versus-eager effect is an execution control consistent with Kim et al.\ \cite{runtime}.
+Speculative decoding amortizes multiple target steps through greedy verification or an acceptance rule that preserves the target's sampling distribution \cite{leviathan}. BanditSpec adapts settings from observed feedback, while CurveK models throughput over widths \cite{bandit,curvek}. TurboSpec adjusts proposal and verification lengths at the batch level and can disable speculation when serving load makes it costly \cite{turbo}. OPT-Tree allocates a draft tree using predicted acceptance. TALON reallocates a fixed node budget using draft confidence \cite{opttree,talon}. AdaptiveSpec combines draft confidence and acceptance history to vary tree budgets and includes a strict-match dynamic-only setting \cite{adaptivespec}.
 
-We measure one card, one active request and greedy generation. Different mask and query shapes can change BF16 arithmetic and therefore change the continuation \cite{vega}. For the two 8B target-only executions, the native and padded variants share 82 of 120 continuations. The padded variant runs at $0.866\times$ native wall speed across all pairs. An exact-token subset conditions on agreement and can favor particular tasks or texts. All-request timing can include different continuations. Our first-token metric measures completion of the first round in our Python executor. Serving-level streaming and continuous batching require their own measurements.
+Raptor directly precedes feedback-driven topology adaptation. It takes acceptance length, frontier gap and deep waste from the last verification to adjust tree depth, width and budget in vision-language decoding \cite{raptor}. SpecRouter already routes over target-only execution, chains and trees with learned estimates of each action's payoff and cost \cite{specrouter}. Our contribution is a controlled test of a discrete skip/chain/fork rule under a fixed seven-row verifier using one separately pretrained autoregressive draft. It quantifies the trade-off between deciding before paying for the draft, and paying its first forward for a more immediate signal. Woo and Kim verify packed trees and repair KV within a static NPU graph \cite{woo}. The original graph-versus-eager effect is an execution control consistent with Kim et al.\ \cite{runtime}.
+
+The main experiments cover one active request at a time on one GPU type. Different mask and query shapes can change BF16 arithmetic and therefore change the continuation \cite{vega}. For the two original 8B target-only executions, the native and padded variants share 82 of 120 continuations. The padded variant runs at $0.866\times$ native wall speed across all pairs. An exact-token subset conditions on agreement and can favor particular tasks or texts. All-request timing can include different continuations. Our first-token metric measures completion of the first round in our Python executor. Comparisons with learned routers and variable-budget tree search require a shared implementation. Serving-level streaming and continuous batching require their own measurements.
 
 \section{Conclusion}
-The target's recent verification result supports a useful decision when the hardware can verify a short tree at about the cost of a chain. Switching among target-only, early-fork, and deep-chain rounds improves on tuned chains at both target sizes. The gain survives comparisons at a shared verification width and on identical outputs. The effect depends on the task and the relative cost of the models. The tested rule for delaying the fork has no stable advantage over basic feedback. A confidence score from the drafter is competitive when the system can afford to invoke it first.
+On the new workloads, a frozen 0.6B drafter accelerates ordinary target-only decoding by 17.2\% at 8B and 54.2\% at 14B in aggregate. Using the target's verification feedback gives a further gain of roughly 5\% over calibrated fixed-chain drafting. The shared-shape results identify lower proposal-path cost as the main benefit of using the early fork relative to a fixed deep chain. An all-request advantage over a static early fork is clearer at 14B. The two-rejection skip rule saves draft calls and leaves the padded target cost in place, with near-parity or mildly worse overall latency. Draft confidence, obtained as part of the first proposal forward, is the fastest tested routing signal on these transfer workloads.
 
 \IfFileExists{contributions.tex}{\input{contributions.tex}}{}
 \balance
-\begin{thebibliography}{14}
+\begin{thebibliography}{99}
 \raggedright
 \bibitem{leviathan} Y. Leviathan, M. Kalman, and Y. Matias. \href{https://proceedings.mlr.press/v202/leviathan23a.html}{Fast inference from transformers via speculative decoding}. ICML, 2023.
 \bibitem{qwen} A. Yang et al. \href{https://arxiv.org/abs/2505.09388}{Qwen3 technical report}. arXiv:2505.09388, 2025.
@@ -69,12 +74,21 @@ The target's recent verification result supports a useful decision when the hard
 \bibitem{rouge} C.-Y. Lin. \href{https://aclanthology.org/W04-1013/}{ROUGE: A package for automatic evaluation of summaries}. ACL, 2004.
 \bibitem{bandit} Y. Hou et al. \href{https://proceedings.mlr.press/v267/hou25h.html}{BanditSpec: Adaptive speculative decoding via bandit algorithms}. ICML, 2025.
 \bibitem{curvek} G. Wang et al. \href{https://arxiv.org/abs/2612.05252}{CurveK: Throughput-curve estimation for batched speculative decoding}. arXiv:2612.05252, 2026.
+\bibitem{turbo} X. Liu et al. \href{https://arxiv.org/abs/2406.14066v3}{TurboSpec: Closed-loop speculation control system for optimizing LLM serving goodput}. arXiv:2406.14066v3, 2025.
 \bibitem{opttree} J. Wang et al. \href{https://aclanthology.org/2025.tacl-1.8/}{OPT-Tree: Speculative decoding with adaptive draft tree structure}. TACL 13, 188--199, 2025.
 \bibitem{talon} T. Liu et al. \href{https://arxiv.org/abs/2601.07353}{TALON: Confidence-aware speculative decoding with adaptive token trees}. arXiv:2601.07353, 2026.
 \bibitem{adaptivespec} O. Urb\'an et al. \href{https://arxiv.org/abs/2609.02897}{Margins, not windows: Training-free per-step lossy speculative decoding}. arXiv:2609.02897, 2026.
 \bibitem{specrouter} S. Bhansali et al. \href{https://arxiv.org/abs/2612.00644}{SpecRouter: Reusable payoff prediction for cost-aware speculative decoding}. arXiv:2612.00644, 2026.
+\bibitem{raptor} Q. Hu et al. \href{https://arxiv.org/abs/2611.25436}{Raptor: Rejection-aware adaptive tree based on speculative decoding}. arXiv:2611.25436, 2026.
 \bibitem{woo} S. Woo and S. Kim. \href{https://arxiv.org/abs/2611.35587}{Tree speculative decoding with in-call KV repair on a commercial static-graph NPU}. arXiv:2611.35587, 2026.
 \bibitem{runtime} S. Kim, J. Kim, Y. Cho, and J. Seo. \href{https://www.mdpi.com/2079-9292/15/14/3179}{Runtime-controlled evaluation of speculative decoding methods}. Electronics 15(14), 3179, 2026.
 \bibitem{vega} M. N. Khan and N. Kumar R. \href{https://arxiv.org/abs/2611.27554}{Vega-Fafnir: Is greedy decoding the same decoding? Where rounding noise in speculative verification comes from and what removing it costs}. arXiv:2611.27554, 2026.
+\IfFileExists{adaptive-tree-transfer-results.tex}{%
+\bibitem{mbpp} J. Austin et al. \href{https://arxiv.org/abs/2108.07732}{Program synthesis with large language models}. arXiv:2108.07732, 2021.
+\bibitem{svamp} A. Patel, S. Bhattamishra, and N. Goyal. \href{https://aclanthology.org/2021.naacl-main.168/}{Are NLP models really able to solve simple math word problems?} NAACL, 2021.
+\bibitem{dialogsum} Y. Chen, Y. Liu, L. Chen, and Y. Zhang. \href{https://aclanthology.org/2021.findings-acl.449/}{DialogSum: A real-life scenario dialogue summarization dataset}. Findings of ACL, 2021.
+\bibitem{squad} P. Rajpurkar et al. \href{https://aclanthology.org/D16-1264/}{SQuAD: 100,000+ questions for machine comprehension of text}. EMNLP, 2016.
+\bibitem{dynamic} Hugging Face. \href{https://huggingface.co/blog/dynamic_speculation_lookahead}{Faster assisted generation with dynamic speculation}, 2024.
+}{}
 \end{thebibliography}
 \end{document}

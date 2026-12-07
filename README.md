@@ -1,6 +1,41 @@
 # Can a small draft model speed up a larger language model?
 
-DASE7506 project on speculative decoding during single-GPU inference. The final study asks when the target should call an external drafter and how it should spend six draft nodes. The target can skip a round, use a deep chain, or explore two branches in one verification pass. [Report PDF](paper/adaptive-main.pdf) · [Report source](paper/adaptive-main.tex) · [Tree protocol and reproduction](paper/adaptive-tree-protocol.md) · [Tree measurements](results/adaptive-tree)
+DASE7506 project on speculative decoding during single-GPU inference. The final study asks when the target should call an external drafter and how it should spend six draft nodes. The target can skip a round, use a deep chain, or explore two branches in one verification pass. [Report PDF](paper/adaptive-main.pdf) · [Report source](paper/adaptive-main.tex) · [Original tree study](paper/adaptive-tree-protocol.md) · [Original measurements](results/adaptive-tree) · [Dataset-transfer protocol](paper/adaptive-tree-transfer-protocol.md) · [Dataset-transfer measurements](results/tree-transfer)
+
+## Reproduce the dataset-transfer experiment
+
+The transfer study uses Qwen3-0.6B with Qwen3-8B and Qwen3-14B on one RTX 4080 SUPER with 32,760 MiB. Run the commands from the repository root on Linux with a CUDA 12.8-compatible NVIDIA driver and at least 50 GiB free for the downloaded checkpoints and outputs. The measured setup used Python 3.12, PyTorch 2.8.0+cu128 and Transformers 4.57.1. Both models stay in BF16. The MBPP unit tests use a subprocess with Linux `libseccomp.so.2`, delivered by the `libseccomp2` package on Debian and Ubuntu.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install 'torch==2.8.0' --index-url https://download.pytorch.org/whl/cu128
+python -m pip install 'transformers==4.57.1' 'huggingface-hub==0.36.0' \
+  'tokenizers==0.22.1' 'safetensors==0.6.2' 'rouge-score==0.1.2'
+python src/fetch_adaptive_models.py models --include-14b
+python src/prepare_tree_transfer.py --sources runs/transfer-sources --out runs/transfer-cohorts
+python src/check_adaptive_tree.py
+bash src/run_tree_transfer.sh 8b runs/transfer-cohorts
+bash src/run_tree_transfer.sh 14b runs/transfer-cohorts
+bash src/run_tree_sampling.sh runs/transfer-cohorts
+```
+
+The cohort script downloads MBPP, SVAMP, DialogSum and SQuAD and checks the source content hashes. It reconstructs the 16 calibration and 200 evaluation examples. Run the two target sizes sequentially. The analysis reads complete matched timing matrices from `runs/tree-transfer` and resamples whole prompts within dataset. Each output directory contains the selected questions, code hashes, observations and aggregate estimates. Score the outputs after the timing passes have finished.
+
+```bash
+for size in 8b 14b; do
+  model=models/target
+  if [[ "$size" == 14b ]]; then model=models/target14; fi
+  result="runs/tree-transfer/test-$size"
+  python src/score_tree_transfer.py "$result/observations.jsonl" \
+    --prompts runs/transfer-cohorts/test.jsonl --tokenizer "$model/tokenizer.json" \
+    --native "$(cat "runs/tree-transfer/native-width-$size.txt")" --out "$result/quality.json"
+done
+python src/adaptive_tree_tradeoff.py results/adaptive-tree > /tmp/dase7506-routing-tradeoff.json
+cd paper && tectonic adaptive-main.tex
+```
+
+The original confirmation manifests pin their historical source. To use the same source that generated the original runs, check out commit `842692e94285066c6fe4c777e338f6b703367f65`. The original observations also work with the current analysis scripts.
 
 The earlier RTX 4080 SUPER study measures when a small drafter repays its runtime cost. It includes fixed widths, target-side logit and hidden-state controls, a warmed CUDA Graph crossover, and the fixed-verifier-shape experiment. [Earlier setup and protocol](paper/adaptive-protocol.md) · [Earlier adaptive measurements](results/adaptive-4080)
 

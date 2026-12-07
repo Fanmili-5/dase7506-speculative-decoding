@@ -1,0 +1,80 @@
+\subsection{Transfer to four held-out benchmarks}
+The independent calibration selects a native four-token chain for each target. Table~\ref{tab:transfer} shows results on the same 200 new prompts per target. Basic feedback is faster than the tuned chain on 131 of 200 8B prompts and 125 of 200 14B prompts after combining repeats. On 8B the feedback and tuned chain outputs are identical in 392 of 400 pairs from 196 prompts. On 14B they are identical in 388 pairs from 194 prompts. The combined output lengths differ by at most 0.11\% within each model size.
+
+Aggregate throughput rises from 38.69 to 40.53 tokens/s at 8B and from 31.16 to 32.67 at 14B. Median request latency falls from 1.013 to 0.943 seconds at 8B and from 1.232 to 1.177 seconds at 14B. Median first-round latency falls from 125 to 117 milliseconds at 8B and from 162 to 154 milliseconds at 14B. The ordinary target completes the first round in 65 and 103 milliseconds, respectively. Of the four task-wise comparisons to the tuned chain, SQuAD has intervals spanning parity for both targets. Its median continuations have six and eight tokens, respectively.
+
+\begin{table*}[t]
+\centering
+\caption{End-to-end transfer speed ratios and pointwise 95\% prompt-bootstrap intervals. Each target has 200 distinct prompts (400 pairs) across tasks, including 50 prompts (100 pairs) per task. The dagger selects token-identical pairs.}
+\label{tab:transfer}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Comparison & Qwen3-8B & Qwen3-14B \\
+\midrule
+Feedback over tuned native chain & $1.047\;[1.035,1.061]$ & $1.050\;[1.035,1.064]$ \\
+Feedback over tuned native chain$^\dagger$ & $1.047\;[1.034,1.060]$ & $1.046\;[1.031,1.062]$ \\
+Feedback over ordinary target & $1.172\;[1.147,1.199]$ & $1.542\;[1.501,1.585]$ \\
+Feedback over native confidence stopping & $1.024\;[1.010,1.039]$ & $1.013\;[0.995,1.030]$ \\
+Feedback over static early fork & $1.010\;[0.998,1.022]$ & $1.024\;[1.010,1.038]$ \\
+Draft-gap over feedback & $1.032\;[1.022,1.043]$ & $1.032\;[1.018,1.046]$ \\
+Draft-gap over target-gap & $1.027\;[1.017,1.038]$ & $1.018\;[1.006,1.030]$ \\
+\midrule
+Feedback over tuned native chain on MBPP & $1.023\;[1.005,1.041]$ & $1.049\;[1.030,1.066]$ \\
+\hspace{1em}on SVAMP & $1.050\;[1.027,1.073]$ & $1.040\;[1.017,1.064]$ \\
+\hspace{1em}on DialogSum & $1.069\;[1.043,1.096]$ & $1.060\;[1.026,1.092]$ \\
+\hspace{1em}on SQuAD & $1.029\;[0.993,1.062]$ & $1.042\;[0.995,1.091]$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The draft-gap advantage over basic feedback persists on identical outputs at both sizes ($1.031\times$ on 390 pairs per target). On these 8B pairs its proposal-path time is 204.7 seconds versus 214.4 and it takes 4,254 verifier calls versus 4,340. On 14B the proposal-path time rises slightly from 227.3 to 229.3 seconds, and verifier calls fall from 4,668 to 4,324. This mirrors the original work breakdown. The action menu and the information available when each policy decides both contribute to the comparison.
+
+\subsection{Which action produces the gain?}
+Table~\ref{tab:factorial} isolates the switching and skipping toggles. With skipping disabled, the shape toggle improves all-request speed by 8.7\% on 8B and 7.3\% on 14B over the shared-shape six-token chain. On the four-way identical cohort, the corresponding ratios are $1.080\times$ ($[1.064,1.097]$, 194 prompts) and $1.067\times$ ($[1.048,1.086]$, 191 prompts). In this cohort, the shape toggle adds 300 verifier calls on 8B and 258 on 14B. Proposal-path time drops from 253.0 to 212.7 seconds on 8B and from 258.7 to 214.8 on 14B, offsetting the extra target work. The full controller's advantage over the static early fork is clearer at 14B. A secondary comparison with the skip disabled gives $1.012\times$ against the static early fork on 8B ($[0.9998,1.0237]$) and $1.031\times$ on 14B ($[1.018,1.044]$).
+
+\begin{table}[t]
+\centering
+\caption{All-request factorial contrasts at the same verifier shape. The 95\% intervals for the four-way exact cohort show the same pattern.}
+\label{tab:factorial}
+\scriptsize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Toggle & 8B & 14B \\
+\midrule
+Shape, skip off & $1.087\;[1.071,1.104]$ & $1.073\;[1.054,1.092]$ \\
+Shape, skip on & $1.087\;[1.070,1.105]$ & $1.078\;[1.058,1.098]$ \\
+Skip, shape fixed & $0.998\;[0.994,1.003]$ & $0.988\;[0.982,0.994]$ \\
+Skip, shape adaptive & $0.998\;[0.994,1.002]$ & $0.993\;[0.987,0.998]$ \\
+Interaction & $1.000\;[0.993,1.006]$ & $1.005\;[0.998,1.011]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Skipping has near-parity effects on 8B and slows 14B in both shape conditions. The interaction intervals include parity. The adaptive-shape policy skips 114 and 142 deliberate rounds, and the fixed-chain policy skips 244 and 306. Within the adaptive condition the skip toggle adds 64 verifier calls at 8B and 82 at 14B, while reducing measured proposal-path time by 0.8 and 0.3 seconds. Avoiding a draft forward retains the full fixed-shape target call and can leave additional draft cache to rebuild later.
+
+\subsection{Task quality on transfer outputs}
+Table~\ref{tab:transfer-quality} reports output scores over the full paired requests. All 50 reference programs pass the MBPP scoring controls. MBPP pass rates and SVAMP accuracy are unchanged across the four policies within each target size. Feedback's paired change in DialogSum ROUGE-L relative to the tuned chain is $+0.0010$ ($[-0.0002,0.0031]$) at 8B and $+0.0002$ ($[-0.0009,0.0013]$) at 14B. Relative to ordinary 14B decoding, all three speculative policies give a two-point lower SQuAD exact match rate. For feedback the paired interval is $[-6,0]$ percentage points. Testing quality equivalence would require a task-specific tolerance and a larger test.
+
+\begin{table}[t]
+\centering
+\caption{Transfer quality on 50 prompts per task and target, averaged over both repeats. DialogSum uses stemmed ROUGE-L. SQuAD reports normalized token F1 and exact match.}
+\label{tab:transfer-quality}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Target & Policy & MBPP & SVAMP & Dialog & F1 & EM \\
+\midrule
+8B & Target only & .78 & .96 & .2921 & .7629 & .60 \\
+   & Tuned chain & .78 & .96 & .2899 & .7690 & .60 \\
+   & Feedback    & .78 & .96 & .2909 & .7690 & .60 \\
+   & Draft-gap   & .78 & .96 & .2899 & .7690 & .60 \\
+\addlinespace[2pt]
+14B & Target only & .84 & .96 & .2681 & .7112 & .46 \\
+    & Tuned chain & .84 & .96 & .2676 & .7092 & .44 \\
+    & Feedback    & .84 & .96 & .2678 & .7088 & .44 \\
+    & Draft-gap   & .84 & .96 & .2676 & .7092 & .44 \\
+\bottomrule
+\end{tabular}
+\end{table}

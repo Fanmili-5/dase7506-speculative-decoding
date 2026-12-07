@@ -1,0 +1,512 @@
+{
+  "target": "models/target",
+  "draft": "models/draft",
+  "draft_graph": 4096,
+  "dtype": "bf16",
+  "device": "cuda",
+  "data": "data",
+  "prompts_jsonl": "dase7506-frozen/test.jsonl",
+  "out": "runs/tree-transfer/test-8b",
+  "split": "external",
+  "cap": 192,
+  "reps": 2,
+  "per_task": 5,
+  "offset": 0,
+  "calibration_per_task": 5,
+  "route": "results/adaptive-tree/tree-profile-8b/route.json",
+  "policies": [
+    "ar",
+    "fixed4",
+    "chain6",
+    "chain6_skip",
+    "feedback_shape",
+    "feedback",
+    "wide",
+    "target",
+    "drafter",
+    "confidence_chain"
+  ],
+  "trace": false,
+  "temperature": 0.0,
+  "selected": [
+    "mbpp::297",
+    "mbpp::89",
+    "mbpp::406",
+    "mbpp::401",
+    "mbpp::249",
+    "mbpp::389",
+    "mbpp::266",
+    "mbpp::437",
+    "mbpp::411",
+    "mbpp::306",
+    "mbpp::106",
+    "mbpp::427",
+    "mbpp::14",
+    "mbpp::246",
+    "mbpp::103",
+    "mbpp::451",
+    "mbpp::251",
+    "mbpp::66",
+    "mbpp::19",
+    "mbpp::439",
+    "mbpp::129",
+    "mbpp::67",
+    "mbpp::98",
+    "mbpp::163",
+    "mbpp::224",
+    "mbpp::100",
+    "mbpp::395",
+    "mbpp::171",
+    "mbpp::166",
+    "mbpp::58",
+    "mbpp::421",
+    "mbpp::170",
+    "mbpp::404",
+    "mbpp::464",
+    "mbpp::20",
+    "mbpp::86",
+    "mbpp::124",
+    "mbpp::261",
+    "mbpp::230",
+    "mbpp::105",
+    "mbpp::301",
+    "mbpp::259",
+    "mbpp::477",
+    "mbpp::459",
+    "mbpp::115",
+    "mbpp::440",
+    "mbpp::311",
+    "mbpp::430",
+    "mbpp::119",
+    "mbpp::405",
+    "svamp::chal-402",
+    "svamp::chal-571",
+    "svamp::chal-976",
+    "svamp::chal-412",
+    "svamp::chal-305",
+    "svamp::chal-306",
+    "svamp::chal-699",
+    "svamp::chal-832",
+    "svamp::chal-41",
+    "svamp::chal-496",
+    "svamp::chal-889",
+    "svamp::chal-913",
+    "svamp::chal-964",
+    "svamp::chal-129",
+    "svamp::chal-552",
+    "svamp::chal-824",
+    "svamp::chal-169",
+    "svamp::chal-831",
+    "svamp::chal-245",
+    "svamp::chal-666",
+    "svamp::chal-662",
+    "svamp::chal-798",
+    "svamp::chal-317",
+    "svamp::chal-821",
+    "svamp::chal-966",
+    "svamp::chal-946",
+    "svamp::chal-825",
+    "svamp::chal-659",
+    "svamp::chal-705",
+    "svamp::chal-937",
+    "svamp::chal-591",
+    "svamp::chal-646",
+    "svamp::chal-436",
+    "svamp::chal-995",
+    "svamp::chal-706",
+    "svamp::chal-365",
+    "svamp::chal-397",
+    "svamp::chal-920",
+    "svamp::chal-110",
+    "svamp::chal-925",
+    "svamp::chal-978",
+    "svamp::chal-716",
+    "svamp::chal-180",
+    "svamp::chal-764",
+    "svamp::chal-612",
+    "svamp::chal-295",
+    "svamp::chal-17",
+    "svamp::chal-823",
+    "svamp::chal-816",
+    "svamp::chal-343",
+    "dialogsum::test_86",
+    "dialogsum::test_21",
+    "dialogsum::test_454",
+    "dialogsum::test_10",
+    "dialogsum::test_198",
+    "dialogsum::test_437",
+    "dialogsum::test_119",
+    "dialogsum::test_179",
+    "dialogsum::test_322",
+    "dialogsum::test_209",
+    "dialogsum::test_228",
+    "dialogsum::test_185",
+    "dialogsum::test_337",
+    "dialogsum::test_7",
+    "dialogsum::test_387",
+    "dialogsum::test_286",
+    "dialogsum::test_133",
+    "dialogsum::test_474",
+    "dialogsum::test_395",
+    "dialogsum::test_405",
+    "dialogsum::test_370",
+    "dialogsum::test_207",
+    "dialogsum::test_57",
+    "dialogsum::test_475",
+    "dialogsum::test_372",
+    "dialogsum::test_166",
+    "dialogsum::test_47",
+    "dialogsum::test_493",
+    "dialogsum::test_320",
+    "dialogsum::test_277",
+    "dialogsum::test_75",
+    "dialogsum::test_314",
+    "dialogsum::test_5",
+    "dialogsum::test_340",
+    "dialogsum::test_356",
+    "dialogsum::test_165",
+    "dialogsum::test_465",
+    "dialogsum::test_488",
+    "dialogsum::test_455",
+    "dialogsum::test_273",
+    "dialogsum::test_462",
+    "dialogsum::test_422",
+    "dialogsum::test_20",
+    "dialogsum::test_378",
+    "dialogsum::test_245",
+    "dialogsum::test_336",
+    "dialogsum::test_155",
+    "dialogsum::test_106",
+    "dialogsum::test_391",
+    "dialogsum::test_63",
+    "squad::5727565ef1498d1400e8f676",
+    "squad::56d9c5e7dc89441400fdb7dc",
+    "squad::57275e125951b619008f88d8",
+    "squad::5727c8863acd2414000dec4b",
+    "squad::5729fb003f37b31900478628",
+    "squad::56f85bb8aef2371900626011",
+    "squad::573735e8c3c5551400e51e71",
+    "squad::571ccd9b5efbb31900334df8",
+    "squad::5733fb7bd058e614000b66ff",
+    "squad::56d997cddc89441400fdb588",
+    "squad::5728ec6a4b864d19001650ad",
+    "squad::57115b2850c2381900b54a83",
+    "squad::56f7eddca6d7ea1400e172da",
+    "squad::572735a15951b619008f86c2",
+    "squad::57286c8cff5b5019007da21c",
+    "squad::57287c142ca10214002da3d1",
+    "squad::5726a21bf1498d1400e8e578",
+    "squad::56ddde6b9a695914005b9628",
+    "squad::57268882f1498d1400e8e307",
+    "squad::5725cb4a89a1e219009abeca",
+    "squad::5733f5f24776f419006615c2",
+    "squad::56e1fc57e3433e140042322c",
+    "squad::57114b1a2419e31400955577",
+    "squad::57297103af94a219006aa427",
+    "squad::56bec8a13aeaaa14008c9437",
+    "squad::572fad30a23a5019007fc871",
+    "squad::57297427af94a219006aa455",
+    "squad::57113c6da58dae1900cd6d33",
+    "squad::571c3e8cdd7acb1400e4c0a7",
+    "squad::572a0e0e1d04691400779709",
+    "squad::57277944f1498d1400e8f90c",
+    "squad::572881704b864d1900164a51",
+    "squad::57268da7f1498d1400e8e39e",
+    "squad::5729506d6aef051400154cac",
+    "squad::5727404b708984140094db5c",
+    "squad::572812142ca10214002d9d2c",
+    "squad::5727c3b02ca10214002d95ba",
+    "squad::573403394776f419006616e0",
+    "squad::571caac55efbb31900334dca",
+    "squad::5726356938643c19005ad301",
+    "squad::56e0e5f37aa994140058e78b",
+    "squad::56f84b68aef2371900625fa8",
+    "squad::56e101f4e3433e1400422a91",
+    "squad::5729fefbaf94a219006aa73c",
+    "squad::573092088ab72b1400f9c594",
+    "squad::57338160d058e614000b5bfc",
+    "squad::572fc043a23a5019007fc95f",
+    "squad::56e0fb887aa994140058e869",
+    "squad::56d9bc13dc89441400fdb75f",
+    "squad::5733f9fa4776f41900661621"
+  ],
+  "prompts_sha256": "0e301203e1c4b5942c15bf62661dddd8a026b77cb244cf6ff868289c74ff53c4",
+  "route_profile": {
+    "cutoffs": [
+      5.5,
+      20.5
+    ],
+    "actions": [
+      [
+        "wide",
+        "wide",
+        "wide"
+      ],
+      [
+        "wide_late",
+        "wide_late",
+        "wide"
+      ],
+      [
+        "chain6",
+        "chain6",
+        "wide"
+      ]
+    ],
+    "pooled_actions": [
+      "wide",
+      "wide_late",
+      "wide"
+    ],
+    "cells": [
+      [
+        {
+          "prefixes": 23,
+          "cost_ms_token": {
+            "ar": 32.840984954458214,
+            "chain4": 26.05392115021294,
+            "chain6": 28.907691104043472,
+            "wide": 21.945854103458778,
+            "wide_late": 25.547700619105907
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 23,
+          "cost_ms_token": {
+            "ar": 33.76681151111489,
+            "chain4": 28.845085177038396,
+            "chain6": 31.17802159395069,
+            "wide": 25.9731739493353,
+            "wide_late": 28.487295714310473
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 0,
+          "cost_ms_token": {
+            "ar": 32.97589533030987,
+            "chain4": 48.69855168674673,
+            "chain6": 52.91858484270051,
+            "wide": 30.585067255831348,
+            "wide_late": 46.21649455899993
+          },
+          "used_pooled": true
+        }
+      ],
+      [
+        {
+          "prefixes": 25,
+          "cost_ms_token": {
+            "ar": 32.918592132627964,
+            "chain4": 19.77181729880419,
+            "chain6": 21.188875618723355,
+            "wide": 19.189064748325322,
+            "wide_late": 19.1592892368484
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 25,
+          "cost_ms_token": {
+            "ar": 32.95213259756565,
+            "chain4": 23.279760666984192,
+            "chain6": 24.213588663509913,
+            "wide": 23.195609515316264,
+            "wide_late": 22.475777626639665
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 0,
+          "cost_ms_token": {
+            "ar": 32.97589533030987,
+            "chain4": 48.69855168674673,
+            "chain6": 52.91858484270051,
+            "wide": 30.585067255831348,
+            "wide_late": 46.21649455899993
+          },
+          "used_pooled": true
+        }
+      ],
+      [
+        {
+          "prefixes": 25,
+          "cost_ms_token": {
+            "ar": 33.22893165051937,
+            "chain4": 17.286905711341017,
+            "chain6": 16.770632944250707,
+            "wide": 18.4756267313542,
+            "wide_late": 17.252754902636465
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 25,
+          "cost_ms_token": {
+            "ar": 32.688180543482304,
+            "chain4": 20.516618523957593,
+            "chain6": 19.115324694958094,
+            "wide": 22.186232762139166,
+            "wide_late": 20.12169375507669
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 0,
+          "cost_ms_token": {
+            "ar": 32.97589533030987,
+            "chain4": 48.69855168674673,
+            "chain6": 52.91858484270051,
+            "wide": 30.585067255831348,
+            "wide_late": 46.21649455899993
+          },
+          "used_pooled": true
+        }
+      ]
+    ],
+    "drafter": {
+      "cutoffs": [
+        2.0416666666666665,
+        9.375
+      ],
+      "actions": [
+        [
+          "wide",
+          "wide",
+          "wide"
+        ],
+        [
+          "chain4",
+          "wide_late",
+          "wide"
+        ],
+        [
+          "chain6",
+          "chain6",
+          "wide"
+        ]
+      ],
+      "pooled_actions": [
+        "wide",
+        "wide_late",
+        "wide"
+      ],
+      "cells": [
+        [
+          {
+            "prefixes": 23,
+            "cost_ms_token": {
+              "chain4": 27.61018418917252,
+              "chain6": 31.404792943171092,
+              "wide": 21.742580629045694,
+              "wide_late": 26.734864081327732
+            },
+            "used_pooled": false
+          },
+          {
+            "prefixes": 23,
+            "cost_ms_token": {
+              "chain4": 30.479349633396573,
+              "chain6": 33.73815548430021,
+              "wide": 25.885110747226527,
+              "wide_late": 29.686969704926014
+            },
+            "used_pooled": false
+          },
+          {
+            "prefixes": 8,
+            "cost_ms_token": {
+              "chain4": 51.68778356164694,
+              "chain6": 55.492151994258165,
+              "wide": 41.10872792080045,
+              "wide_late": 46.201495453715324
+            },
+            "used_pooled": false
+          }
+        ],
+        [
+          {
+            "prefixes": 22,
+            "cost_ms_token": {
+              "chain4": 21.01267147325463,
+              "chain6": 22.491092926689557,
+              "wide": 21.249935619861763,
+              "wide_late": 21.06603898721028
+            },
+            "used_pooled": false
+          },
+          {
+            "prefixes": 22,
+            "cost_ms_token": {
+              "chain4": 24.82260467315262,
+              "chain6": 25.705693668307184,
+              "wide": 25.543520336641986,
+              "wide_late": 24.733384953269475
+            },
+            "used_pooled": false
+          },
+          {
+            "prefixes": 7,
+            "cost_ms_token": {
+              "chain4": 48.69855168674673,
+              "chain6": 52.91858484270051,
+              "wide": 30.585067255831348,
+              "wide_late": 46.21649455899993
+            },
+            "used_pooled": true
+          }
+        ],
+        [
+          {
+            "prefixes": 28,
+            "cost_ms_token": {
+              "chain4": 16.38357877349994,
+              "chain6": 16.001395241593023,
+              "wide": 17.3781253573186,
+              "wide_late": 16.01378248542323
+            },
+            "used_pooled": false
+          },
+          {
+            "prefixes": 28,
+            "cost_ms_token": {
+              "chain4": 19.364073960565207,
+              "chain6": 18.23706120948296,
+              "wide": 20.87468928921054,
+              "wide_late": 18.70101705697694
+            },
+            "used_pooled": false
+          },
+          {
+            "prefixes": 0,
+            "cost_ms_token": {
+              "chain4": 48.69855168674673,
+              "chain6": 52.91858484270051,
+              "wide": 30.585067255831348,
+              "wide_late": 46.21649455899993
+            },
+            "used_pooled": true
+          }
+        ]
+      ]
+    },
+    "exact_window_reps": 322,
+    "total_window_reps": 330
+  },
+  "provenance": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "transformers": "4.57.1",
+    "source_sha256": {
+      "adaptive_tree.py": "1135f8a7dbbc651fce3ba8c154544944287ac2d1944e9d817a1174ae91d47196",
+      "adaptive_tree_study.py": "af2c8fe832c83e380f3810cb6585c47bf0bf736891f7a0b4d01471af74e62d95",
+      "adaptive_tree_profile.py": "83ee0e753244a6b43dceebfb5427a71b842b733720577e1d8b897bee2516d29b",
+      "adaptive_decode.py": "fbbabfc201f85a323bf6f54e1b8f998342c632f2f18e65cd0b2251ebbfafaa98",
+      "adaptive_graph_draft.py": "621ed9a620e4e5b0c6906710fe315f3d6180b6f46b5f2a2f78482ce146834fb5",
+      "adaptive_study.py": "451c1b7f2974f8fc9d4f3318642981ea642cf6607a7ec0f0dda6f0b3365822b9",
+      "benchmark.py": "09d2503f8242416f35a06898591c43796f20c91087e0c388c5e7d97cb7b37cd3",
+      "extension.py": "e9f83235e1670716528c5df1215b1cf72f0dd9b124f18145e26a67365c23141e"
+    }
+  }
+}

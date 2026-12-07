@@ -140,12 +140,19 @@ class Decoder:
             agreements = sum(a == b for a, b in zip(guesses, suffix[-checked:]))
         return logits[-1], checked, agreements, len(suffix)
 
-    def _propose(self, logits, cache, limit):
+    def _propose(self, logits, cache, limit, confidence=0.0):
         result = []
         for j in range(limit):
-            token = int(logits.argmax().item())
+            stop = False
+            if confidence:
+                probability, selected = logits.float().softmax(dim=-1).max(dim=-1)
+                selected, probability = torch.stack((selected, probability)).tolist()
+                token = int(selected)
+                stop = probability < confidence
+            else:
+                token = int(logits.argmax().item())
             result.append(token)
-            if token in self.eos or j + 1 == limit:
+            if stop or token in self.eos or j + 1 == limit:
                 break
             logits = self._forward(self.draft, [token], cache, 1)[-1]
         return result
@@ -155,7 +162,7 @@ class Decoder:
             max_rounds=None):
         if not prompt or cap < 1 or k < 1:
             raise ValueError("empty prompt or invalid generation limit")
-        if policy.name not in {"ar", "sd", "sd_once", "sd_after_first", "margin", "layer", "drift", "history", "audit", "ucb", "random",
+        if policy.name not in {"ar", "sd", "sd_once", "sd_after_first", "confidence_chain", "margin", "layer", "drift", "history", "audit", "ucb", "random",
                                "width_pooled", "width_margin", "width_alignment",
                                "ucb_profiled", "state_greedy", "state_plan", "alignment", "margin_once", "alignment_once",
                                "margin_once_tuned", *PHASE_POLICIES}:
@@ -219,7 +226,7 @@ class Decoder:
                 prev_signals = signals
                 prev_acceptance = acceptance
                 lag = len(committed) - draft_cache.get_seq_length() - 1
-                asked = (policy.name == "sd" or (policy.name == "sd_once" and position == 0)
+                asked = (policy.name in {"sd", "confidence_chain"} or (policy.name == "sd_once" and position == 0)
                          or (policy.name == "sd_after_first" and position > 0))
                 arm = None
                 if policy.schedule is not None:
@@ -271,7 +278,7 @@ class Decoder:
                                 handle.remove()
                             hooks.clear()
                     asked = bool(fixed_decision)
-                elif policy.name not in {"ar", "sd", "sd_once", "sd_after_first"}:
+                elif policy.name not in {"ar", "sd", "sd_once", "sd_after_first", "confidence_chain"}:
                     score = decision_score(policy.name, signals, prev_acceptance)
                     asked = score is not None and score >= policy.threshold
                     if policy.name == "history" and since_decline >= policy.cooldown:
@@ -290,7 +297,8 @@ class Decoder:
                         since_decline = 0
                         self._rewind(draft_cache, len(committed) - 1)
                     else:
-                        candidate = self._propose(logits, draft_cache, limit)
+                        confidence = policy.threshold if policy.name == "confidence_chain" else 0.0
+                        candidate = self._propose(logits, draft_cache, limit, confidence)
                     draft_ms = (perf_counter() - round_start) * 1000
                 tap_data.clear()
                 verify = [committed[-1], *candidate]
