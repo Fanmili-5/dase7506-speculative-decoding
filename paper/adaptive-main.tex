@@ -1,13 +1,15 @@
 \documentclass[10pt,twocolumn,a4paper]{article}
 \usepackage[margin=18mm,top=19mm,bottom=20mm,columnsep=7mm]{geometry}
-\usepackage{amsmath,balance,booktabs,graphicx,microtype}
+\usepackage{amsmath,booktabs,graphicx,microtype}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{1em}
 \setlength{\emergencystretch}{1.2em}
 \raggedbottom
 \newcommand{\teamname}{DASE7506 project team}
 \InputIfFileExists{team.tex}{}{}
-\title{When Should a Target Model Use an External Draft? A Fixed-Shape Study of Adaptive Speculative Decoding}
+\newcommand{\papertitle}{When Should a Target Model Use an External Draft? A Fixed-Shape Study of Adaptive Speculative Decoding}
+\title{\papertitle}
+\hypersetup{pdftitle={\papertitle}}
 \author{\teamname}
 \date{DASE7506 course project}
 
@@ -47,24 +49,30 @@ Ordinary target-only decoding provides the unconditional reference. A seven-row 
 \paragraph{Metrics and statistics.}
 Speedup is the sum of the paired reference wall times divided by the sum for the proposed method. We compute 95\% intervals by resampling whole prompts within task and keeping both timing repetitions together. All-request speedup is the primary end-to-end estimate. We also report speedup on pairs whose token sequences agree. A three-way check requires agreement with the shared-shape target. We log emitted tokens, first-round latency, action counts and visits to alternative branches. Code quality uses upstream HumanEvalFix tests. Arithmetic uses the exact final-number format. Summaries use stemmed ROUGE-L F1 \cite{rouge}.
 \IfFileExists{adaptive-tree-transfer-results.tex}{\input{adaptive-tree-transfer-design.tex}}{}
+\InputIfFileExists{adaptive-tree-followup-design.tex}{}{}
 
-\input{adaptive-tree-results.tex}
+\section{Results}
+\subsection{Verification cost and original confirmation}
+In the timing screen, the median condition-level cost of one seven-row tree verification is 33.45\,ms at 8B and 50.00\,ms at 14B. Five-row linear verification takes 33.84 and 50.15\,ms, respectively. A two-row draft forward advances both branches at about 8\% greater cost than a single-row graph. In the original confirmation, feedback over the tuned chain reaches $1.048\times$ across all 120 8B pairs and $1.055\times$ across all 72 14B pairs. On identical continuations these ratios are $1.061\times$ ($[1.037,1.085]$, 102 pairs from 51 prompts) and $1.035\times$ ($[1.010,1.062]$, 52 pairs from 26 prompts). Appendix~\ref{app:original} reports the original branch, quality, and implementation diagnostics.
+
 \InputIfFileExists{adaptive-tree-transfer-results.tex}{}{}
 \InputIfFileExists{adaptive-tree-sampling-results.tex}{}{}
+\InputIfFileExists{adaptive-tree-followup-results.tex}{}{}
 
 \section{Related work and limitations}
 Speculative decoding amortizes multiple target steps through greedy verification or an acceptance rule that preserves the target's sampling distribution \cite{leviathan}. BanditSpec adapts settings from observed feedback, while CurveK models throughput over widths \cite{bandit,curvek}. TurboSpec adjusts proposal and verification lengths at the batch level and can disable speculation when serving load makes it costly \cite{turbo}. OPT-Tree allocates a draft tree using predicted acceptance. TALON reallocates a fixed node budget using draft confidence \cite{opttree,talon}. AdaptiveSpec combines draft confidence and acceptance history to vary tree budgets and includes a strict-match dynamic-only setting \cite{adaptivespec}.
 
-Raptor directly precedes feedback-driven topology adaptation. It takes acceptance length, frontier gap and deep waste from the last verification to adjust tree depth, width and budget in vision-language decoding \cite{raptor}. SpecRouter already routes over target-only execution, chains and trees with learned estimates of each action's payoff and cost \cite{specrouter}. Our contribution is a controlled test of a discrete skip/chain/fork rule under a fixed seven-row verifier using one separately pretrained autoregressive draft. It quantifies the trade-off between deciding before paying for the draft, and paying its first forward for a more immediate signal. Woo and Kim verify packed trees and repair KV within a static NPU graph \cite{woo}. The original graph-versus-eager effect is an execution control consistent with Kim et al.\ \cite{runtime}.
+Raptor directly precedes feedback-driven topology adaptation. It takes acceptance length, frontier gap and deep waste from the last verification to adjust tree depth, width and budget in vision-language decoding \cite{raptor}. SpecRouter routes over target-only execution, chains and trees with learned estimates of each action's payoff and cost \cite{specrouter}. We use one frozen external drafter and a fixed seven-row verifier to test a discrete skip, chain, or fork rule. Static forks, randomized mixtures with the same scoring cost, and fixed-prefix action swaps distinguish gains from the shape itself and gains from choosing that shape at a particular state. A native single-row intervention isolates the verification cost of skipping. Woo and Kim verify packed trees and repair KV within a static NPU graph \cite{woo}. The original graph-versus-eager effect is an execution control consistent with Kim et al.\ \cite{runtime}.
 
-The main experiments cover one active request at a time on one GPU type. Different mask and query shapes can change BF16 arithmetic and therefore change the continuation \cite{vega}. For the two original 8B target-only executions, the native and padded variants share 82 of 120 continuations. The padded variant runs at $0.866\times$ native wall speed across all pairs. An exact-token subset conditions on agreement and can favor particular tasks or texts. All-request timing can include different continuations. Our first-token metric measures completion of the first round in our Python executor. Comparisons with learned routers and variable-budget tree search require a shared implementation. Serving-level streaming and continuous batching require their own measurements.
+The main experiments cover one active request at a time, one GPU type, and one model family. Per-task estimates have 50 transfer and 30 follow-up prompts, which gives limited precision for short responses. Different mask and query shapes can change BF16 arithmetic and therefore change the continuation \cite{vega}. For the two original 8B target-only executions, the native and padded variants share 82 of 120 continuations. The padded variant runs at $0.866\times$ native wall speed across all pairs. An exact-token subset conditions on agreement and can favor particular tasks or texts. All-request timing can include different continuations. Our first-token metric measures completion of the first round in our Python executor. Comparisons with learned routers and variable-budget tree search require a shared implementation. Serving-level streaming and continuous batching require their own measurements.
 
 \section{Conclusion}
-On the new workloads, a frozen 0.6B drafter accelerates ordinary target-only decoding by 17.2\% at 8B and 54.2\% at 14B in aggregate. Using the target's verification feedback gives a further gain of roughly 5\% over calibrated fixed-chain drafting. The shared-shape results identify lower proposal-path cost as the main benefit of using the early fork relative to a fixed deep chain. An all-request advantage over a static early fork is clearer at 14B. The two-rejection skip rule saves draft calls and leaves the padded target cost in place, with near-parity or mildly worse overall latency. Draft confidence, obtained as part of the first proposal forward, is the fastest tested routing signal on these transfer workloads.
+On the transfer workloads, a frozen 0.6B drafter accelerates ordinary target-only decoding by 17.2\% at 8B and 54.2\% at 14B in aggregate. The feedback controller adds roughly 5\% over calibrated fixed-chain drafting, driven largely by the lower proposal-path cost of its early fork. Its advantage over a frozen random mixture remains uncertain on both targets, and the two-rejection skip rule remains unhelpful with the cheaper native target step. Using the first draft forward's confidence to shape the remaining proposals adds roughly 5\% over computing and discarding the same score. Equal-count prefix interventions corroborate the value of the score for assigning draft work. Deciding whether to start a draft call still requires a useful signal before drafting.
 
 \IfFileExists{contributions.tex}{\input{contributions.tex}}{}
-\balance
 \begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1pt}
 \raggedright
 \bibitem{leviathan} Y. Leviathan, M. Kalman, and Y. Matias. \href{https://proceedings.mlr.press/v202/leviathan23a.html}{Fast inference from transformers via speculative decoding}. ICML, 2023.
 \bibitem{qwen} A. Yang et al. \href{https://arxiv.org/abs/2505.09388}{Qwen3 technical report}. arXiv:2505.09388, 2025.
@@ -91,4 +99,7 @@ On the new workloads, a frozen 0.6B drafter accelerates ordinary target-only dec
 \bibitem{dynamic} Hugging Face. \href{https://huggingface.co/blog/dynamic_speculation_lookahead}{Faster assisted generation with dynamic speculation}, 2024.
 }{}
 \end{thebibliography}
+\clearpage
+\appendix
+\input{adaptive-tree-results.tex}
 \end{document}

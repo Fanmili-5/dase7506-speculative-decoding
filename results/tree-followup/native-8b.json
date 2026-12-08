@@ -1,0 +1,1304 @@
+{
+  "native_ms": 27.821162715554237,
+  "padded_ms": 32.380443066358566,
+  "paired_speedup_median": 1.1630508365496333,
+  "same_token": 144,
+  "rows": [
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 0,
+      "native_ms": 29.538238421082497,
+      "padded_ms": 34.85507518053055,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 1,
+      "native_ms": 28.859645128250122,
+      "padded_ms": 34.47943553328514,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 2,
+      "native_ms": 28.37255783379078,
+      "padded_ms": 32.878803089261055,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 3,
+      "native_ms": 27.61782519519329,
+      "padded_ms": 32.265804708004,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 4,
+      "native_ms": 27.63943187892437,
+      "padded_ms": 32.33891353011131,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 5,
+      "native_ms": 27.712730690836906,
+      "padded_ms": 32.11460821330547,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 6,
+      "native_ms": 27.578668668866158,
+      "padded_ms": 32.316841185092926,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 7,
+      "native_ms": 27.74483896791935,
+      "padded_ms": 32.3686059564352,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 8,
+      "native_ms": 27.686621993780136,
+      "padded_ms": 32.44013898074627,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 9,
+      "native_ms": 28.165103867650032,
+      "padded_ms": 34.21688266098499,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 10,
+      "native_ms": 28.190968558192253,
+      "padded_ms": 32.69621543586254,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 11,
+      "native_ms": 27.97086350619793,
+      "padded_ms": 32.571759074926376,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 12,
+      "native_ms": 27.790168300271034,
+      "padded_ms": 33.63030590116978,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 13,
+      "native_ms": 27.963919565081596,
+      "padded_ms": 32.2654414921999,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 14,
+      "native_ms": 27.700476348400116,
+      "padded_ms": 32.34325535595417,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 15,
+      "native_ms": 27.71974168717861,
+      "padded_ms": 32.20066986978054,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 16,
+      "native_ms": 27.463631704449654,
+      "padded_ms": 32.13724121451378,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 17,
+      "native_ms": 27.62429229915142,
+      "padded_ms": 32.1109090000391,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 18,
+      "native_ms": 27.546150609850883,
+      "padded_ms": 32.152920961380005,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 19,
+      "native_ms": 27.613628655672073,
+      "padded_ms": 32.10487216711044,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 20,
+      "native_ms": 27.5547057390213,
+      "padded_ms": 32.7606126666069,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 21,
+      "native_ms": 27.65125222504139,
+      "padded_ms": 32.21888095140457,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 22,
+      "native_ms": 27.65001729130745,
+      "padded_ms": 32.356156036257744,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "prefix_tokens": 55,
+      "rep": 23,
+      "native_ms": 27.62952819466591,
+      "padded_ms": 32.14544989168644,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 0,
+      "native_ms": 28.21020781993866,
+      "padded_ms": 32.89310820400715,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 1,
+      "native_ms": 28.188707306981087,
+      "padded_ms": 32.867033034563065,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 2,
+      "native_ms": 28.148621320724487,
+      "padded_ms": 32.98969380557537,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 3,
+      "native_ms": 28.21304462850094,
+      "padded_ms": 32.85300359129906,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 4,
+      "native_ms": 28.14442478120327,
+      "padded_ms": 32.94416517019272,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 5,
+      "native_ms": 29.181092977523804,
+      "padded_ms": 33.133501186966896,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 6,
+      "native_ms": 28.714356943964958,
+      "padded_ms": 33.38702395558357,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 7,
+      "native_ms": 28.645168989896774,
+      "padded_ms": 33.31524506211281,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 8,
+      "native_ms": 28.27855944633484,
+      "padded_ms": 32.396769151091576,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 9,
+      "native_ms": 27.51888334751129,
+      "padded_ms": 32.22448751330376,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 10,
+      "native_ms": 29.159031808376312,
+      "padded_ms": 32.176315784454346,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 11,
+      "native_ms": 27.733072638511658,
+      "padded_ms": 32.11817890405655,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 12,
+      "native_ms": 27.670828625559807,
+      "padded_ms": 32.5368195772171,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 13,
+      "native_ms": 27.567991986870766,
+      "padded_ms": 32.12991543114185,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 14,
+      "native_ms": 27.463560923933983,
+      "padded_ms": 32.09466487169266,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 15,
+      "native_ms": 27.54940837621689,
+      "padded_ms": 32.03900158405304,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 16,
+      "native_ms": 27.49125100672245,
+      "padded_ms": 32.056793570518494,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 17,
+      "native_ms": 27.620233595371246,
+      "padded_ms": 32.10032917559147,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 18,
+      "native_ms": 27.410728856921196,
+      "padded_ms": 32.171474769711494,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 19,
+      "native_ms": 27.480660006403923,
+      "padded_ms": 32.10850618779659,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 20,
+      "native_ms": 27.343640103936195,
+      "padded_ms": 32.372964546084404,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 21,
+      "native_ms": 27.560370042920113,
+      "padded_ms": 33.91176648437977,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 22,
+      "native_ms": 28.030646964907646,
+      "padded_ms": 32.692670822143555,
+      "same_token": true
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "prefix_tokens": 67,
+      "rep": 23,
+      "native_ms": 29.880139976739883,
+      "padded_ms": 33.66457298398018,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 0,
+      "native_ms": 27.654359117150307,
+      "padded_ms": 32.231174409389496,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 1,
+      "native_ms": 27.626145631074905,
+      "padded_ms": 32.2259534150362,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 2,
+      "native_ms": 27.623487636446953,
+      "padded_ms": 32.420191913843155,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 3,
+      "native_ms": 27.79419906437397,
+      "padded_ms": 32.20733627676964,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 4,
+      "native_ms": 27.710216119885445,
+      "padded_ms": 32.22891502082348,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 5,
+      "native_ms": 27.648024260997772,
+      "padded_ms": 32.17083588242531,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 6,
+      "native_ms": 27.6111401617527,
+      "padded_ms": 33.0019760876894,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 7,
+      "native_ms": 27.782639488577843,
+      "padded_ms": 32.21497870981693,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 8,
+      "native_ms": 27.53257565200329,
+      "padded_ms": 32.13128820061684,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 9,
+      "native_ms": 27.61922962963581,
+      "padded_ms": 31.99087083339691,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 10,
+      "native_ms": 27.75719203054905,
+      "padded_ms": 32.304881140589714,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 11,
+      "native_ms": 27.79768407344818,
+      "padded_ms": 33.19651074707508,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 12,
+      "native_ms": 27.593743056058884,
+      "padded_ms": 32.18093514442444,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 13,
+      "native_ms": 27.642808854579926,
+      "padded_ms": 32.801905646920204,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 14,
+      "native_ms": 27.661317959427834,
+      "padded_ms": 32.42663852870464,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 15,
+      "native_ms": 27.71134115755558,
+      "padded_ms": 32.22276642918587,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 16,
+      "native_ms": 27.549710124731064,
+      "padded_ms": 32.383253797888756,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 17,
+      "native_ms": 27.676552534103394,
+      "padded_ms": 32.31097385287285,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 18,
+      "native_ms": 27.594301849603653,
+      "padded_ms": 32.57952816784382,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 19,
+      "native_ms": 28.33234705030918,
+      "padded_ms": 32.602813094854355,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 20,
+      "native_ms": 27.501899749040604,
+      "padded_ms": 32.379236072301865,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 21,
+      "native_ms": 28.28814834356308,
+      "padded_ms": 32.876553013920784,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 22,
+      "native_ms": 28.385508805513382,
+      "padded_ms": 33.39068777859211,
+      "same_token": true
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "prefix_tokens": 83,
+      "rep": 23,
+      "native_ms": 28.395721688866615,
+      "padded_ms": 33.2731269299984,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 0,
+      "native_ms": 29.095642268657684,
+      "padded_ms": 32.85356052219868,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 1,
+      "native_ms": 28.335731476545334,
+      "padded_ms": 32.61362574994564,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 2,
+      "native_ms": 29.202008619904518,
+      "padded_ms": 32.766031101346016,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 3,
+      "native_ms": 27.88236178457737,
+      "padded_ms": 32.11491368710995,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 4,
+      "native_ms": 27.825912460684776,
+      "padded_ms": 32.11071528494358,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 5,
+      "native_ms": 27.809999883174896,
+      "padded_ms": 32.439788803458214,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 6,
+      "native_ms": 27.821755036711693,
+      "padded_ms": 32.14928321540356,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 7,
+      "native_ms": 27.727941051125526,
+      "padded_ms": 32.64820761978626,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 8,
+      "native_ms": 27.90486440062523,
+      "padded_ms": 34.020259976387024,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 9,
+      "native_ms": 27.724478393793106,
+      "padded_ms": 31.919999048113823,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 10,
+      "native_ms": 27.81657502055168,
+      "padded_ms": 32.410139217972755,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 11,
+      "native_ms": 29.27001379430294,
+      "padded_ms": 32.14169852435589,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 12,
+      "native_ms": 27.703968808054924,
+      "padded_ms": 31.999532133340836,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 13,
+      "native_ms": 27.5570061057806,
+      "padded_ms": 31.832614913582802,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 14,
+      "native_ms": 27.72398665547371,
+      "padded_ms": 31.91821463406086,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 15,
+      "native_ms": 28.129730373620987,
+      "padded_ms": 31.755683943629265,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 16,
+      "native_ms": 27.638603001832962,
+      "padded_ms": 31.8174846470356,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 17,
+      "native_ms": 31.038062646985054,
+      "padded_ms": 31.865064054727554,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 18,
+      "native_ms": 28.154896572232246,
+      "padded_ms": 33.13346207141876,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 19,
+      "native_ms": 30.50139918923378,
+      "padded_ms": 34.21963192522526,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 20,
+      "native_ms": 29.972262680530548,
+      "padded_ms": 33.21268409490585,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 21,
+      "native_ms": 28.068114072084427,
+      "padded_ms": 32.88748115301132,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 22,
+      "native_ms": 27.820570394396782,
+      "padded_ms": 32.17693790793419,
+      "same_token": true
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "prefix_tokens": 164,
+      "rep": 23,
+      "native_ms": 27.783380821347237,
+      "padded_ms": 33.8065754622221,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 0,
+      "native_ms": 27.71679125726223,
+      "padded_ms": 32.19355084002018,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 1,
+      "native_ms": 27.804803103208542,
+      "padded_ms": 32.09317475557327,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 2,
+      "native_ms": 28.155304491519928,
+      "padded_ms": 32.56678767502308,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 3,
+      "native_ms": 28.000392019748688,
+      "padded_ms": 32.0854876190424,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 4,
+      "native_ms": 27.582498267292976,
+      "padded_ms": 31.99436143040657,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 5,
+      "native_ms": 27.735061943531036,
+      "padded_ms": 32.04578533768654,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 6,
+      "native_ms": 27.798669412732124,
+      "padded_ms": 32.12076798081398,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 7,
+      "native_ms": 27.76343934237957,
+      "padded_ms": 31.864700838923454,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 8,
+      "native_ms": 29.032425954937935,
+      "padded_ms": 33.37287716567516,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 9,
+      "native_ms": 27.855336666107178,
+      "padded_ms": 32.05004148185253,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 10,
+      "native_ms": 27.98428200185299,
+      "padded_ms": 34.25356186926365,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 11,
+      "native_ms": 27.94039249420166,
+      "padded_ms": 32.11064822971821,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 12,
+      "native_ms": 27.841180562973022,
+      "padded_ms": 33.85755233466625,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 13,
+      "native_ms": 29.760070145130157,
+      "padded_ms": 33.4909874945879,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 14,
+      "native_ms": 28.770679607987404,
+      "padded_ms": 34.19574350118637,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 15,
+      "native_ms": 27.96669863164425,
+      "padded_ms": 32.140638679265976,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 16,
+      "native_ms": 28.06631475687027,
+      "padded_ms": 32.769644632935524,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 17,
+      "native_ms": 28.46556156873703,
+      "padded_ms": 32.95712731778622,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 18,
+      "native_ms": 28.3717829734087,
+      "padded_ms": 35.71034222841263,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 19,
+      "native_ms": 28.496606275439262,
+      "padded_ms": 32.75142423808575,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 20,
+      "native_ms": 28.40542048215866,
+      "padded_ms": 32.83890336751938,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 21,
+      "native_ms": 28.561009094119072,
+      "padded_ms": 34.39638391137123,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 22,
+      "native_ms": 28.524667024612427,
+      "padded_ms": 34.196820110082626,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "prefix_tokens": 234,
+      "rep": 23,
+      "native_ms": 29.801376163959503,
+      "padded_ms": 33.12564082443714,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 0,
+      "native_ms": 27.729826048016548,
+      "padded_ms": 32.64986909925938,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 1,
+      "native_ms": 27.761947363615036,
+      "padded_ms": 32.02114626765251,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 2,
+      "native_ms": 30.009275302290916,
+      "padded_ms": 32.26334787905216,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 3,
+      "native_ms": 27.7979988604784,
+      "padded_ms": 31.895553693175316,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 4,
+      "native_ms": 27.765007689595222,
+      "padded_ms": 32.28331729769707,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 5,
+      "native_ms": 41.54389537870884,
+      "padded_ms": 32.011834904551506,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 6,
+      "native_ms": 39.5915936678648,
+      "padded_ms": 47.28507250547409,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 7,
+      "native_ms": 39.07964564859867,
+      "padded_ms": 46.79381102323532,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 8,
+      "native_ms": 27.89200283586979,
+      "padded_ms": 32.38165006041527,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 9,
+      "native_ms": 27.946947142481804,
+      "padded_ms": 32.26950764656067,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 10,
+      "native_ms": 28.01583521068096,
+      "padded_ms": 32.46491588652134,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 11,
+      "native_ms": 28.071103617548943,
+      "padded_ms": 32.551152631640434,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 12,
+      "native_ms": 27.58261188864708,
+      "padded_ms": 32.49962069094181,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 13,
+      "native_ms": 28.34494784474373,
+      "padded_ms": 32.325925305485725,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 14,
+      "native_ms": 28.444215655326843,
+      "padded_ms": 34.54456105828285,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 15,
+      "native_ms": 29.986605048179626,
+      "padded_ms": 34.3882292509079,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 16,
+      "native_ms": 29.30445596575737,
+      "padded_ms": 33.20324793457985,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 17,
+      "native_ms": 28.09097245335579,
+      "padded_ms": 33.03154557943344,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 18,
+      "native_ms": 27.74890698492527,
+      "padded_ms": 32.72193670272827,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 19,
+      "native_ms": 27.967598289251328,
+      "padded_ms": 32.13590942323208,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 20,
+      "native_ms": 27.836069464683533,
+      "padded_ms": 32.36093185842037,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 21,
+      "native_ms": 27.931472286581993,
+      "padded_ms": 32.16461092233658,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 22,
+      "native_ms": 27.723580598831177,
+      "padded_ms": 32.42842108011246,
+      "same_token": true
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "prefix_tokens": 327,
+      "rep": 23,
+      "native_ms": 27.968768030405045,
+      "padded_ms": 32.121315598487854,
+      "same_token": true
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 import json
+import random
 from statistics import median
 from time import perf_counter
 
@@ -146,7 +147,8 @@ class TreeDecoder(Decoder):
 
     @torch.inference_mode()
     def run_topology(self, prompt, *, cap, mode, shape=7, cutoffs=None, actions=None, max_rounds=None,
-                     seeded_draft_lag=None, observe_target=False, temperature=0.0, seed=0):
+                     seeded_draft_lag=None, observe_target=False, temperature=0.0, seed=0,
+                     mix_probability=None):
         """Run one live request, or a controlled one-round intervention from a known prefix."""
         target_cache = DynamicCache(config=self.target.config)
         draft_cache = self._draft_cache()
@@ -157,8 +159,11 @@ class TreeDecoder(Decoder):
         last_accepted = 0
         zero_run = 0
         policy_cooldown = False
-        choose_shape = mode in {"feedback", "feedback_locus", "feedback_shape"}
-        allow_skip = mode in {"feedback", "feedback_locus", "chain6_skip"}
+        choose_shape = mode in {"feedback", "feedback_locus", "feedback_shape", "feedback_skip_native"}
+        allow_skip = mode in {"feedback", "feedback_locus", "chain6_skip", "feedback_skip_native"}
+        mix_rng = random.Random(seed) if mode == "shape_mix" else None
+        if mix_rng is not None and (mix_probability is None or not 0 <= mix_probability <= 1):
+            raise ValueError("mixed topology needs a chain probability in [0, 1]")
         read_margin = mode == "target" or observe_target
         torch.cuda.synchronize(self.device)
         start = perf_counter()
@@ -191,6 +196,8 @@ class TreeDecoder(Decoder):
                     action = "wide_late"
                 else:
                     action = "wide"
+            elif mix_rng is not None:
+                action = "chain6" if steps and mix_rng.random() < mix_probability else "wide"
             elif mode in {"target", "pooled"}:
                 regime = 1 if margin is None else sum(margin >= cutoff for cutoff in cutoffs)
                 action = actions[regime][lag_bin]
@@ -222,7 +229,8 @@ class TreeDecoder(Decoder):
                     depth = len(tokens) - 1
                 draft_ms = (perf_counter() - begin) * 1000
             parents = branch_template(depth, stem)[1] if branched else list(range(-1, depth))
-            if shape:
+            native_skip = mode == "feedback_skip_native" and action == "ar" and remaining > 1
+            if shape and not native_skip:
                 logits = self.tree_verify(target_cache, tokens, depth, shape, branched=branched, stem=stem)
             elif branched:
                 logits = self.tree_verify(target_cache, tokens, depth, len(tokens), stem=stem)
@@ -272,6 +280,7 @@ class TreeDecoder(Decoder):
             now = perf_counter()
             steps.append({"action": action, "drafted": len(tokens) - 1, "accepted": min(accepted, len(confirmed)),
                           "deliberate_skip": action == "ar" and remaining > 1 and (allow_skip or mode == "target"),
+                          "native_skip": native_skip,
                           "position": base + 1 - len(prompt), "count": len(confirmed), "lag": lag,
                           "draft_ms": draft_ms, "step_ms": (now - begin) * 1000, "target_margin": margin,
                           "branch_two": branched and len(path) > stem + 1 and path[stem + 1] > stem + depth,

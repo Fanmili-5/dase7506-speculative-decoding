@@ -1,4 +1,5 @@
-\section{Results}
+\section{Original confirmation and diagnostics}
+\label{app:original}
 \subsection{Verifier cost and the coverage of a second branch}
 The forward timing screen tests three sequences at each of three prefix lengths, with 12 timed samples per configuration. The median condition-level latency for the seven-node tree is 33.45\,ms for 8B and 50.00\,ms for 14B. The five-row linear verifier takes 33.84\,ms and 50.15\,ms, respectively. The two-row draft forward takes about 8\% more time than the one-row graph and advances both branches. The chain uses successive one-row forwards for greater depth. The independent FP64 Qwen3 fixture matches 198 packed node logits and 36 post-compaction continuations against separate path evaluation.
 
@@ -19,5 +20,5 @@ The matched-prefix calibration explains the learned switch. At synchronized 8B c
 \subsection{Deciding before or after the first draft forward}
 On identical outputs, the draft-gap policy is $1.030\times$ as fast as basic feedback on 8B ($[1.007,1.054]$, 50 prompts) and $1.029\times$ on 14B ($[1.011,1.048]$, 33 prompts). Against target-gap it is $1.045\times$ on 8B ($[1.016,1.073]$) and $0.999\times$ on 14B ($[0.981,1.017]$). Basic feedback sees how far the previous draft was accepted. The target-gap policy also decides before drafting, but both fitted target-gap tables choose a draft action away from the cap. The draft-gap policy first advances the small model, potentially catching up its cache, then chooses from its fitted menu. That same first forward supplies the first proposed token.
 
-On the 8B draft-gap versus feedback matched cohort, the two policies emit the same 16,230 tokens. Reported proposal-path time falls from 216.3 to 207.4 seconds. At 14B they emit the same 10,462 tokens and the draft-gap policy requires 2,492 verifier rounds versus 2,682 for feedback, with similar recorded draft time. These measurements describe the total policy effect, including the score's timing, action mix and cache cost. Attributing the gain specifically to the confidence signal would require policies with a common action menu and a matched decision budget.
+On the 8B draft-gap versus feedback matched cohort, the two policies emit the same 16,230 tokens. Reported proposal-path time falls from 216.3 to 207.4 seconds. At 14B they emit the same 10,462 tokens and the draft-gap policy requires 2,492 verifier rounds versus 2,682 for feedback, with similar recorded draft time. These measurements describe the joint effects of timing, action mix and cache cost. The follow-up controls compare action assignments at fixed prefixes and hold the cost of reading draft confidence constant on live requests.
 \input{adaptive-tree-probes.tex}

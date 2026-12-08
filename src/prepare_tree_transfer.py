@@ -89,20 +89,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sources", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--test-offset", type=int, default=0, help="Skip this many ranked test examples per task")
+    parser.add_argument("--test-per-task", type=int, default=N_TEST)
     args = parser.parse_args()
+    if args.test_offset < 0 or args.test_per_task < 1:
+        parser.error("test offset must be nonnegative and test size must be positive")
     args.sources.mkdir(parents=True, exist_ok=True)
     args.out.mkdir(parents=True, exist_ok=True)
     groups = {task: [] for task in ("mbpp", "svamp", "dialogsum", "squad")}
     for row in matrix(args.sources):
         groups[row["task"]].append(row)
     cohorts = {"calibration": [], "test": []}
+    start = N_CALIBRATION + args.test_offset
+    end = start + args.test_per_task
     for task, rows in groups.items():
         rows.sort(key=lambda row: rank(task, row["qid"]))
-        if len({row["qid"] for row in rows}) != len(rows) or len(rows) < N_CALIBRATION + N_TEST:
+        if len({row["qid"] for row in rows}) != len(rows) or len(rows) < end:
             raise ValueError(f"invalid candidate set for {task}")
         cohorts["calibration"].extend(rows[:N_CALIBRATION])
-        cohorts["test"].extend(rows[N_CALIBRATION:N_CALIBRATION + N_TEST])
+        cohorts["test"].extend(rows[start:end])
     manifest = {"seed": SEED, "sources": SOURCES, "eligible": {task: len(rows) for task, rows in groups.items()}}
+    if args.test_offset or args.test_per_task != N_TEST:
+        manifest["test_window"] = {"offset": args.test_offset, "per_task": args.test_per_task}
     for split, rows in cohorts.items():
         inputs = render(rows)
         (args.out / f"{split}.jsonl").write_bytes(inputs)

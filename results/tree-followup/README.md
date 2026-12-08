@@ -1,0 +1,45 @@
+# Follow-up routing controls
+
+The [protocol](../../paper/adaptive-tree-followup-protocol.md) defines a
+disjoint 120-prompt greedy evaluation and one-step checks. Each target uses a
+frozen task-level mixture recorded in `mix-*.json`. The fitted probabilities
+use only the earlier 200-prompt transfer cohort. The measured fractions are
+in each follow-up test summary.
+
+- `test-*` contains manifest, paired raw request records, summary and task
+  scores.
+- `native-*.json` records native and padded target-only timing at the same
+  six input prefixes, including raw pairs and token agreement.
+- `feedback-assignment-*.json` compares the observed feedback shape to an
+  assignment with the exact same frequencies on fixed prefixes. In these
+  runs, no retained stratum has both routed actions because cache lag records
+  whether the preceding round accepted its entire draft. The unit ratio is
+  a consequence of duplicating the original assignment.
+- `matched-prefix.json` uses the existing archived prefix interventions and
+  the frozen target-gap and draft-gap assignments.
+- `draft-mix-*` compares live draft confidence to a task-specific random
+  mixture with the same confidence-computation overhead.
+
+Recompute the timing tables on CPU from the repository root. The checks leave
+the archived results unchanged.
+
+```bash
+(cd results/tree-followup && shasum -a 256 -c SHA256SUMS)
+work=$(mktemp -d)
+for size in 8b 14b; do
+  test_dir="results/tree-followup/test-$size"
+  mix_dir="results/tree-followup/draft-mix-$size"
+  prefix="results/tree-followup/feedback-assignment-$size.json"
+  python src/analyze_tree_followup.py test "$test_dir/observations.jsonl" \
+    --out "$work/test-$size.json"
+  cmp "$test_dir/summary.json" "$work/test-$size.json"
+  cp -R "$mix_dir" "$work/"
+  python src/run_draft_mix_control.py --out "$work/draft-mix-$size" --reduce-only
+  cmp "$mix_dir/summary.json" "$work/draft-mix-$size/summary.json"
+  cp "$prefix" "$work/"
+  python src/profile_feedback_assignment.py --out "$work/feedback-assignment-$size.json" --reduce-only
+  cmp "$prefix" "$work/feedback-assignment-$size.json"
+done
+python src/analyze_matched_route.py results/adaptive-tree --out "$work/matched-prefix.json"
+cmp results/tree-followup/matched-prefix.json "$work/matched-prefix.json"
+```

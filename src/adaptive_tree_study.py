@@ -20,7 +20,7 @@ from benchmark import append, digest
 
 NATIVE = {"ar": 0, "fixed2": 2, "fixed4": 4, "fixed6": 6, "fixed8": 8, "fixed16": 16}
 PACKED = ("ar-shaped", "chain2", "chain4", "chain6", "chain6_skip", "wide", "wide_top1", "wide_late",
-          "feedback", "feedback_locus", "feedback_shape",
+          "feedback", "feedback_locus", "feedback_shape", "feedback_skip_native", "shape_mix",
           "target", "pooled", "drafter")
 EAGER = {"eager4": 4, "eager8": 8}
 CONFIDENCE_CHAIN = "confidence_chain"
@@ -74,6 +74,7 @@ def main():
     parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--calibration-per-task", type=int, default=5)
     parser.add_argument("--route", type=Path)
+    parser.add_argument("--mix-profile", type=Path, help="Frozen per-task chain probabilities for shape_mix")
     parser.add_argument("--policies", choices=(*NATIVE, *PACKED, *EAGER, CONFIDENCE_CHAIN), nargs="+",
                         default=["ar", "fixed4", "ar-shaped", "chain4", "chain6", "wide", "feedback"])
     parser.add_argument("--trace", action="store_true")
@@ -88,12 +89,18 @@ def main():
     if {"target", "pooled", "drafter"}.intersection(args.policies) and not route:
         parser.error("calibrated policies need a frozen profile")
     examples = select_examples(args)
+    mix = json.loads(args.mix_profile.read_text()) if args.mix_profile else {}
+    if "shape_mix" in args.policies and any(
+            row["task"] not in mix or not 0 <= mix[row["task"]] <= 1 for row in examples):
+        parser.error("shape_mix needs a valid frozen probability for each task")
     args.out.mkdir(parents=True, exist_ok=True)
     manifest = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}
     manifest["selected"] = [f"{row['task']}::{row['qid']}" for row in examples]
     if args.prompts_jsonl:
         manifest["prompts_sha256"] = hashlib.sha256(args.prompts_jsonl.read_bytes()).hexdigest()
     manifest["route_profile"] = route
+    if args.mix_profile:
+        manifest["mix_probabilities"] = mix
     manifest["provenance"] = provenance()
     manifest_path = args.out / "manifest.json"
     if manifest_path.exists() and json.loads(manifest_path.read_text()) != manifest:
@@ -108,7 +115,7 @@ def main():
     packed = TreeDecoder(decoder)
     token_lists = [tokenized(tokenizer, row["text"]) for row in examples]
 
-    def run(tokens, mode, cap, seed=0):
+    def run(tokens, mode, cap, task, seed=0):
         if mode == CONFIDENCE_CHAIN:
             return decoder.run(tokens, cap=cap, k=6, policy=Policy(CONFIDENCE_CHAIN, threshold=0.4))
         if mode in NATIVE:
@@ -130,11 +137,13 @@ def main():
             kwargs["actions"] = route["actions"] if mode == "target" else [route["pooled_actions"]] * 3
         elif mode == "drafter":
             kwargs = {"cutoffs": route["drafter"]["cutoffs"], "actions": route["drafter"]["actions"]}
+        elif mode == "shape_mix":
+            kwargs["mix_probability"] = mix[task]
         return packed.run_topology(tokens, cap=cap, mode="ar" if mode == "ar-shaped" else mode,
                                    temperature=args.temperature, seed=seed, **kwargs)
 
     for mode in args.policies:
-        run(token_lists[0], mode, min(14, args.cap))
+        run(token_lists[0], mode, min(14, args.cap), examples[0]["task"])
     rotations = list(range(len(args.policies))) * (len(examples) // len(args.policies) + 1)
     random.Random(905).shuffle(rotations)
     for rep in range(args.reps):
@@ -152,7 +161,7 @@ def main():
                 if key in known:
                     continue
                 started_ns = time_ns()
-                result = run(tokens, mode, args.cap, seed)
+                result = run(tokens, mode, args.cap, example["task"], seed)
                 output_tokens, steps = result.pop("tokens"), result.pop("steps")
                 row = {"qid": example["qid"], "task": example["task"], "rep": rep, "policy": mode,
                        "input_hash": digest(tokens), "input_n": len(tokens), "started_unix_ns": started_ns,
@@ -160,6 +169,7 @@ def main():
                        **result, "rounds": len(steps), "actions": Counter(step.get("action", mode) for step in steps),
                        "confirmed_from_second_branch": sum(step.get("branch_two", False) for step in steps),
                        "deliberate_skips": sum(step.get("deliberate_skip", False) for step in steps),
+                       "native_skips": sum(step.get("native_skip", False) for step in steps),
                        "drafted": sum(step["drafted"] for step in steps), "accepted": sum(step["accepted"] for step in steps),
                        "draft_ms": sum(step["draft_ms"] for step in steps),
                        "resume_rows": sum(step["catchup_rows"] for step in steps)}

@@ -1,6 +1,6 @@
 # Can a small draft model speed up a larger language model?
 
-DASE7506 project on speculative decoding during single-GPU inference. The final study asks when the target should call an external drafter and how it should spend six draft nodes. The target can skip a round, use a deep chain, or explore two branches in one verification pass. [Report PDF](paper/adaptive-main.pdf) · [Report source](paper/adaptive-main.tex) · [Original tree study](paper/adaptive-tree-protocol.md) · [Original measurements](results/adaptive-tree) · [Dataset-transfer protocol](paper/adaptive-tree-transfer-protocol.md) · [Dataset-transfer measurements](results/tree-transfer)
+DASE7506 project on speculative decoding during single-GPU inference. The final study asks when the target should call an external drafter and how it should spend six draft nodes. The target can skip a round, use a deep chain, or explore two branches in one verification pass. [Report PDF](paper/adaptive-main.pdf) · [Report source](paper/adaptive-main.tex) · [Original tree study](paper/adaptive-tree-protocol.md) · [Original measurements](results/adaptive-tree) · [Dataset-transfer protocol](paper/adaptive-tree-transfer-protocol.md) · [Dataset-transfer measurements](results/tree-transfer) · [Follow-up measurements](results/tree-followup)
 
 ## Reproduce the dataset-transfer experiment
 
@@ -36,6 +36,40 @@ cd paper && tectonic adaptive-main.tex
 ```
 
 The original confirmation manifests pin their historical source. To use the same source that generated the original runs, check out commit `842692e94285066c6fe4c777e338f6b703367f65`. The original observations also work with the current analysis scripts.
+
+## Reproduce the routing controls
+
+The [follow-up protocol](paper/adaptive-tree-followup-protocol.md) uses 120 new
+prompts and reuses the original four-task transfer observations solely for
+mixture calibration. Commit `588e5077060a87abc7fa288db1a108abbb9b9a47` records
+the source hashes of the prior transfer runs. Run the controls on the same GPU
+with the setup above. The study expects the earlier timings in
+`results/tree-transfer` and writes new timings under `runs/tree-followup`.
+
+```bash
+python src/prepare_tree_transfer.py --sources runs/transfer-sources \
+  --out runs/followup-cohorts --test-offset 50 --test-per-task 30
+for size in 8b 14b; do
+  bash src/run_tree_followup.sh "$size" runs/followup-cohorts
+done
+for size in 8b 14b; do
+  model=models/target
+  if [[ "$size" == 14b ]]; then model=models/target14; fi
+  result="runs/tree-followup/test-$size"
+  python src/profile_native_skip.py --target "$model" --prompts runs/followup-cohorts/test.jsonl \
+    --out "runs/tree-followup/native-$size.json"
+  python src/profile_feedback_assignment.py --target "$model" --prompts runs/followup-cohorts/test.jsonl \
+    --out "runs/tree-followup/feedback-assignment-$size.json"
+  python src/score_tree_transfer.py "$result/observations.jsonl" \
+    --prompts runs/followup-cohorts/test.jsonl --tokenizer "$model/tokenizer.json" \
+    --native fixed4 --out "$result/quality.json"
+  python src/run_draft_mix_control.py --target "$model" --prompts runs/followup-cohorts/test.jsonl \
+    --route "results/adaptive-tree/tree-profile-$size/route.json" \
+    --calibration "results/tree-transfer/test-$size/observations.jsonl" \
+    --out "runs/tree-followup/draft-mix-$size"
+done
+python src/analyze_matched_route.py results/adaptive-tree --out /tmp/dase7506-prefix-matched.json
+```
 
 The earlier RTX 4080 SUPER study measures when a small drafter repays its runtime cost. It includes fixed widths, target-side logit and hidden-state controls, a warmed CUDA Graph crossover, and the fixed-verifier-shape experiment. [Earlier setup and protocol](paper/adaptive-protocol.md) · [Earlier adaptive measurements](results/adaptive-4080)
 

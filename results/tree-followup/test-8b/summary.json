@@ -1,0 +1,690 @@
+{
+  "requests_per_policy": 240,
+  "rows": 1680,
+  "performance": {
+    "feedback_shape_vs_shape_mix": {
+      "all": {
+        "speedup": 1.0128586725639157,
+        "ci95": [
+          0.9983079852447408,
+          1.0277502635350837
+        ],
+        "pairs": 240,
+        "prompts": 120
+      },
+      "exact": {
+        "speedup": 1.010708792407671,
+        "ci95": [
+          0.9972949083285669,
+          1.0245047235472984
+        ],
+        "pairs": 236,
+        "prompts": 119
+      },
+      "joint": {
+        "speedup": 1.010708792407671,
+        "ci95": [
+          0.9972949083285669,
+          1.0245047235472984
+        ],
+        "pairs": 236,
+        "prompts": 119
+      },
+      "ttft": {
+        "speedup": 0.9973814860861242,
+        "ci95": [
+          0.9911451761268234,
+          1.0027890898668168
+        ],
+        "pairs": 240,
+        "prompts": 120
+      },
+      "exact_pairs": 236,
+      "task": {
+        "dialogsum": {
+          "speedup": 0.9969268745716752,
+          "ci95": [
+            0.9772565445141858,
+            1.0165754081776208
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "mbpp": {
+          "speedup": 0.9937004800886224,
+          "ci95": [
+            0.9671588234244184,
+            1.0224208338586127
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "squad": {
+          "speedup": 0.99868495502156,
+          "ci95": [
+            0.9697683617498807,
+            1.0283302383873876
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "svamp": {
+          "speedup": 1.0396182733039743,
+          "ci95": [
+            1.0122911827134966,
+            1.065553368682745
+          ],
+          "pairs": 60,
+          "prompts": 30
+        }
+      },
+      "prompt_outcomes": {
+        "slower": 58,
+        "faster": 62
+      }
+    },
+    "feedback_shape_vs_wide": {
+      "all": {
+        "speedup": 1.0072204882588447,
+        "ci95": [
+          0.9946473541420284,
+          1.0208147545866564
+        ],
+        "pairs": 240,
+        "prompts": 120
+      },
+      "exact": {
+        "speedup": 1.0076626365955461,
+        "ci95": [
+          0.9950316119995578,
+          1.0212378073596768
+        ],
+        "pairs": 238,
+        "prompts": 119
+      },
+      "joint": {
+        "speedup": 1.0076626365955461,
+        "ci95": [
+          0.9950316119995578,
+          1.0212378073596768
+        ],
+        "pairs": 238,
+        "prompts": 119
+      },
+      "ttft": {
+        "speedup": 0.9976118695316598,
+        "ci95": [
+          0.9915849901756435,
+          1.00283164370929
+        ],
+        "pairs": 240,
+        "prompts": 120
+      },
+      "exact_pairs": 238,
+      "task": {
+        "dialogsum": {
+          "speedup": 0.9517167487745677,
+          "ci95": [
+            0.9404470161238668,
+            0.9624541038078026
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "mbpp": {
+          "speedup": 1.0453034822452902,
+          "ci95": [
+            1.0150859160216412,
+            1.0800421689303934
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "squad": {
+          "speedup": 1.0443506233386866,
+          "ci95": [
+            1.0215629237475308,
+            1.0663346828994067
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "svamp": {
+          "speedup": 1.0227609999647636,
+          "ci95": [
+            0.9979018597385861,
+            1.050692165018643
+          ],
+          "pairs": 60,
+          "prompts": 30
+        }
+      },
+      "prompt_outcomes": {
+        "faster": 67,
+        "slower": 53
+      }
+    },
+    "feedback_shape_vs_fixed4": {
+      "all": {
+        "speedup": 1.034058029508527,
+        "ci95": [
+          1.0115597099172724,
+          1.0547829331000238
+        ],
+        "pairs": 240,
+        "prompts": 120
+      },
+      "exact": {
+        "speedup": 1.0361873036731268,
+        "ci95": [
+          1.0195349915012104,
+          1.053419207316128
+        ],
+        "pairs": 232,
+        "prompts": 116
+      },
+      "joint": {
+        "speedup": 1.0361873036731268,
+        "ci95": [
+          1.0195349915012104,
+          1.053419207316128
+        ],
+        "pairs": 232,
+        "prompts": 116
+      },
+      "ttft": {
+        "speedup": 1.0619468637122618,
+        "ci95": [
+          1.0535672468080213,
+          1.0691100583878712
+        ],
+        "pairs": 240,
+        "prompts": 120
+      },
+      "exact_pairs": 232,
+      "task": {
+        "dialogsum": {
+          "speedup": 1.0798027550372398,
+          "ci95": [
+            1.0460249553985748,
+            1.1105037947829963
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "mbpp": {
+          "speedup": 0.9978527544519915,
+          "ci95": [
+            0.9815629285889745,
+            1.01442478541678
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "squad": {
+          "speedup": 1.0068276857700564,
+          "ci95": [
+            0.9571921653939008,
+            1.0564328408418127
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "svamp": {
+          "speedup": 1.0236530224457723,
+          "ci95": [
+            0.9749655486556359,
+            1.065052447360532
+          ],
+          "pairs": 60,
+          "prompts": 30
+        }
+      },
+      "prompt_outcomes": {
+        "faster": 79,
+        "slower": 41
+      }
+    },
+    "feedback_skip_native_vs_feedback": {
+      "all": {
+        "speedup": 0.9973942031985772,
+        "ci95": [
+          0.9862204187066468,
+          1.0071299777857354
+        ],
+        "pairs": 240,
+        "prompts": 120
+      },
+      "exact": {
+        "speedup": 1.0007820915109413,
+        "ci95": [
+          0.9984854358036962,
+          1.0032751438567302
+        ],
+        "pairs": 232,
+        "prompts": 116
+      },
+      "joint": {
+        "speedup": 1.0007820915109413,
+        "ci95": [
+          0.9984854358036962,
+          1.0032751438567302
+        ],
+        "pairs": 232,
+        "prompts": 116
+      },
+      "ttft": {
+        "speedup": 0.9979170440777282,
+        "ci95": [
+          0.9962229761396774,
+          0.9994834270825791
+        ],
+        "pairs": 240,
+        "prompts": 120
+      },
+      "exact_pairs": 232,
+      "task": {
+        "dialogsum": {
+          "speedup": 0.9994532678573536,
+          "ci95": [
+            0.9684516855826378,
+            1.0239087249141217
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "mbpp": {
+          "speedup": 0.9974601750907307,
+          "ci95": [
+            0.9934308522010639,
+            1.000768735680661
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "squad": {
+          "speedup": 1.000127577621932,
+          "ci95": [
+            0.9983836732589717,
+            1.0019011379182463
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "svamp": {
+          "speedup": 0.9952535912012783,
+          "ci95": [
+            0.9806544101793356,
+            1.0071877682330648
+          ],
+          "pairs": 60,
+          "prompts": 30
+        }
+      },
+      "prompt_outcomes": {
+        "slower": 58,
+        "faster": 62
+      }
+    },
+    "feedback_skip_native_vs_feedback_shape": {
+      "all": {
+        "speedup": 0.9920654204326701,
+        "ci95": [
+          0.978756743010609,
+          1.004135847862457
+        ],
+        "pairs": 240,
+        "prompts": 120
+      },
+      "exact": {
+        "speedup": 0.9972818264702876,
+        "ci95": [
+          0.9920029744387974,
+          1.0029941565450842
+        ],
+        "pairs": 232,
+        "prompts": 116
+      },
+      "joint": {
+        "speedup": 0.9972818264702876,
+        "ci95": [
+          0.9920029744387974,
+          1.0029941565450842
+        ],
+        "pairs": 232,
+        "prompts": 116
+      },
+      "ttft": {
+        "speedup": 1.0019139606976415,
+        "ci95": [
+          0.9966744275648761,
+          1.0079447256067677
+        ],
+        "pairs": 240,
+        "prompts": 120
+      },
+      "exact_pairs": 232,
+      "task": {
+        "dialogsum": {
+          "speedup": 0.9830377541511902,
+          "ci95": [
+            0.9518267004081754,
+            1.010815740261025
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "mbpp": {
+          "speedup": 1.0059462752551998,
+          "ci95": [
+            0.9995100094321562,
+            1.014430591111486
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "squad": {
+          "speedup": 0.9967046225987825,
+          "ci95": [
+            0.9834145935304046,
+            1.0064391073654344
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "svamp": {
+          "speedup": 0.9903172535671461,
+          "ci95": [
+            0.9686365790971707,
+            1.0088369259772307
+          ],
+          "pairs": 60,
+          "prompts": 30
+        }
+      },
+      "prompt_outcomes": {
+        "slower": 60,
+        "faster": 60
+      }
+    },
+    "feedback_skip_native_vs_ar": {
+      "all": {
+        "speedup": 1.141355524749067,
+        "ci95": [
+          1.10744023804239,
+          1.1745180729790146
+        ],
+        "pairs": 240,
+        "prompts": 120
+      },
+      "exact": {
+        "speedup": 1.1482999272912169,
+        "ci95": [
+          1.1187633550149318,
+          1.1771921861385322
+        ],
+        "pairs": 212,
+        "prompts": 106
+      },
+      "joint": {
+        "speedup": 1.1482999272912169,
+        "ci95": [
+          1.1187633550149318,
+          1.1771921861385322
+        ],
+        "pairs": 212,
+        "prompts": 106
+      },
+      "ttft": {
+        "speedup": 0.582650508896677,
+        "ci95": [
+          0.5764327169831386,
+          0.588714410279592
+        ],
+        "pairs": 240,
+        "prompts": 120
+      },
+      "exact_pairs": 212,
+      "task": {
+        "dialogsum": {
+          "speedup": 0.9137031645806477,
+          "ci95": [
+            0.8788451379480647,
+            0.9528192612789866
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "mbpp": {
+          "speedup": 1.3192645118449224,
+          "ci95": [
+            1.2570817257431295,
+            1.3753249412574124
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "squad": {
+          "speedup": 1.057937388601178,
+          "ci95": [
+            0.9851526175366069,
+            1.125098101113767
+          ],
+          "pairs": 60,
+          "prompts": 30
+        },
+        "svamp": {
+          "speedup": 1.2322708677396874,
+          "ci95": [
+            1.1652896664004821,
+            1.3005984433783104
+          ],
+          "pairs": 60,
+          "prompts": 30
+        }
+      },
+      "prompt_outcomes": {
+        "faster": 84,
+        "slower": 36
+      }
+    }
+  },
+  "work": {
+    "ar": {
+      "wall_s": 273.65805884823203,
+      "output_tokens": 9660,
+      "tokens_per_second": 35.299526864499676,
+      "actions": {
+        "ar": 9660
+      },
+      "median_wall_s": 0.9783044420182705,
+      "p95_wall_s": 2.686911688093096,
+      "median_output_tokens_by_task": {
+        "mbpp": 29.5,
+        "dialogsum": 39.5,
+        "svamp": 61.0,
+        "squad": 5.5
+      },
+      "rounds": 9660,
+      "tokens_per_round": 1.0,
+      "drafted": 0,
+      "accepted": 0,
+      "median_first_round_s": 0.06235212553292513,
+      "deliberate_skips": 0,
+      "alternate_branch_rounds": 0
+    },
+    "fixed4": {
+      "wall_s": 245.9645509775728,
+      "output_tokens": 9628,
+      "tokens_per_second": 39.143852078415506,
+      "actions": {
+        "fixed4": 2990
+      },
+      "median_wall_s": 1.0347761623561382,
+      "p95_wall_s": 2.2080980486236514,
+      "median_output_tokens_by_task": {
+        "mbpp": 29.5,
+        "dialogsum": 37.0,
+        "svamp": 62.0,
+        "squad": 5.5
+      },
+      "rounds": 2990,
+      "tokens_per_round": 3.220066889632107,
+      "drafted": 11622,
+      "accepted": 6772,
+      "median_first_round_s": 0.12289235554635525,
+      "deliberate_skips": 0,
+      "alternate_branch_rounds": 0
+    },
+    "wide": {
+      "wall_s": 239.5808823686093,
+      "output_tokens": 9658,
+      "tokens_per_second": 40.312064570914295,
+      "actions": {
+        "wide": 3126,
+        "ar": 2
+      },
+      "median_wall_s": 0.964697883464396,
+      "p95_wall_s": 2.076317050680518,
+      "median_output_tokens_by_task": {
+        "mbpp": 29.5,
+        "dialogsum": 37.0,
+        "svamp": 63.5,
+        "squad": 5.5
+      },
+      "rounds": 3128,
+      "tokens_per_round": 3.087595907928389,
+      "drafted": 18756,
+      "accepted": 6658,
+      "median_first_round_s": 0.11721085291355848,
+      "deliberate_skips": 0,
+      "alternate_branch_rounds": 314
+    },
+    "feedback_shape": {
+      "wall_s": 237.8633925355971,
+      "output_tokens": 9658,
+      "tokens_per_second": 40.603137359838364,
+      "actions": {
+        "wide": 1646,
+        "chain6": 1130
+      },
+      "median_wall_s": 0.9714489318430424,
+      "p95_wall_s": 2.003714591637254,
+      "median_output_tokens_by_task": {
+        "mbpp": 29.5,
+        "dialogsum": 37.0,
+        "svamp": 63.5,
+        "squad": 5.5
+      },
+      "rounds": 2776,
+      "tokens_per_round": 3.479106628242075,
+      "drafted": 16144,
+      "accepted": 7018,
+      "median_first_round_s": 0.11679597292095423,
+      "deliberate_skips": 0,
+      "alternate_branch_rounds": 216,
+      "realized_chain_fraction": {
+        "dialogsum": 0.2074235807860262,
+        "mbpp": 0.663003663003663,
+        "squad": 0.5217391304347826,
+        "svamp": 0.539714867617108
+      },
+      "native_skips": 0
+    },
+    "shape_mix": {
+      "wall_s": 240.92200001515448,
+      "output_tokens": 9664,
+      "tokens_per_second": 40.11256755046079,
+      "actions": {
+        "wide": 1607,
+        "chain6": 1187
+      },
+      "median_wall_s": 0.9917481541633606,
+      "p95_wall_s": 2.095898771844804,
+      "median_output_tokens_by_task": {
+        "mbpp": 29.5,
+        "dialogsum": 37.0,
+        "svamp": 63.5,
+        "squad": 5.5
+      },
+      "rounds": 2794,
+      "tokens_per_round": 3.458840372226199,
+      "drafted": 16344,
+      "accepted": 7005,
+      "median_first_round_s": 0.11721641290932894,
+      "deliberate_skips": 0,
+      "alternate_branch_rounds": 179,
+      "realized_chain_fraction": {
+        "dialogsum": 0.2098901098901099,
+        "mbpp": 0.6507352941176471,
+        "squad": 0.6292134831460674,
+        "svamp": 0.579624134520277
+      },
+      "native_skips": 0
+    },
+    "feedback": {
+      "wall_s": 239.1410525776446,
+      "output_tokens": 9658,
+      "tokens_per_second": 40.38620678423346,
+      "actions": {
+        "wide": 1626,
+        "chain6": 1124,
+        "ar": 72
+      },
+      "median_wall_s": 0.9684379082173109,
+      "p95_wall_s": 2.058273951523006,
+      "median_output_tokens_by_task": {
+        "mbpp": 29.5,
+        "dialogsum": 37.0,
+        "svamp": 63.5,
+        "squad": 5.5
+      },
+      "rounds": 2822,
+      "tokens_per_round": 3.4223954642097802,
+      "drafted": 16018,
+      "accepted": 6968,
+      "median_first_round_s": 0.11620255652815104,
+      "deliberate_skips": 72,
+      "alternate_branch_rounds": 202,
+      "realized_chain_fraction": {
+        "dialogsum": 0.2085201793721973,
+        "mbpp": 0.663003663003663,
+        "squad": 0.5217391304347826,
+        "svamp": 0.5387755102040817
+      },
+      "native_skips": 0
+    },
+    "feedback_skip_native": {
+      "wall_s": 239.765833619982,
+      "output_tokens": 9672,
+      "tokens_per_second": 40.33935884013267,
+      "actions": {
+        "wide": 1638,
+        "chain6": 1124,
+        "ar": 70
+      },
+      "median_wall_s": 0.9622746780514717,
+      "p95_wall_s": 2.0203481120057405,
+      "median_output_tokens_by_task": {
+        "mbpp": 29.5,
+        "dialogsum": 39.5,
+        "svamp": 63.5,
+        "squad": 5.5
+      },
+      "rounds": 2832,
+      "tokens_per_round": 3.4152542372881354,
+      "drafted": 16104,
+      "accepted": 6970,
+      "median_first_round_s": 0.1169029651209712,
+      "deliberate_skips": 70,
+      "alternate_branch_rounds": 204,
+      "realized_chain_fraction": {
+        "dialogsum": 0.2080536912751678,
+        "mbpp": 0.663003663003663,
+        "squad": 0.5217391304347826,
+        "svamp": 0.5333333333333333
+      },
+      "native_skips": 70
+    }
+  }
+}

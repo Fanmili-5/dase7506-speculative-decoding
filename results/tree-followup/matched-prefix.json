@@ -1,0 +1,60 @@
+{
+  "8b": {
+    "tested_prefix_states": 264,
+    "eligible_prefix_states": 260,
+    "prompts": 24,
+    "comparisons": {
+      "target": {
+        "speedup": 1.0138842864995177,
+        "routed_ms_per_token": 23.06879213215243,
+        "mix_expected_ms_per_token": 23.389085851313055,
+        "strata": 33,
+        "strata_with_action_variation": 30,
+        "ci95": [
+          0.9923462578866349,
+          1.0311686016423132
+        ]
+      },
+      "drafter": {
+        "speedup": 1.0330466390036301,
+        "routed_ms_per_token": 22.86024736025916,
+        "mix_expected_ms_per_token": 23.61570170230733,
+        "strata": 33,
+        "strata_with_action_variation": 28,
+        "ci95": [
+          1.0047911938152714,
+          1.0526018280868612
+        ]
+      }
+    }
+  },
+  "14b": {
+    "tested_prefix_states": 258,
+    "eligible_prefix_states": 256,
+    "prompts": 24,
+    "comparisons": {
+      "target": {
+        "speedup": 1.006164189964906,
+        "routed_ms_per_token": 24.322922256207477,
+        "mix_expected_ms_per_token": 24.472853369496384,
+        "strata": 33,
+        "strata_with_action_variation": 22,
+        "ci95": [
+          0.9857231729954002,
+          1.0248253811571757
+        ]
+      },
+      "drafter": {
+        "speedup": 1.0461147857596298,
+        "routed_ms_per_token": 23.69796356603466,
+        "mix_expected_ms_per_token": 24.79079007882186,
+        "strata": 33,
+        "strata_with_action_variation": 26,
+        "ci95": [
+          1.019258113447403,
+          1.0619234737187484
+        ]
+      }
+    }
+  }
+}

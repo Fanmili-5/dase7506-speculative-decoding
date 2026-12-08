@@ -1,0 +1,299 @@
+{
+  "selected": [
+    "mbpp::80",
+    "mbpp::113",
+    "mbpp::428",
+    "mbpp::448",
+    "mbpp::431",
+    "mbpp::462",
+    "mbpp::125",
+    "mbpp::300",
+    "mbpp::253",
+    "mbpp::99",
+    "mbpp::130",
+    "mbpp::95",
+    "mbpp::91",
+    "mbpp::127",
+    "mbpp::478",
+    "mbpp::88",
+    "mbpp::435",
+    "mbpp::293",
+    "mbpp::64",
+    "mbpp::471",
+    "mbpp::432",
+    "mbpp::392",
+    "mbpp::256",
+    "mbpp::140",
+    "mbpp::77",
+    "mbpp::141",
+    "mbpp::116",
+    "mbpp::295",
+    "mbpp::284",
+    "mbpp::271",
+    "svamp::chal-4",
+    "svamp::chal-680",
+    "svamp::chal-234",
+    "svamp::chal-859",
+    "svamp::chal-106",
+    "svamp::chal-360",
+    "svamp::chal-455",
+    "svamp::chal-480",
+    "svamp::chal-509",
+    "svamp::chal-149",
+    "svamp::chal-449",
+    "svamp::chal-557",
+    "svamp::chal-572",
+    "svamp::chal-232",
+    "svamp::chal-649",
+    "svamp::chal-988",
+    "svamp::chal-481",
+    "svamp::chal-50",
+    "svamp::chal-229",
+    "svamp::chal-477",
+    "svamp::chal-517",
+    "svamp::chal-192",
+    "svamp::chal-335",
+    "svamp::chal-861",
+    "svamp::chal-734",
+    "svamp::chal-685",
+    "svamp::chal-926",
+    "svamp::chal-218",
+    "svamp::chal-299",
+    "svamp::chal-991",
+    "dialogsum::test_62",
+    "dialogsum::test_114",
+    "dialogsum::test_55",
+    "dialogsum::test_417",
+    "dialogsum::test_332",
+    "dialogsum::test_447",
+    "dialogsum::test_243",
+    "dialogsum::test_25",
+    "dialogsum::test_115",
+    "dialogsum::test_48",
+    "dialogsum::test_135",
+    "dialogsum::test_40",
+    "dialogsum::test_290",
+    "dialogsum::test_312",
+    "dialogsum::test_445",
+    "dialogsum::test_184",
+    "dialogsum::test_424",
+    "dialogsum::test_200",
+    "dialogsum::test_67",
+    "dialogsum::test_414",
+    "dialogsum::test_180",
+    "dialogsum::test_173",
+    "dialogsum::test_148",
+    "dialogsum::test_196",
+    "dialogsum::test_260",
+    "dialogsum::test_153",
+    "dialogsum::test_363",
+    "dialogsum::test_403",
+    "dialogsum::test_288",
+    "dialogsum::test_116",
+    "squad::571cc8815efbb31900334dee",
+    "squad::57269344f1498d1400e8e441",
+    "squad::57377c98c3c5551400e51efb",
+    "squad::5730b4282461fd1900a9cfc7",
+    "squad::572647d0708984140094c14c",
+    "squad::56e0c2bc231d4119001ac389",
+    "squad::57296fd71d0469140077943f",
+    "squad::572906e23f37b31900477f91",
+    "squad::56de0daecffd8e1900b4b595",
+    "squad::56e0bb9f7aa994140058e6cb",
+    "squad::572809ab4b864d19001642ae",
+    "squad::57282036ff5b5019007d9d9f",
+    "squad::57263ea0271a42140099d7c5",
+    "squad::572924b53f37b31900478067",
+    "squad::5730bb522461fd1900a9d013",
+    "squad::57340b1bd058e614000b6869",
+    "squad::5705e26d75f01819005e76d8",
+    "squad::573776eec3c5551400e51eea",
+    "squad::5726f4a0708984140094d6eb",
+    "squad::5726a3c6f1498d1400e8e5af",
+    "squad::5733f309d058e614000b664a",
+    "squad::56bec6ac3aeaaa14008c9401",
+    "squad::56e74d1f00c9c71400d76f70",
+    "squad::5726c19add62a815002e8f8a",
+    "squad::5725f00938643c19005aced8",
+    "squad::56f86966aef2371900626055",
+    "squad::5727ff083acd2414000df1ae",
+    "squad::5733a45d4776f41900660f27",
+    "squad::56e125b6e3433e1400422c6d",
+    "squad::5727f0b1ff5b5019007d98f3"
+  ],
+  "reps": 2,
+  "cap": 192,
+  "policies": [
+    "drafter",
+    "draft_mix"
+  ],
+  "route": {
+    "cutoffs": [
+      2.0416666666666665,
+      9.375
+    ],
+    "actions": [
+      [
+        "wide",
+        "wide",
+        "wide"
+      ],
+      [
+        "chain4",
+        "wide_late",
+        "wide"
+      ],
+      [
+        "chain6",
+        "chain6",
+        "wide"
+      ]
+    ],
+    "pooled_actions": [
+      "wide",
+      "wide_late",
+      "wide"
+    ],
+    "cells": [
+      [
+        {
+          "prefixes": 23,
+          "cost_ms_token": {
+            "chain4": 27.61018418917252,
+            "chain6": 31.404792943171092,
+            "wide": 21.742580629045694,
+            "wide_late": 26.734864081327732
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 23,
+          "cost_ms_token": {
+            "chain4": 30.479349633396573,
+            "chain6": 33.73815548430021,
+            "wide": 25.885110747226527,
+            "wide_late": 29.686969704926014
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 8,
+          "cost_ms_token": {
+            "chain4": 51.68778356164694,
+            "chain6": 55.492151994258165,
+            "wide": 41.10872792080045,
+            "wide_late": 46.201495453715324
+          },
+          "used_pooled": false
+        }
+      ],
+      [
+        {
+          "prefixes": 22,
+          "cost_ms_token": {
+            "chain4": 21.01267147325463,
+            "chain6": 22.491092926689557,
+            "wide": 21.249935619861763,
+            "wide_late": 21.06603898721028
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 22,
+          "cost_ms_token": {
+            "chain4": 24.82260467315262,
+            "chain6": 25.705693668307184,
+            "wide": 25.543520336641986,
+            "wide_late": 24.733384953269475
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 7,
+          "cost_ms_token": {
+            "chain4": 48.69855168674673,
+            "chain6": 52.91858484270051,
+            "wide": 30.585067255831348,
+            "wide_late": 46.21649455899993
+          },
+          "used_pooled": true
+        }
+      ],
+      [
+        {
+          "prefixes": 28,
+          "cost_ms_token": {
+            "chain4": 16.38357877349994,
+            "chain6": 16.001395241593023,
+            "wide": 17.3781253573186,
+            "wide_late": 16.01378248542323
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 28,
+          "cost_ms_token": {
+            "chain4": 19.364073960565207,
+            "chain6": 18.23706120948296,
+            "wide": 20.87468928921054,
+            "wide_late": 18.70101705697694
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 0,
+          "cost_ms_token": {
+            "chain4": 48.69855168674673,
+            "chain6": 52.91858484270051,
+            "wide": 30.585067255831348,
+            "wide_late": 46.21649455899993
+          },
+          "used_pooled": true
+        }
+      ]
+    ]
+  },
+  "mixture_weights": {
+    "dialogsum": {
+      "chain4": 536,
+      "chain6": 88,
+      "wide": 734
+    },
+    "mbpp": {
+      "chain4": 470,
+      "chain6": 338,
+      "wide": 190
+    },
+    "squad": {
+      "chain4": 88,
+      "chain6": 68,
+      "wide": 36
+    },
+    "svamp": {
+      "chain4": 622,
+      "chain6": 444,
+      "wide": 398
+    }
+  },
+  "prompts_sha256": "ecef5e35f9e9d0bdb95d4c74c13685b34b084ecf61f0c6207281595d9e2491bb",
+  "calibration_sha256": "cadeadd7e21e6bbd563c2f3821fb906080b5e31be7eda1fd1d199f1c9cdf470b",
+  "target": "models/target",
+  "draft": "models/draft",
+  "draft_graph": 4096,
+  "provenance": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "transformers": "4.57.1",
+    "source_sha256": {
+      "adaptive_tree.py": "7aec14fa3a563a29f5b04246dd99c791bb1f5ff220fc9304530b221fc062a8e5",
+      "adaptive_tree_study.py": "226aa5940a59a8591d33490428ed460550460244ececf4f9aef80a578ea62900",
+      "adaptive_tree_profile.py": "83ee0e753244a6b43dceebfb5427a71b842b733720577e1d8b897bee2516d29b",
+      "adaptive_decode.py": "fbbabfc201f85a323bf6f54e1b8f998342c632f2f18e65cd0b2251ebbfafaa98",
+      "adaptive_graph_draft.py": "621ed9a620e4e5b0c6906710fe315f3d6180b6f46b5f2a2f78482ce146834fb5",
+      "adaptive_study.py": "451c1b7f2974f8fc9d4f3318642981ea642cf6607a7ec0f0dda6f0b3365822b9",
+      "benchmark.py": "09d2503f8242416f35a06898591c43796f20c91087e0c388c5e7d97cb7b37cd3",
+      "extension.py": "e9f83235e1670716528c5df1215b1cf72f0dd9b124f18145e26a67365c23141e",
+      "run_draft_mix_control.py": "e03ed68a1e53ceb0a21da5418952f465c3c31f8a1c6b9800013d0690b242d9b6"
+    }
+  }
+}
