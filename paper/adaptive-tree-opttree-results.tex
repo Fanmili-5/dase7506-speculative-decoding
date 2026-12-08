@@ -1,19 +1,24 @@
 \subsection{Comparison with OPT-Tree}
-Calibration selects 24 nodes at 8B and 60 nodes at 14B. On the same 120 follow-up prompts, DraftGap is 11.5\% and 7.6\% faster than these settings. With a seven-row verifier for both methods, the gains are 21.8\% and 17.4\% (Table~\ref{tab:opttree}). The 14B DialogSum interval spans parity against tuned OPT-Tree, while the other tuned per-task intervals favor DraftGap.
+Calibration selects 24 nodes at 8B and 60 nodes at 14B. On the same 120 follow-up prompts, DraftGap is 11.5\% and 7.6\% faster than these settings. The main results show throughput gains of 4.03 and 2.45 tokens/s, respectively, and shorter first rounds at both sizes (Table~\ref{tab:main-results}). With a seven-row verifier for both methods, the gains are 21.8\% and 17.4\% (Table~\ref{tab:paired-sensitivity}). The 14B DialogSum interval spans parity against tuned OPT-Tree, while the other tuned per-task intervals favor DraftGap.
 
-\begin{table}[t]
+\begin{table}[!t]
 \centering
-\caption{DraftGap speed over OPT-Tree on shared Qwen3 infrastructure. Each target has 240 pairs from 120 prompts. Brackets give pointwise 95\% intervals.}
-\label{tab:opttree}
+\caption{Sensitivity to token matching and verifier width on the 120-prompt follow-up. Ratios compare DraftGap with each reference. Brackets give 95\% prompt-bootstrap intervals.}
+\label{tab:paired-sensitivity}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lcc@{}}
 \toprule
-OPT-Tree reference & Qwen3-8B & Qwen3-14B \\
+Reference & 8B & 14B \\
 \midrule
-Calibrated nodes & $1.115\;[1.089,1.142]$ & $1.076\;[1.054,1.100]$ \\
-Identical outputs & $1.117\;[1.096,1.139]$ & $1.078\;[1.057,1.100]$ \\
-Six nodes & $1.218\;[1.194,1.239]$ & $1.174\;[1.154,1.193]$ \\
+\multicolumn{3}{@{}l}{\textit{Token-identical pairs}} \\
+Scored random & $1.046\;[1.034,1.058]$ & $1.051\;[1.039,1.062]$ \\
+Scored cache-only & $1.046\;[1.034,1.057]$ & $1.087\;[1.072,1.103]$ \\
+Tuned OPT-Tree & $1.117\;[1.096,1.139]$ & $1.078\;[1.057,1.100]$ \\
+SVIP & $0.986\;[0.965,1.006]$ & $1.008\;[0.988,1.027]$ \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Shared seven-row verifier, all pairs}} \\
+OPT-Tree, six nodes & $1.218\;[1.194,1.239]$ & $1.174\;[1.154,1.193]$ \\
 \bottomrule
 \end{tabular}
 \end{table}

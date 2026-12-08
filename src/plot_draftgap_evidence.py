@@ -1,6 +1,7 @@
 """Replot DraftGap calibration, controls, and baseline costs from archived runs."""
 
 import argparse
+from collections import defaultdict
 import json
 from pathlib import Path
 from statistics import mean, median
@@ -12,7 +13,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-from adaptive_tree_summary import read_rows
+from adaptive_tree_summary import bootstrap, read_rows
 from analyze_matched_route import analyze
 from plot_draftgap_overview import AMBER, BLUE, GRID, INK, MUTED, PURPLE, TEAL, paper_font
 
@@ -132,20 +133,49 @@ def baseline(results, size, family, choice):
     return summary["all"], (count, draft, wall - draft, wall)
 
 
-def absolute_reference_rows(results):
-    rows = {}
+def transfer_runs(results):
+    runs = {}
     for size, _, _, _ in MODELS:
-        run = results / "tree-followup" / f"draft-mix-{size}"
-        runs = [("Scored random", run, "draft_mix")]
+        directory = results / "tree-transfer"
+        _, cells = read_rows(directory / f"test-{size}" / "observations.jsonl")
+        native = (directory / f"native-width-{size}.txt").read_text().strip()
+        if len(cells) != 400:
+            raise ValueError(f"expected 400 paired transfer timings at {size}")
+        runs[size] = (cells, native)
+    return runs
+
+
+def followup_comparisons(results):
+    comparisons = {}
+    for size, _, _, _ in MODELS:
+        directory = results / "tree-followup"
+        sources = []
+        for label, prefix, name in (("Scored random", "draft-mix", "draft_mix"),
+                                    ("Scored cache-only", "cache-control", "cache_only")):
+            run = directory / f"{prefix}-{size}"
+            sources.append((label, run, name, load(run / "summary.json")["comparison"]["all"]))
         for label, family, choice in FAMILIES:
-            run, name, _ = baseline_summary(results, size, family, choice)
-            runs.append((label, run, name))
-        for label, run, name in runs:
+            run, name, summary = baseline_summary(results, size, family, choice)
+            sources.append((label, run, name, summary["all"]))
+        for label, run, name, speed in sources:
             _, cells = read_rows(run / "observations.jsonl")
-            if len(cells) != 240:
-                raise ValueError(f"expected 240 paired timings in {run}")
-            rows[size, label] = tuple(absolute_metrics(cells, method) for method in (name, "drafter"))
-    return rows
+            if len(cells) != 240 or speed["pairs"] != 240:
+                raise ValueError(f"expected 240 paired follow-up timings in {run}")
+            comparisons[size, label] = (absolute_metrics(cells, name),
+                                        absolute_metrics(cells, "drafter"), speed)
+    return comparisons
+
+
+def transfer_comparisons(runs):
+    comparisons = {}
+    for size, (cells, native) in runs.items():
+        policies = (("Target only", "ar"), ("Tuned native chain", native),
+                    ("Static early fork", "wide"), ("Native confidence stopping", "confidence_chain"))
+        draftgap = absolute_metrics(cells, "drafter")
+        for label, name in policies:
+            speed = bootstrap(cells, name, "drafter", "wall_s", 4000)
+            comparisons[size, label] = (absolute_metrics(cells, name), draftgap, speed)
+    return comparisons
 
 
 def absolute_metrics(cells, method):
@@ -155,15 +185,73 @@ def absolute_metrics(cells, method):
             1000 * median(row["ttft_s"] for row in rows))
 
 
-def write_absolute_rows(rows, output):
-    lines = ["% Regenerate with python src/plot_draftgap_evidence.py --out-dir paper."]
-    for (size, label), (reference, draftgap) in rows.items():
-        if size == "14b" and label == "Scored random":
-            lines.append(r"\midrule")
-        values = [f"{value:.{places}f}" for places, pair in zip((2, 3, 1), zip(reference, draftgap))
-                  for value in pair]
-        lines.append(" & ".join([size.upper(), label, *values]) + r" \\")
-    output.write_text("\n".join([*lines, r"\bottomrule"]) + "\n")
+def write_main_rows(followup, transfer, output):
+    lines = [
+        "% Regenerate with python src/plot_draftgap_evidence.py --out-dir paper.",
+        r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}",
+        r"\toprule",
+        r"Target & Reference policy & Throughput (tokens/s) & Mean request (s) & "
+        r"Median first round (ms) & Wall speed [95\% CI] \\",
+        r"\midrule",
+    ]
+    cohorts = (("Follow-up (120 prompts, 240 pairs per target)", followup),
+               ("Transfer (200 prompts, 400 pairs per target)", transfer))
+    for caption, rows in cohorts:
+        lines.append(rf"\multicolumn{{6}}{{@{{}}l}}{{\textit{{{caption}}}}} \\")
+        for (size, label), (reference, draftgap, speed) in rows.items():
+            if size == "14b" and label in {"Scored random", "Target only"}:
+                lines.append(r"\addlinespace[2pt]")
+            absolute = []
+            for places, (before, after) in zip((2, 3, 1), zip(reference, draftgap)):
+                absolute.append(rf"\({before:.{places}f}\,\to\,{after:.{places}f}\)")
+            value = speed["speedup"]
+            low, high = speed["ci95"]
+            interval = rf"\({value:.3f}\;[{low:.3f},\,{high:.3f}]\)"
+            lines.append(" & ".join([size.upper(), label, *absolute, interval]) + r" \\")
+        lines.append(r"\midrule")
+    lines[-1] = r"\bottomrule"
+    output.write_text("\n".join([*lines, r"\end{tabular*}"]) + "\n")
+
+
+def draw_transfer_latency(runs, out):
+    fig = plt.figure(figsize=(3.44, 1.64))
+    axes = [fig.add_axes([x, 0.245, 0.34, 0.54]) for x in (0.17, 0.61)]
+    handles = [Line2D([], [], color=color, marker=marker, markersize=3, lw=1.35, label=label)
+               for _, label, color, marker in MODELS]
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.55, 0.98),
+               ncol=2, frameon=False, borderaxespad=0, fontsize=8, handlelength=1.7)
+    first_limits, request_limits = (-4, 73), (-4.65, 0.48)
+    fields = ("ttft_s", "wall_s")
+    scales = (1000, 1)
+    for size, _, color, marker in MODELS:
+        cells, _ = runs[size]
+        per_prompt = defaultdict(list)
+        for cell in cells:
+            row = cell["drafter"]
+            per_prompt[row["task"], row["qid"]].append(
+                tuple((row[field] - cell["ar"][field]) * scale for field, scale in zip(fields, scales))
+            )
+        if len(per_prompt) != 200 or any(len(pairs) != 2 for pairs in per_prompt.values()):
+            raise ValueError(f"unexpected transfer prompt matrix at {size}")
+        average_deltas = [tuple(map(mean, zip(*pairs))) for pairs in per_prompt.values()]
+        for axis, limits, samples in zip(axes, (first_limits, request_limits), zip(*average_deltas)):
+            ordered = sorted(samples)
+            axis.step([limits[0], *ordered, limits[1]], [0, *range(1, 201), 200], where="post",
+                      color=color, lw=1.3)
+            faster = sum(value < 0 for value in ordered)
+            axis.plot(0, faster, marker=marker, color=color, markersize=3.1, zorder=3)
+    for axis, limits, ticks, label in (
+        (axes[0], first_limits, [0, 30, 60], "First-round change (ms)"),
+        (axes[1], request_limits, [-4, -2, 0], "Request change (s)"),
+    ):
+        axis.axvline(0, color=MUTED, ls=(0, (3, 2)), lw=0.8)
+        axis.set(xlim=limits, xticks=ticks, ylim=(-4, 204), yticks=(0, 100, 200), xlabel=label)
+        axis.grid(axis="y", color=GRID, linewidth=0.55)
+        axis.tick_params(length=2, pad=2)
+        axis.xaxis.labelpad = 2
+    axes[0].set_ylabel("Prompts at or below")
+    axes[1].tick_params(labelleft=False)
+    finish(fig, out)
 
 
 def draw_comparisons(results, absolute, out):
@@ -187,7 +275,7 @@ def draw_comparisons(results, absolute, out):
     labels = ("Scored random", "OPT-Tree", "SVIP")
     for y, label in zip((2, 1, 0), labels):
         for offset, (size, _, color, marker) in zip((0.14, -0.14), MODELS):
-            reference, draftgap = absolute[size, label]
+            reference, draftgap, _ = absolute[size, label]
             ax_speed.plot((reference[0], draftgap[0]), (y + offset,) * 2, color=color, lw=1.1)
             ax_speed.plot(reference[0], y + offset, marker=marker, markersize=4,
                           markerfacecolor="white", markeredgecolor=color)
@@ -282,9 +370,11 @@ def main():
     apply_style()
     draw_signal(args.results, args.out_dir / "draftgap-signal.pdf")
     draw_action_share(args.results, args.out_dir / "draftgap-action-share.pdf")
-    absolute = absolute_reference_rows(args.results)
-    draw_comparisons(args.results, absolute, args.out_dir / "draftgap-comparisons.pdf")
-    write_absolute_rows(absolute, args.out_dir / "draftgap-absolute-rows.tex")
+    transfer = transfer_runs(args.results)
+    followup = followup_comparisons(args.results)
+    write_main_rows(followup, transfer_comparisons(transfer), args.out_dir / "draftgap-main-rows.tex")
+    draw_comparisons(args.results, followup, args.out_dir / "draftgap-comparisons.pdf")
+    draw_transfer_latency(transfer, args.out_dir / "draftgap-transfer-latency.pdf")
     draw_tasks(args.results, args.out_dir / "draftgap-task-comparisons.pdf")
 
 

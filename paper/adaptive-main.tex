@@ -63,7 +63,15 @@ where $W_r$ is request wall time. We compute 95\% intervals by resampling whole 
 \InputIfFileExists{adaptive-tree-opttree-design.tex}{}{}
 
 \section{Results}
-We first establish the cost of the execution paths and transfer the selector to four new datasets. Fig.~\ref{fig:draftgap-signal} links the first draft score to the calibration costs and the held-out controls. We also compare published methods and test other generation settings.
+Table~\ref{tab:main-results} summarizes absolute throughput, request latency, and paired wall speed against the main references. We first measure execution costs, then test the selector on four held-out datasets. Fig.~\ref{fig:draftgap-signal} links its calibration signal to the held-out controls.
+\begin{table*}[!t]
+\centering
+\caption{Main results for DraftGap. Absolute metrics read reference \(\to\) DraftGap. Throughput divides total generated tokens by total request time. The first-round median includes prefill. Wall speed reports the reference-to-DraftGap request time ratio with a pointwise 95\% prompt-bootstrap interval. Follow-up comparisons were interleaved separately.}
+\label{tab:main-results}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{draftgap-main-rows.tex}
+\end{table*}
 \subsection{Execution costs that motivate shape selection}
 In the timing screen, a seven-row tree verification takes a median of 33.45\,ms at 8B and 50.00\,ms at 14B across conditions. Five-row linear verification takes 33.84 and 50.15\,ms, respectively. A two-row draft forward advances both branches at about 8\% greater cost than a single-row graph. The drafting runtime also matters. The eager four-token chain runs at $0.839\times$ target-only speed at 8B and $1.166\times$ at 14B. Capturing the draft forwards lifts the 8B ratio to $1.276\times$. A warmed crossover gives $1.497\times$ for CUDA Graph over eager drafting on 36 equal-output pairs. We therefore use tuned CUDA Graph chains as the reference for comparisons to fixed-length drafting. Appendix~\ref{app:original} reports original confirmation and implementation checks.
 
@@ -74,6 +82,12 @@ In the timing screen, a seven-row tree verification takes a median of 33.45\,ms 
 \label{fig:draftgap-signal}
 \end{figure*}
 \InputIfFileExists{adaptive-tree-transfer-results.tex}{}{}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{draftgap-transfer-latency.pdf}
+\caption{Latency changes relative to target-only decoding on the 200 transfer prompts per target. Each prompt contributes the mean difference (DraftGap minus target only) across two paired repetitions. The curves count prompts at or below each latency change. The markers at zero show how many prompts had lower latency. All prompts pay a first-round penalty, while total request time falls on 151 prompts at 8B and 190 at 14B.}
+\label{fig:draftgap-transfer-latency}
+\end{figure}
 \InputIfFileExists{adaptive-tree-sampling-results.tex}{}{}
 \InputIfFileExists{adaptive-tree-followup-results.tex}{}{}
 \begin{figure}[!t]
@@ -83,21 +97,6 @@ In the timing screen, a seven-row tree verification takes a median of 33.45\,ms 
 \label{fig:draftgap-action-share}
 \end{figure}
 \InputIfFileExists{adaptive-tree-opttree-results.tex}{}{}
-\begin{table*}[!t]
-\centering
-\caption{Absolute throughput and latency on 120 held-out prompts per target. Each row uses 240 paired requests from its own interleaved run. Output throughput divides the total generated tokens by total request wall time. First-round latency measures completion of the first decoding round, including prefill.}
-\label{tab:absolute-performance}
-\small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}llrrrrrr@{}}
-\toprule
-& & \multicolumn{2}{c}{Output throughput (tokens/s)} & \multicolumn{2}{c}{Mean request (s)} & \multicolumn{2}{c}{Median first round (ms)} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
-Target & Reference policy & Ref. & DraftGap & Ref. & DraftGap & Ref. & DraftGap \\
-\midrule
-\input{draftgap-absolute-rows.tex}
-\end{tabular}
-\end{table*}
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{draftgap-comparisons.pdf}
@@ -111,9 +110,6 @@ Target & Reference policy & Ref. & DraftGap & Ref. & DraftGap & Ref. & DraftGap 
 \caption{Per-task request speed of DraftGap relative to (a) the OPT-Tree adaptation and (b) the SVIP reimplementation. Both panels use the same axis and 30 held-out prompts per task, with two timing repeats per prompt. Whiskers show pointwise 95\% prompt-bootstrap intervals. Positive values favor DraftGap.}
 \label{fig:draftgap-task-comparisons}
 \end{figure*}
-\subsection{Absolute throughput and latency}
-Table~\ref{tab:absolute-performance} reports output throughput and request latency alongside the wall-speed ratios. Compared with tuned OPT-Tree, DraftGap raises throughput from 37.01 to 41.04 tokens/s at 8B and from 31.57 to 34.02 at 14B. The mean requests take 0.980 and 1.254\,s, down from 1.094 and 1.349\,s. Against SVIP, mean latency is 0.981 versus 0.972\,s at 8B and 1.255 versus 1.261\,s at 14B. Both wall-speed intervals span one. Startup costs can differ even when request times are close. At 8B the median first round takes 124.6\,ms with DraftGap and 201.9\,ms with OPT-Tree. In the SVIP run it takes 119.1\,ms with DraftGap and 107.8\,ms with SVIP. Throughput also reflects the number of tokens generated.
-
 \InputIfFileExists{adaptive-tree-robustness-results.tex}{}{}
 
 \section{Discussion}
@@ -126,9 +122,9 @@ In Fig.~\ref{fig:draftgap-cost}(b), we subtract the reference from DraftGap on e
 Relative to tuned OPT-Tree, DraftGap spends less time drafting while making more target calls. Relative to SVIP, it makes fewer calls while spending more time drafting. Their costs can differ with verification width. The IFEval comparison likewise shows that fewer verifier calls can coexist with higher wall time.
 
 \subsection{Relation to prior work}
-BanditSpec adapts settings from observed feedback, while CurveK models throughput over widths \cite{bandit,curvek}. TurboSpec adjusts proposal and verification lengths at the batch level and can disable speculation when serving load makes it costly \cite{turbo}. OPT-Tree scores candidate trees by expected acceptance length. SVIP checks draft entropy after each proposed token to decide when to stop extending a chain \cite{opttree,svip}. TALON uses draft confidence during successive expansion steps to reallocate a fixed node budget. AdaptiveSpec combines draft confidence and acceptance history to vary tree budgets and includes a strict-match dynamic-only setting \cite{talon,adaptivespec}. Our decision uses one first-step margin and a runtime calibration table to choose among fixed shapes sharing the same verifier width.
+BanditSpec adapts settings from feedback, CurveK models throughput over widths, and TurboSpec adapts speculation to batch load \cite{bandit,curvek,turbo}. OPT-Tree scores trees by expected acceptance length. SVIP uses per-token draft entropy to stop a chain, while TALON uses confidence throughout tree expansion to reallocate nodes \cite{opttree,svip,talon}. AdaptiveSpec combines confidence and acceptance history to vary tree budgets, with a strict-match variant \cite{adaptivespec}. DraftGap uses one first-step margin and a calibrated table to select a fixed shape.
 
-Raptor uses acceptance length, frontier gap and deep waste from the last verification to adjust tree depth, width and budget in vision-language decoding \cite{raptor}. SpecRouter routes over target-only execution and several drafting mechanisms with learned estimates of each action's payoff and cost \cite{specrouter}. We hold the external drafter fixed for both shape selection and the separate skip test. A native single-row intervention isolates the per-round verification cost of skipping. Woo and Kim verify packed trees and repair KV within a static NPU graph \cite{woo}. Our graph-versus-eager crossover is an execution control consistent with Kim et al.\ \cite{runtime}.
+Raptor uses signals from the previous verification to adjust tree shape and budget in vision-language decoding \cite{raptor}. SpecRouter uses learned payoff and cost estimates to choose drafting mechanisms or target-only execution \cite{specrouter}. Our shape selector holds the drafter fixed. In the separate skip test, a native single-row step isolates the cost of target-only verification. Woo and Kim pack trees and repair caches within a static NPU graph \cite{woo}. We control the draft runtime through the graph-versus-eager crossover \cite{runtime}.
 
 \subsection{Limitations}
 We test serial requests on one GPU and one model family, with 30 prompts per task for the published baselines. OPT-Tree runs in a Qwen3 adapter. We evaluate SVIP on our short-output workload. Mask and query shapes can change BF16 outputs \cite{vega}. The original 8B native and padded target-only variants agree on 82 of 120 pairs, and the padded variant runs at $0.866\times$ native wall speed. Exact agreement can select particular prompts. IFEval changes both task and cap and may truncate answers. First-round latency includes prefill and ends when the first decoding round completes. Streaming time-to-first-token and continuous batching require separate measurements.
