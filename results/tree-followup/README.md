@@ -16,7 +16,9 @@ in each follow-up test summary.
   whether the preceding round accepted its entire draft. The unit ratio is
   a consequence of duplicating the original assignment.
 - `matched-prefix.json` uses the existing archived prefix interventions and
-  the frozen target-gap and draft-gap assignments.
+  the frozen target-gap and draft-gap assignments. It also compares draft-gap
+  with the cache-only action pooled over confidence in each calibration lag
+  bucket. This comparison measures one-round throughput at fixed prefixes.
 - `draft-mix-*` compares live draft confidence to a task-specific random
   mixture with the same confidence-computation overhead.
 

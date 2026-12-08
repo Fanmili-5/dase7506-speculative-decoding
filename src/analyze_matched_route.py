@@ -1,4 +1,4 @@
-"""Compare frozen confidence routing with an exactly count-matched permutation."""
+"""Compare frozen confidence routing with count-matched and cache-only controls."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -72,20 +72,48 @@ def speedup(sample):
                                               for cells in strata.values())}
 
 
+def compare_cache_only(sample, pooled_actions):
+    routed_time = routed_tokens = pooled_time = pooled_tokens = 0
+    changed_states = 0
+    for prompt in sample:
+        for (_, lag, _), work, action in prompt:
+            pooled_action = pooled_actions[lag]
+            elapsed, tokens = work[action]
+            routed_time += elapsed
+            routed_tokens += tokens
+            elapsed, tokens = work[pooled_action]
+            pooled_time += elapsed
+            pooled_tokens += tokens
+            changed_states += action != pooled_action
+    routed_cost = routed_time / routed_tokens
+    pooled_cost = pooled_time / pooled_tokens
+    return {"speedup": pooled_cost / routed_cost,
+            "routed_ms_per_token": routed_cost, "pooled_ms_per_token": pooled_cost,
+            "states_with_different_actions": changed_states}
+
+
+def bootstrap(task_groups, measure, draws):
+    population = [prompt for task in task_groups.values() for prompt in task]
+    result = measure(population)
+    randomizer = random.Random(234)
+    estimates = sorted(measure([prompt for task in task_groups.values()
+                                for prompt in randomizer.choices(task, k=len(task))])["speedup"]
+                       for _ in range(draws))
+    result["ci95"] = [estimates[int((draws - 1) * q)] for q in (0.025, 0.975)]
+    return result
+
+
 def analyze(directory, draws):
     prompts, total = prefix_blocks(directory / "observations.jsonl")
     route = json.loads((directory / "manifest.json").read_text())["frozen_route"]
     results = {}
     for signal in ("target", "drafter"):
-        task_groups = assignments(prompts, route["drafter"] if signal == "drafter" else route, signal)
-        population = [prompt for task in task_groups.values() for prompt in task]
-        result = speedup(population)
-        randomizer = random.Random(234)
-        estimates = sorted(speedup([prompt for task in task_groups.values()
-                                    for prompt in randomizer.choices(task, k=len(task))])["speedup"]
-                           for _ in range(draws))
-        result["ci95"] = [estimates[int((draws - 1) * q)] for q in (0.025, 0.975)]
-        results[signal] = result
+        table = route["drafter"] if signal == "drafter" else route
+        task_groups = assignments(prompts, table, signal)
+        results[signal] = bootstrap(task_groups, speedup, draws)
+        if signal == "drafter":
+            results["drafter_vs_cache_only"] = bootstrap(
+                task_groups, lambda sample: compare_cache_only(sample, table["pooled_actions"]), draws)
     return {"tested_prefix_states": total, "eligible_prefix_states": sum(map(len, prompts.values())),
             "prompts": len(prompts), "comparisons": results}
 

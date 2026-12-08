@@ -25,6 +25,16 @@
           1.0047911938152714,
           1.0526018280868612
         ]
+      },
+      "drafter_vs_cache_only": {
+        "speedup": 1.0790137962477966,
+        "routed_ms_per_token": 22.86024736025916,
+        "pooled_ms_per_token": 24.666522287356905,
+        "states_with_different_actions": 167,
+        "ci95": [
+          1.036005426335081,
+          1.12237791947719
+        ]
       }
     }
   },
@@ -53,6 +63,16 @@
         "ci95": [
           1.019258113447403,
           1.0619234737187484
+        ]
+      },
+      "drafter_vs_cache_only": {
+        "speedup": 1.0609146378531562,
+        "routed_ms_per_token": 23.69796356603466,
+        "pooled_ms_per_token": 25.14151643451695,
+        "states_with_different_actions": 60,
+        "ci95": [
+          1.0219154521174267,
+          1.1027063883663601
         ]
       }
     }
