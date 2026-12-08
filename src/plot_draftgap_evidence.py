@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 import json
 from pathlib import Path
+import random
 from statistics import mean, median
 
 import matplotlib
@@ -103,9 +104,10 @@ def draw_signal(results, out):
         prefix = results / "adaptive-tree" / f"tree-frozen-probe-{size}"
         local[size] = analyze(prefix, 4000, omit_seeded_long_lag=True)["comparisons"]["drafter"]
     fig.text(0.283, 0.065, "First-step margin bin", ha="center", fontsize=8)
-    forest(ax_control, [live, local], ("Full requests\nvs scored random", "Fixed prefixes\nvs matched counts"),
+    forest(ax_control, [live, local], ("Request wall speed\nvs scored random",
+                                      "One-round tokens/ms\nvs matched counts"),
            (-0.4, 7.05), (0, 2, 4, 6))
-    ax_control.set_xlabel("Speed gain (%)", labelpad=2)
+    ax_control.set_xlabel("Gain in row metric (%)", labelpad=2)
     finish(fig, out)
 
 
@@ -129,8 +131,23 @@ def baseline(results, size, family, choice):
     if count != summary["exact"]["pairs"]:
         raise ValueError(f"different exact-output count in {run}")
     draft = sum(row["drafter"]["draft_ms"] - row[name]["draft_ms"] for row in matching) / count
-    wall = 1000 * sum(row["drafter"]["wall_s"] - row[name]["wall_s"] for row in matching) / count
-    return summary["all"], (count, draft, wall - draft, wall)
+    by_task = defaultdict(lambda: defaultdict(list))
+    for row in matching:
+        reference = row[name]
+        delta = 1000 * (row["drafter"]["wall_s"] - reference["wall_s"])
+        by_task[reference["task"]][reference["qid"]].append(delta)
+    strata = [tuple((sum(values), len(values)) for values in prompts.values())
+              for prompts in by_task.values()]
+    wall = sum(total for stratum in strata for total, _ in stratum) / count
+    randomizer = random.Random(621)
+    draws = []
+    for _ in range(4000):
+        sampled = [pair for stratum in strata
+                   for pair in randomizer.choices(stratum, k=len(stratum))]
+        draws.append(sum(total for total, _ in sampled) / sum(n for _, n in sampled))
+    draws.sort()
+    ci95 = tuple(draws[int((len(draws) - 1) * quantile)] for quantile in (0.025, 0.975))
+    return draft, wall - draft, wall, ci95
 
 
 def transfer_runs(results):
@@ -190,24 +207,34 @@ def write_main_rows(followup, transfer, output):
         "% Regenerate with python src/plot_draftgap_evidence.py --out-dir paper.",
         r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}",
         r"\toprule",
-        r"Target & Reference policy & Throughput (tokens/s) & Mean request (s) & "
-        r"Median first round (ms) & Wall speed [95\% CI] \\",
+        r"& & \multicolumn{3}{c}{Absolute performance (reference \(\to\) DraftGap)} "
+        r"& \multicolumn{1}{c}{Relative speed} \\",
+        r"\cmidrule(lr){3-5}\cmidrule(l){6-6}",
+        r"\textbf{Target} & \textbf{Reference policy} & Tokens/s \(\uparrow\) & Mean request (s) \(\downarrow\) & "
+        r"Median first round (ms) \(\downarrow\) & Speedup (\(\times\)) [95\% CI] \\",
         r"\midrule",
     ]
-    cohorts = (("Follow-up (120 prompts, 240 pairs per target)", followup),
-               ("Transfer (200 prompts, 400 pairs per target)", transfer))
-    for caption, rows in cohorts:
-        lines.append(rf"\multicolumn{{6}}{{@{{}}l}}{{\textit{{{caption}}}}} \\")
-        for (size, label), (reference, draftgap, speed) in rows.items():
-            if size == "14b" and label in {"Scored random", "Target only"}:
-                lines.append(r"\addlinespace[2pt]")
+    cohorts = (("Follow-up", "120 prompts, 240 pairs per target", followup),
+               ("Transfer", "200 prompts, 400 pairs per target", transfer))
+    for label, count, rows in cohorts:
+        lines.append(rf"\multicolumn{{6}}{{@{{}}l}}{{\textbf{{{label}}} \enspace ({count})}} \\")
+        previous_size = None
+        for (size, reference_label), (reference, draftgap, speed) in rows.items():
+            model_label = ""
+            if size != previous_size:
+                if previous_size is not None:
+                    lines.append(r"\addlinespace[2pt]")
+                model_label = rf"\textbf{{{size.upper()}}}"
+                previous_size = size
             absolute = []
             for places, (before, after) in zip((2, 3, 1), zip(reference, draftgap)):
                 absolute.append(rf"\({before:.{places}f}\,\to\,{after:.{places}f}\)")
             value = speed["speedup"]
             low, high = speed["ci95"]
             interval = rf"\({value:.3f}\;[{low:.3f},\,{high:.3f}]\)"
-            lines.append(" & ".join([size.upper(), label, *absolute, interval]) + r" \\")
+            if label == "Transfer" and reference_label in {"Static early fork", "Native confidence stopping"}:
+                reference_label += r"\textsuperscript{\(\dagger\)}"
+            lines.append(" & ".join([model_label, reference_label, *absolute, interval]) + r" \\")
         lines.append(r"\midrule")
     lines[-1] = r"\bottomrule"
     output.write_text("\n".join([*lines, r"\end{tabular*}"]) + "\n")
@@ -216,13 +243,15 @@ def write_main_rows(followup, transfer, output):
 def draw_transfer_latency(runs, out):
     fig = plt.figure(figsize=(3.44, 1.64))
     axes = [fig.add_axes([x, 0.245, 0.34, 0.54]) for x in (0.17, 0.61)]
-    handles = [Line2D([], [], color=color, marker=marker, markersize=3, lw=1.35, label=label)
-               for _, label, color, marker in MODELS]
+    handles = [Line2D([], [], color=color, marker=marker, markersize=3, lw=1.35,
+                      linestyle="-" if size == "8b" else "--", label=label)
+               for size, label, color, marker in MODELS]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.55, 0.98),
                ncol=2, frameon=False, borderaxespad=0, fontsize=8, handlelength=1.7)
     first_limits, request_limits = (-4, 73), (-4.65, 0.48)
     fields = ("ttft_s", "wall_s")
     scales = (1000, 1)
+    first_round_wins = []
     for size, _, color, marker in MODELS:
         cells, _ = runs[size]
         per_prompt = defaultdict(list)
@@ -237,9 +266,12 @@ def draw_transfer_latency(runs, out):
         for axis, limits, samples in zip(axes, (first_limits, request_limits), zip(*average_deltas)):
             ordered = sorted(samples)
             axis.step([limits[0], *ordered, limits[1]], [0, *range(1, 201), 200], where="post",
-                      color=color, lw=1.3)
+                      color=color, lw=1.3, linestyle="-" if size == "8b" else "--")
             faster = sum(value < 0 for value in ordered)
-            axis.plot(0, faster, marker=marker, color=color, markersize=3.1, zorder=3)
+            if axis is axes[0]:
+                first_round_wins.append(faster)
+            if axis is axes[1] or faster:
+                axis.plot(0, faster, marker=marker, color=color, markersize=3.1, zorder=3)
     for axis, limits, ticks, label in (
         (axes[0], first_limits, [0, 30, 60], "First-round change (ms)"),
         (axes[1], request_limits, [-4, -2, 0], "Request change (s)"),
@@ -250,18 +282,37 @@ def draw_transfer_latency(runs, out):
         axis.tick_params(length=2, pad=2)
         axis.xaxis.labelpad = 2
     axes[0].set_ylabel("Prompts at or below")
+    if not any(first_round_wins):
+        axes[0].text(7, 28, "0/200 faster", fontsize=7.3, color=MUTED)
     axes[1].tick_params(labelleft=False)
+    axes[1].text(-4.47, 176, "←  Faster", fontsize=7.3, color=MUTED, va="top")
     finish(fig, out)
 
 
-def draw_comparisons(results, absolute, out):
+def draw_comparisons(results, out):
     fig = plt.figure(figsize=(7, 2.03))
-    title(fig, 0.005, "(a)  Output throughput")
-    title(fig, 0.472, "(b)  Where the time goes")
-    ax_speed = fig.add_axes([0.192, 0.21, 0.218, 0.54])
-    ax_cost = fig.add_axes([0.646, 0.21, 0.332, 0.54])
-    fig.legend(handles=model_legend(), loc="upper left", bbox_to_anchor=(0.17, 0.887),
-               ncol=2, frameon=False, borderaxespad=0, handlelength=1.3, fontsize=8)
+    title(fig, 0.005, "(a)  Robustness and limits")
+    title(fig, 0.485, "(b)  Where the time goes")
+    ax_boundary = fig.add_axes([0.223, 0.24, 0.24, 0.51])
+    ax_cost = fig.add_axes([0.646, 0.24, 0.332, 0.51])
+    fig.legend(handles=model_legend(), loc="upper left", bbox_to_anchor=(0.225, 0.885),
+               ncol=2, frameon=False, borderaxespad=0, handlelength=1.4, fontsize=8)
+    sampling = {}
+    ifeval = {}
+    skip = {}
+    for size, _, _, _ in MODELS:
+        robustness = results / "tree-robustness"
+        test = results / "tree-followup" / f"test-{size}" / "summary.json"
+        sampling[size] = load(robustness / f"sampling-{size}" / "summary.json")["comparisons"]["wide"]["drafter"]["all"]
+        ifeval[size] = load(robustness / f"long-{size}" / "summary.json")["comparisons"]["wide"]["drafter"]["all"]
+        skip[size] = load(test)["performance"]["feedback_skip_native_vs_feedback_shape"]["all"]
+        if (sampling[size]["prompts"], ifeval[size]["prompts"], skip[size]["prompts"]) != (60, 46, 120):
+            raise ValueError(f"unexpected sampling, IFEval, or skip cohort at {size}")
+    forest(ax_boundary, [sampling, ifeval, skip], ("Sampling: DraftGap / fork",
+                                                   "IFEval: DraftGap / fork",
+                                                   "Single-row skip / no skip"),
+           (-7.0, 10.9), (-6, -3, 0, 3, 6, 9))
+    ax_boundary.set_xlabel("Request speed gain (%)", labelpad=2)
     handles = [Patch(facecolor=color, label=label)
                for color, label in ((TEAL, "Draft path"), ("#B1BCCB", "Remaining wall time"))]
     handles.append(Line2D([], [], ls="", marker="D", color=INK, markersize=4.0, label="Net"))
@@ -270,33 +321,20 @@ def draw_comparisons(results, absolute, out):
     cost_rows = []
     for label, family, choice in FAMILIES:
         for size, size_label, _, _ in MODELS:
-            _, parts = baseline(results, size, family, choice)
+            parts = baseline(results, size, family, choice)
             cost_rows.append((label, size_label, *parts))
-    labels = ("Scored random", "OPT-Tree", "SVIP")
-    for y, label in zip((2, 1, 0), labels):
-        for offset, (size, _, color, marker) in zip((0.14, -0.14), MODELS):
-            reference, draftgap, _ = absolute[size, label]
-            ax_speed.plot((reference[0], draftgap[0]), (y + offset,) * 2, color=color, lw=1.1)
-            ax_speed.plot(reference[0], y + offset, marker=marker, markersize=4,
-                          markerfacecolor="white", markeredgecolor=color)
-            ax_speed.plot(draftgap[0], y + offset, marker=marker, markersize=3.3, color=color)
-    ax_speed.set(xlim=(30, 42.5), ylim=(-0.4, 2.4), xticks=(30, 34, 38, 42))
-    ax_speed.set_yticks((2, 1, 0), labels)
-    ax_speed.set_xlabel("Output throughput (tokens/s)", labelpad=2)
-    ax_speed.grid(axis="x", color=GRID, linewidth=0.55)
-    ax_speed.tick_params(axis="y", length=0, pad=4)
-    ax_speed.tick_params(axis="x", length=2, pad=2)
-    ax_speed.spines["left"].set_visible(False)
-
     positions = (3.65, 2.7, 1.3, 0.35)
     ax_cost.axvline(0, color=MUTED, linewidth=0.85)
-    for y, (_, _, _, draft, rest, net) in zip(positions, cost_rows):
+    for y, (_, _, draft, rest, net, (low, high)) in zip(positions, cost_rows):
         ax_cost.barh(y + 0.15, draft, height=0.27, color=TEAL, zorder=2)
         ax_cost.barh(y - 0.15, rest, height=0.27, color="#B1BCCB", zorder=2)
+        ax_cost.errorbar(net, y, xerr=[[net - low], [high - net]], fmt="none",
+                         ecolor=INK, linewidth=0.9, capsize=1.7, zorder=3)
         ax_cost.scatter(net, y, marker="D", s=22, facecolors=INK, edgecolors="white", linewidths=0.45, zorder=4)
     ax_cost.set(ylim=(-0.1, 4.06), xlim=(-245, 155), xticks=(-200, -100, 0, 100))
     ax_cost.set_yticks(positions, [f"{name} · {model}" for name, model, *_ in cost_rows])
     ax_cost.set_xlabel("DraftGap − reference (ms/request)", labelpad=2)
+    ax_cost.text(-239, 4.22, "←  DraftGap faster", fontsize=7.3, color=MUTED, va="center")
     ax_cost.grid(axis="x", color=GRID, linewidth=0.58)
     ax_cost.spines["left"].set_visible(False)
     ax_cost.tick_params(axis="x", length=2, pad=2)
@@ -326,9 +364,12 @@ def draw_action_share(results, out):
                     ax.barh(level + offset, share, left=left, height=0.27,
                             color=color, edgecolor="white", linewidth=0.27, zorder=2)
                     left += share
+                if task == TASKS[0][0]:
+                    ax.text(103, level + offset, "DG" if policy == "drafter" else "Rand.",
+                            fontsize=6.65, color=MUTED, va="center")
                 if abs(left - 100) > 1e-8:
                     raise ValueError(f"incomplete action shares for {size}/{task}/{policy}")
-        ax.set(xlim=(0, 100), xticks=(0, 50, 100), ylim=(-0.42, 3.42))
+        ax.set(xlim=(0, 120), xticks=(0, 50, 100), ylim=(-0.42, 3.42))
         if index == 0:
             ax.set_yticks(positions, [label for _, label in TASKS])
         else:
@@ -373,7 +414,7 @@ def main():
     transfer = transfer_runs(args.results)
     followup = followup_comparisons(args.results)
     write_main_rows(followup, transfer_comparisons(transfer), args.out_dir / "draftgap-main-rows.tex")
-    draw_comparisons(args.results, followup, args.out_dir / "draftgap-comparisons.pdf")
+    draw_comparisons(args.results, args.out_dir / "draftgap-comparisons.pdf")
     draw_transfer_latency(transfer, args.out_dir / "draftgap-transfer-latency.pdf")
     draw_tasks(args.results, args.out_dir / "draftgap-task-comparisons.pdf")
 

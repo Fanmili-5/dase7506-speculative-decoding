@@ -37,7 +37,7 @@ We test prefix-to-shape matching with equally scored random routing on full requ
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{draftgap-overview.pdf}
-\caption{DraftGap routes two prefixes through the same verifier width. The first forward supplies both the logit margin and the initial proposals. For the warm 8B cache, the low-margin bin selects an early fork and the high bin selects a six-token chain. Cutoffs are rounded. The middle bin uses a four-token chain with two padding rows. Black squares mark the root. The masks omit the cached prefix, visible to all rows. Rightmost points show measured costs of both shapes in each bin with a synchronized draft cache.}
+\caption{DraftGap routes two prefixes through the same verifier width. The first forward supplies both the logit margin and the initial proposals. For the warm 8B cache, the low-margin bin selects an early fork and the high bin selects a six-token chain. Cutoffs are rounded. The middle bin uses a four-token chain with two padding rows. Black squares mark the root. The masks omit the cached prefix, visible to all rows. Rightmost points show costs for two selected calibration bins with a synchronized draft cache.}
 \label{fig:draftgap}
 \end{figure*}
 \input{adaptive-tree-method.tex}
@@ -66,9 +66,9 @@ where $W_r$ is request wall time. We compute 95\% intervals by resampling whole 
 Table~\ref{tab:main-results} summarizes absolute throughput, request latency, and paired wall speed against the main references. We first measure execution costs, then test the selector on four held-out datasets. Fig.~\ref{fig:draftgap-signal} links its calibration signal to the held-out controls.
 \begin{table*}[!t]
 \centering
-\caption{Main results for DraftGap. Absolute metrics read reference \(\to\) DraftGap. Throughput divides total generated tokens by total request time. The first-round median includes prefill. Wall speed reports the reference-to-DraftGap request time ratio with a pointwise 95\% prompt-bootstrap interval. Follow-up comparisons were interleaved separately.}
+\caption{Main results for DraftGap. Throughput is total generated tokens per second of request time. The first-round median includes prefill. Speedup is reference time divided by DraftGap time, with pointwise 95\% prompt-bootstrap intervals. Follow-up rows use separate paired runs. Transfer rows share one DraftGap measurement per target. \(\dagger\) marks post-hoc contrasts.}
 \label{tab:main-results}
-\footnotesize
+\small
 \setlength{\tabcolsep}{4pt}
 \input{draftgap-main-rows.tex}
 \end{table*}
@@ -85,7 +85,7 @@ In the timing screen, a seven-row tree verification takes a median of 33.45\,ms 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{draftgap-transfer-latency.pdf}
-\caption{Latency changes relative to target-only decoding on the 200 transfer prompts per target. Each prompt contributes the mean difference (DraftGap minus target only) across two paired repetitions. The curves count prompts at or below each latency change. The markers at zero show how many prompts had lower latency. All prompts pay a first-round penalty, while total request time falls on 151 prompts at 8B and 190 at 14B.}
+\caption{Latency changes relative to target-only decoding on the 200 transfer prompts per target. Each prompt contributes the mean difference (DraftGap minus target only) across two paired repetitions. The curves count prompts at or below each latency change. Negative changes favor DraftGap. All prompts pay a first-round penalty, while total request time falls on 151 prompts at 8B and 190 at 14B.}
 \label{fig:draftgap-transfer-latency}
 \end{figure}
 \InputIfFileExists{adaptive-tree-sampling-results.tex}{}{}
@@ -93,14 +93,14 @@ In the timing screen, a seven-row tree verification takes a median of 33.45\,ms 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{draftgap-action-share.pdf}
-\caption{Realized draft shapes on 120 held-out prompts per target. Each task shows DraftGap above its equally scored randomized control. Counts omit the first fork and target-only rounds.}
+\caption{Realized draft shapes on 120 held-out prompts per target. Each task shows DraftGap (DG) above its equally scored randomized control (Rand.). Counts omit the first fork and target-only rounds.}
 \label{fig:draftgap-action-share}
 \end{figure}
 \InputIfFileExists{adaptive-tree-opttree-results.tex}{}{}
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{draftgap-comparisons.pdf}
-\caption{Output throughput and execution cost. (a) Output tokens per second on 120 greedy prompts. Open markers are references and filled markers are DraftGap in the same timing run. (b) Mean latency changes on token-identical pairs. Diamonds give total changes. Gray bars include prefill, verification, and other time outside the draft path. Negative latency changes favor DraftGap.}
+\caption{Robustness and execution cost. (a) DraftGap versus the static fork under sampling ($T=0.7$, 60 prompts) and IFEval (46 prompts). Single-row skipping is compared with shape-only feedback (120 prompts). (b) Mean latency changes on identical outputs. Gray bars show time outside the draft path. Whiskers give pointwise 95\% prompt-bootstrap intervals for speed gains in (a) and net latency changes in (b).}
 \label{fig:draftgap-cost}
 \end{figure*}
 \InputIfFileExists{adaptive-tree-svip-results.tex}{}{}
@@ -124,13 +124,13 @@ Relative to tuned OPT-Tree, DraftGap spends less time drafting while making more
 \subsection{Relation to prior work}
 BanditSpec adapts settings from feedback, CurveK models throughput over widths, and TurboSpec adapts speculation to batch load \cite{bandit,curvek,turbo}. OPT-Tree scores trees by expected acceptance length. SVIP uses per-token draft entropy to stop a chain, while TALON uses confidence throughout tree expansion to reallocate nodes \cite{opttree,svip,talon}. AdaptiveSpec combines confidence and acceptance history to vary tree budgets, with a strict-match variant \cite{adaptivespec}. DraftGap uses one first-step margin and a calibrated table to select a fixed shape.
 
-Raptor uses signals from the previous verification to adjust tree shape and budget in vision-language decoding \cite{raptor}. SpecRouter uses learned payoff and cost estimates to choose drafting mechanisms or target-only execution \cite{specrouter}. Our shape selector holds the drafter fixed. In the separate skip test, a native single-row step isolates the cost of target-only verification. Woo and Kim pack trees and repair caches within a static NPU graph \cite{woo}. We control the draft runtime through the graph-versus-eager crossover \cite{runtime}.
+Raptor adjusts tree shape and budget after verification in vision-language decoding \cite{raptor}. SpecRouter uses learned payoffs and costs to choose a drafting mechanism or target-only execution \cite{specrouter}. Woo and Kim verify trees and repair caches within a static NPU graph \cite{woo}. Our graph-versus-eager crossover controls for draft runtime \cite{runtime}.
 
 \subsection{Limitations}
-We test serial requests on one GPU and one model family, with 30 prompts per task for the published baselines. OPT-Tree runs in a Qwen3 adapter. We evaluate SVIP on our short-output workload. Mask and query shapes can change BF16 outputs \cite{vega}. The original 8B native and padded target-only variants agree on 82 of 120 pairs, and the padded variant runs at $0.866\times$ native wall speed. Exact agreement can select particular prompts. IFEval changes both task and cap and may truncate answers. First-round latency includes prefill and ends when the first decoding round completes. Streaming time-to-first-token and continuous batching require separate measurements.
+We test single requests on one GPU and one model family, with 30 prompts per task for the published baselines. OPT-Tree uses a Qwen3 adapter and SVIP is tested on short outputs. Mask and query shapes can change BF16 outputs \cite{vega}. Native and padded 8B target-only decoding match on 82 of 120 pairs, with padded wall speed at $0.866\times$ native. Filtering on exact agreement can change the prompt mix. IFEval changes the task and cap and may truncate outputs. Streaming first-token latency and continuous batching require separate measurements.
 
 \section{Conclusion}
-With a fixed verifier width, the first draft margin and cache lag help select a chain or a fork. DraftGap speeds up requests by about 5\% over equally scored random routing and improves one-round time per token at matched action counts. On shared Qwen3 execution, it outpaces the calibrated OPT-Tree adaptation. Speed intervals against reimplemented SVIP span one. A static fork is faster on longer IFEval outputs, including length-matched pairs. Pre-draft skipping yields no end-to-end gain even with a single-row target step.
+With a fixed verifier width, the first draft margin and cache lag help select a chain or a fork. DraftGap speeds up requests by about 5\% over equally scored random routing and improves one-round time per token at matched action counts. On shared Qwen3 execution, it outpaces the calibrated OPT-Tree adaptation. Speed intervals against reimplemented SVIP span one. A static fork is faster on longer IFEval outputs, including length-matched pairs. Pre-draft skipping yields no end-to-end gain, even with a single-row target step.
 
 \IfFileExists{contributions.tex}{\input{contributions.tex}}{}
 \begin{thebibliography}{99}
