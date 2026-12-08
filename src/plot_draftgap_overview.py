@@ -1,4 +1,4 @@
-"""Draw the DraftGap routing rule, proposals, and packed verifier masks."""
+"""Draw two DraftGap rounds and the measured costs behind the routing rule."""
 
 import argparse
 import json
@@ -27,25 +27,42 @@ def paper_font():
                 "DejaVu Serif")
 
 
+def draw_mask(ax, left, center, parents):
+    tile = 5.0
+    top = center + 3.5 * tile
+    for row in range(7):
+        visible = {row}
+        parent = parents[row]
+        while parent >= 0:
+            visible.add(parent)
+            parent = parents[parent]
+        for col in range(7):
+            color = TEAL if col == 0 else MUTED
+            ax.add_patch(Rectangle((left + col * tile, top - (row + 1) * tile), tile, tile,
+                                   facecolor=color if col in visible else "#EAF0F3",
+                                   edgecolor="white", linewidth=0.45))
+
+
 def plot(results, output, preview):
     manifest = results / "tree-opttree" / "8b" / "test" / "manifest.json"
     route = json.loads(manifest.read_text())["route"]
     cutoff_low, cutoff_high = route["cutoffs"]
-    labels = {"wide": "Early fork", "chain4": "Chain · 4", "chain6": "Chain · 6"}
-    warm_actions = [labels[row[0]] for row in route["actions"]]
+    if [row[0] for row in route["actions"]] != ["wide", "chain4", "chain6"]:
+        raise ValueError("unexpected action sequence for the 8B warm-cache panel")
+    low, _, high = (row[0]["cost_ms_token"] for row in route["cells"])
 
     plt.rcParams.update({"font.family": paper_font(), "mathtext.fontset": "stix",
                          "pdf.fonttype": 42, "text.color": INK})
-    fig = plt.figure(figsize=(7.10, 1.98), facecolor="white")
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set(xlim=(0, 504), ylim=(0, 148.32))
+    fig = plt.figure(figsize=(7.10, 2.29), facecolor="white")
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set(xlim=(0, 510), ylim=(0, 164))
     ax.axis("off")
 
-    def text(x, y, label, *, size=8.0, color=INK, weight="normal", align="left", rotation=0):
+    def text(x, y, label, *, size=8, color=INK, weight="normal", align="left"):
         ax.text(x, y, label, fontsize=size, color=color, fontweight=weight,
-                ha=align, va="center", rotation=rotation)
+                ha=align, va="center")
 
-    def line(xs, ys, color=GRID, width=0.85, style="-"):
+    def line(xs, ys, color=GRID, width=0.75, style="-"):
         ax.plot(xs, ys, color=color, linewidth=width, linestyle=style,
                 solid_capstyle="round", zorder=2)
 
@@ -53,70 +70,81 @@ def plot(results, output, preview):
         ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>",
                                      mutation_scale=7.8, color=MUTED, linewidth=0.85))
 
-    def node(x, y, color, marker="o"):
-        ax.scatter(x, y, s=21, color=color, edgecolor="white", linewidth=0.55,
+    def node(x, y, color, marker="o", size=26):
+        ax.scatter(x, y, s=size, color=color, edgecolor="white", linewidth=0.55,
                    marker=marker, zorder=4)
 
-    for center, title in ((78, "(a) First-step routing"),
-                          (248, "(b) Draft proposal paths"),
-                          (421, "(c) Packed verifier masks")):
-        text(center, 138, title, size=8.8, weight="bold", align="center")
+    for x, label in ((6, "First draft prediction"), (134, "DraftGap selects a shape"),
+                     (296, "Target verification"), (389, "Calibration cost (8B)")):
+        text(x, 151, label, size=9, weight="bold")
+    line((6, 504), (141, 141), "#8B9EAB", 0.8)
+    line((6, 504), (82, 82), GRID, 0.65)
 
-    text(5, 114, "Committed prefix", color=MUTED)
-    arrow(69, 114, 89, 114)
-    text(95, 114, "Qwen3-0.6B", weight="semibold")
-    text(78, 91, r"First-step margin $\Delta=z_{(1)}-z_{(2)}$", size=8.7, align="center")
-    text(5, 67, "8B lookup, warm cache", color=MUTED)
-    for left, width, action, color in zip((5, 54, 103), (48, 48, 49), warm_actions,
-                                          (AMBER, BLUE, BLUE)):
-        fill = "#FBF1E8" if color == AMBER else "#EEF3F9"
-        ax.add_patch(Rectangle((left + 0.45, 36), width - 0.9, 17, facecolor=fill,
-                               edgecolor=color, linewidth=0.55))
-        text(left + width / 2, 44.5, action, color=INK, align="center")
-    text(54, 26, f"{cutoff_low:.2f}", align="center", color=MUTED)
-    text(103, 26, f"{cutoff_high:.2f}", align="center", color=MUTED)
-    text(5, 12, "Smaller margin", color=MUTED)
-    text(152, 12, "Larger margin", color=MUTED, align="right")
+    # Both lanes reuse the same first forward for the margin and first proposals.
+    for y, inequality, second_width, color in (
+        (108, rf"Small margin $\Delta < {cutoff_low:.2f}$", 53, AMBER),
+        (51, rf"Large margin $\Delta \geq {cutoff_high:.2f}$", 28, BLUE),
+    ):
+        text(6, y + 18, inequality, color=color, weight="bold")
+        for offset, rank, width in ((4, 1, 64), (-8, 2, second_width)):
+            text(9, y + offset, rf"$z_{{({rank})}}$", color=MUTED)
+            ax.add_patch(Rectangle((31, y + offset - 3.1), width, 6.2,
+                                   facecolor=color if rank == 1 else "#BCC9D3", linewidth=0))
+        arrow(103, y - 2, 123, y - 2)
+    text(6, 12, r"$\Delta=z_{(1)}-z_{(2)}$ (schematic logits)", size=7.7, color=MUTED)
 
-    text(172, 111, "Six-token chain", weight="bold", color=BLUE)
-    text(324, 111, "6 single-row calls", align="right", color=MUTED)
-    xs = [179 + i * 23 for i in range(7)]
-    line(xs, [88] * len(xs), BLUE, 1.3)
-    for slot in xs[1:]:
-        node(slot, 88, BLUE)
-    node(xs[0], 88, INK, "s")
-    line([172, 324], [72, 72])
-    text(172, 60, "Early fork", weight="bold", color=AMBER)
-    text(324, 60, "1 single + 2 two-row calls", align="right", color=MUTED)
-    xs = [179, 228, 269, 310]
-    for height, color, style in ((42, BLUE, "-"), (18, AMBER, "--")):
-        line(xs, [30, height, height, height], color, 1.3, style)
-        for slot in xs[1:]:
-            node(slot, height, color)
-    node(xs[0], 30, INK, "s")
+    draft_x = (153, 176, 199, 222, 245, 268)
+    for index, x in enumerate(draft_x, 1):
+        line((x, x), (25, 116), "#E4EBF0", 0.65, (0, (2, 2)))
+        text(x, 23, str(index), color=MUTED, align="center")
+    text(211, 10, "Draft forward index", color=MUTED, align="center")
 
-    text(421, 114, "Root + six proposal rows (7 × 7)", align="center")
-    masks = ((354, "Chain", (-1, 0, 1, 2, 3, 4, 5)),
-             (434, "Early fork", (-1, 0, 1, 2, 0, 4, 5)))
-    tile = 7.7
-    for left, label, parents in masks:
-        text(left + 3.5 * tile, 99, label, align="center", weight="semibold")
-        for row in range(7):
-            visible = {row}
-            parent = parents[row]
-            while parent >= 0:
-                visible.add(parent)
-                parent = parents[parent]
-            for col in range(7):
-                shade = (TEAL if col == 0 else BLUE if label == "Chain" or row < 4 else AMBER)
-                ax.add_patch(Rectangle((left + col * tile, 89 - (row + 1) * tile), tile, tile,
-                                       facecolor=shade if col in visible else "#EDF2F6",
-                                       edgecolor="white", linewidth=0.65))
-    text(346, 61, "Query row", align="center", rotation=90, color=MUTED)
-    text(421, 24, "Key row", align="center", color=MUTED)
-    text(421, 11, "Colored cells permit attention", align="center", color=MUTED)
+    text(134, 126, "Early fork", color=AMBER, weight="bold")
+    text(276, 126, "1 single-row + 2 two-row", align="right", color=MUTED, size=7.7)
+    for y, color, style in ((111, BLUE, "-"), (97, AMBER, "--")):
+        line((133, *draft_x[:3]), (104, y, y, y), color, 1.18, style)
+        for x in draft_x[:3]:
+            node(x, y, color, "s" if color == AMBER else "o")
+    node(133, 104, INK, "s", 23)
+    arrow(219, 104, 290, 104)
 
-    fig.savefig(output, metadata={"Title": "DraftGap: first-step routing and packed verification"})
+    text(134, 69, "Six-token chain", color=BLUE, weight="bold")
+    text(276, 69, "6 single-row forwards", align="right", color=MUTED, size=7.7)
+    line((133, *draft_x), (48,) * 7, BLUE, 1.18)
+    node(133, 48, INK, "s", 23)
+    for x in draft_x:
+        node(x, 48, BLUE)
+    arrow(276, 48, 290, 48)
+
+    for center, parents in ((104, (-1, 0, 1, 2, 0, 4, 5)), (48, (-1, 0, 1, 2, 3, 4, 5))):
+        draw_mask(ax, 300, center, parents)
+        text(341, center + 5, "7 packed", size=7.8)
+        text(341, center - 6, "rows", size=7.8)
+    text(329, 12, "One target call per case", align="center", size=7.7, color=MUTED)
+
+    def cost_x(value):
+        return 387 + (value - 14) * 5.52
+
+    axis_end = cost_x(34.8)
+    for tick in (15, 20, 25, 30):
+        x = cost_x(tick)
+        line((x, x), (26, 121), "#E4EBF0", 0.65)
+        text(x, 20, str(tick), color=MUTED, align="center")
+    line((cost_x(14), axis_end), (26, 26), "#8B9EAB", 0.7)
+    text(445, 6.8, "Time per emitted token (ms)", align="center", color=MUTED, size=7.7)
+    node(396, 128, AMBER, "s", 23)
+    text(404, 128, "Early fork", size=7.6)
+    node(452, 128, BLUE, "o", 23)
+    text(460, 128, "Chain", size=7.6)
+    for center, costs in ((104, low), (48, high)):
+        for kind, y, color, marker in (("wide", center + 7, AMBER, "s"),
+                                        ("chain6", center - 7, BLUE, "o")):
+            value = costs[kind]
+            x = cost_x(value)
+            node(x, y, color, marker, 29)
+            text(x + 6.5, y, f"{value:.1f}", size=8.1, color=color)
+
+    fig.savefig(output, metadata={"Title": "DraftGap: one score, two draft schedules"})
     if preview is not None:
         fig.savefig(preview, dpi=250)
     plt.close(fig)

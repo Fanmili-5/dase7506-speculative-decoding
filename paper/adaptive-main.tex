@@ -37,7 +37,7 @@ We test the value of matching a shape to a prefix at two levels. A live randomiz
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{draftgap-overview.pdf}
-\caption{DraftGap in one decoding round. (a) The first draft forward supplies a margin. The 8B warm-cache example shows rounded cutoffs and categorical bins. (b) With a synchronized draft cache, the six-token chain takes six forwards and the early fork takes three. Squares mark the root. (c) The target uses seven packed rows. Every row also sees the cached prefix. A four-token chain uses two padding rows.}
+\caption{DraftGap routes two prefixes through the same verifier width. The first forward supplies both the logit margin and the initial proposals. For the warm 8B cache, the low-margin bin selects an early fork and the high bin selects a six-token chain. Cutoffs are rounded. The middle bin uses a four-token chain with two padding rows. Black squares mark the root. The masks omit the cached prefix, visible to all rows. Rightmost points show measured costs of both shapes in each bin with a synchronized draft cache.}
 \label{fig:draftgap}
 \end{figure*}
 \input{adaptive-tree-method.tex}
