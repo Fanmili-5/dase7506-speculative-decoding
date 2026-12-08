@@ -18,7 +18,35 @@ The matched-prefix calibration explains the learned switch. At synchronized 8B c
 
 \input{adaptive-tree-14b.tex}
 \subsection{Deciding before or after the first draft forward}
+A preliminary target-logit gate reaches $1.001\times$ ordinary target-only speed on 60 pairs, with a 95\% interval of $[0.965,1.035]$. Other target features also give no stable gain. These results motivate separate tests of skipping a draft and choosing its shape.
+
 On identical outputs, the draft-gap policy is $1.030\times$ as fast as basic feedback on 8B ($[1.007,1.054]$, 50 prompts) and $1.029\times$ on 14B ($[1.011,1.048]$, 33 prompts). Against target-gap it is $1.045\times$ on 8B ($[1.016,1.073]$) and $0.999\times$ on 14B ($[0.981,1.017]$). Basic feedback sees how far the previous draft was accepted. The target-gap policy also decides before drafting, but both fitted target-gap tables choose a draft action away from the cap. The draft-gap policy first advances the small model, potentially catching up its cache, then chooses from its fitted menu. That same first forward supplies the first proposed token.
 
 On the 8B draft-gap versus feedback matched cohort, the two policies emit the same 16,230 tokens. Reported proposal-path time falls from 216.3 to 207.4 seconds. At 14B they emit the same 10,462 tokens and the draft-gap policy requires 2,492 verifier rounds versus 2,682 for feedback, with similar recorded draft time. These measurements describe the joint effects of timing, action mix and cache cost. The follow-up controls compare action assignments at fixed prefixes and hold the cost of reading draft confidence constant on live requests.
 \input{adaptive-tree-probes.tex}
+
+\subsection{Frozen draft-gap actions}
+Table~\ref{tab:frozen-draft-gap} records the lookup policy for both target sizes. A score equal to a boundary enters the higher bin. The larger warm lag is induced in calibration and fixed-prefix tests. On the 120-prompt SVIP cohort at 8B, 1,068 of 2,746 rounds use the four-token chain. At 14B the live selector uses only the early fork and six-token chain.
+
+\begin{table}[ht]
+\centering
+\caption{Draft-gap actions by first-step margin and starting draft-cache lag. Margin cutoffs are rounded for display. \(C_k\) is a chain of \(k\) proposals, \(F\) the early fork, and \(D\) the delayed fork.}
+\label{tab:frozen-draft-gap}
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Target & Margin bin & 0--1 row & $>1$ row & Cold \\
+\midrule
+8B & Low & $F$ & $F$ & $F$ \\
+ & Middle & $C_4$ & $D$ & $F$ \\
+ & High & $C_6$ & $C_6$ & $F$ \\
+\addlinespace[2pt]
+14B & Low & $F$ & $F$ & $F$ \\
+ & Middle & $C_6$ & $C_6$ & $F$ \\
+ & High & $C_6$ & $C_6$ & $F$ \\
+\midrule
+\multicolumn{5}{@{}l@{}}{Cutoffs at 8B: 2.04167, 9.37500} \\
+\multicolumn{5}{@{}l@{}}{Cutoffs at 14B: 2.29167, 9.79167} \\
+\bottomrule
+\end{tabular}
+\end{table}
