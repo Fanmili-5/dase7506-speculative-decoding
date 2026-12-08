@@ -4,7 +4,7 @@ DASE7506 project on speculative decoding during single-GPU inference. The select
 
 To reproduce the timing tables on CPU, follow the reduction commands in the [transfer archive](results/tree-transfer/README.md) and the [follow-up archive](results/tree-followup/README.md). Rebuilding the PDF requires Tectonic. From the repository root, run `(cd paper && tectonic adaptive-main.tex)`.
 
-The formal transfer test and follow-up controls contain 16,472 per-request timing records across the two targets, covering 366 distinct evaluation prompts. The records preserve generated token IDs, wall time and draft action counts for each request. Detailed `steps` sequences are archived for 702 pilot and smoke-test requests under [original measurements](results/adaptive-tree). The [8B](results/adaptive-tree/tree-frozen-probe-8b) and [14B](results/adaptive-tree/tree-frozen-probe-14b) fixed-prefix experiments record each tested action and its one-round timing. For a fresh diagnostic run, `src/adaptive_tree_study.py --trace` also saves the complete draft-round sequence.
+The formal transfer test and follow-up controls contain 17,912 per-request timing records across the two targets, covering 366 distinct evaluation prompts. The records preserve generated token IDs, wall time and draft action counts for each request. Detailed `steps` sequences are archived for 702 pilot and smoke-test requests under [original measurements](results/adaptive-tree). The [8B](results/adaptive-tree/tree-frozen-probe-8b) and [14B](results/adaptive-tree/tree-frozen-probe-14b) fixed-prefix experiments record each tested action and its one-round timing. For a fresh diagnostic run, `src/adaptive_tree_study.py --trace` also saves the complete draft-round sequence.
 
 ## Reproduce the dataset-transfer experiment
 
@@ -113,6 +113,30 @@ done
 
 The long-answer test uses the original instructions and checks timing and
 token agreement. Its output length cap can truncate a response.
+
+## Reproduce the OPT-Tree comparison
+
+The [OPT-Tree protocol](paper/adaptive-tree-opttree-protocol.md) uses the
+authors' independent-drafter search with the same Qwen3 checkpoints, prompts,
+GPU and request timing as the draft-shape selector. The adapter uses the
+authors' source checkout for tree search and this project's Qwen3 execution
+backend. The [OPT-Tree archive](results/tree-opttree) includes all calibration
+budgets, selected settings, timed requests and token agreement.
+
+```bash
+git clone https://github.com/Jikai0Wang/OPT-Tree.git runs/OPT-Tree
+git -C runs/OPT-Tree checkout --detach 8102cb247990811298e3fe40b8dc21509b811fe6
+bash src/run_tree_opttree.sh runs/OPT-Tree runs/followup-cohorts
+for size in 8b 14b; do
+  model=models/target
+  if [[ "$size" == 14b ]]; then model=models/target14; fi
+  run="runs/tree-opttree/$size/test"
+  chosen=$(python -c 'import json, sys; print(json.load(open(sys.argv[1]))["selected_opt_tree"])' "$run/manifest.json")
+  python src/score_tree_transfer.py "$run/observations.jsonl" \
+    --prompts runs/followup-cohorts/test.jsonl --tokenizer "$model/tokenizer.json" \
+    --reference "$chosen" --native opttree6 --out "$run/quality.json"
+done
+```
 
 The earlier RTX 4080 SUPER study measures when a small drafter repays its runtime cost. It includes fixed widths, target-side logit and hidden-state controls, a warmed CUDA Graph crossover, and the fixed-verifier-shape experiment. [Earlier setup and protocol](paper/adaptive-protocol.md) · [Earlier adaptive measurements](results/adaptive-4080)
 

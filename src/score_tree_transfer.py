@@ -77,12 +77,16 @@ def main():
     parser.add_argument("--prompts", type=Path, required=True)
     parser.add_argument("--tokenizer", type=Path, required=True)
     parser.add_argument("--native", required=True)
+    parser.add_argument("--reference", default="ar", help="Reference policy recorded in the timing matrix")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     from rouge_score.rouge_scorer import RougeScorer
     from tokenizers import Tokenizer
 
-    _, cells = read_rows(args.observations)
+    methods, cells = read_rows(args.observations)
+    baselines = tuple(dict.fromkeys((args.reference, args.native)))
+    if not set(baselines) <= set(methods):
+        parser.error("reference and native policies must be present in the timing matrix")
     raw = args.prompts.read_bytes()
     manifest = json.loads((args.observations.parent / "manifest.json").read_text())
     if hashlib.sha256(raw).hexdigest() != manifest["prompts_sha256"]:
@@ -107,7 +111,7 @@ def main():
             scores, label = memo[key]
             records[task, qid, rep][policy] = {"task": task, "qid": qid, "rep": rep, "policy": policy,
                                                "scores": scores, "outcome": label}
-    result = {"code_reference_controls": controls, "quality": paired_scores(records, ("ar", args.native), 4000),
+    result = {"code_reference_controls": controls, "quality": paired_scores(records, baselines, 4000),
               "request_scores": [row for cell in records.values() for row in cell.values()]}
     args.out.write_text(json.dumps(result, indent=2) + "\n")
 

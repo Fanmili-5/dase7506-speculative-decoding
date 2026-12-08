@@ -1,0 +1,7758 @@
+{
+  "code_reference_controls": {
+    "80": "pass",
+    "113": "pass",
+    "428": "pass",
+    "448": "pass",
+    "431": "pass",
+    "462": "pass",
+    "125": "pass",
+    "300": "pass",
+    "253": "pass",
+    "99": "pass",
+    "130": "pass",
+    "95": "pass",
+    "91": "pass",
+    "127": "pass",
+    "478": "pass",
+    "88": "pass",
+    "435": "pass",
+    "293": "pass",
+    "64": "pass",
+    "471": "pass",
+    "432": "pass",
+    "392": "pass",
+    "256": "pass",
+    "140": "pass",
+    "77": "pass",
+    "141": "pass",
+    "116": "pass",
+    "295": "pass",
+    "284": "pass",
+    "271": "pass"
+  },
+  "quality": {
+    "opttree24": {
+      "mbpp": {
+        "unit_tests": {
+          "opttree6": {
+            "baseline": 0.7666666666666667,
+            "score": 0.7666666666666667,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "drafter": {
+            "baseline": 0.7666666666666667,
+            "score": 0.7666666666666667,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "opttree24": {
+            "baseline": 0.7666666666666667,
+            "score": 0.7666666666666667,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          }
+        }
+      },
+      "svamp": {
+        "exact_number": {
+          "opttree24": {
+            "baseline": 0.9,
+            "score": 0.9,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "opttree6": {
+            "baseline": 0.9,
+            "score": 0.9,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "drafter": {
+            "baseline": 0.9,
+            "score": 0.9,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          }
+        }
+      },
+      "dialogsum": {
+        "rougeL": {
+          "opttree6": {
+            "baseline": 0.2900783149904743,
+            "score": 0.29270965616900474,
+            "difference": 0.002631341178530369,
+            "ci95": [
+              -0.0031951299031702835,
+              0.009776889329802835
+            ],
+            "prompts": 30
+          },
+          "drafter": {
+            "baseline": 0.2900783149904743,
+            "score": 0.29379950199569266,
+            "difference": 0.0037211870052183006,
+            "ci95": [
+              -0.001189900556725515,
+              0.010400330980633702
+            ],
+            "prompts": 30
+          },
+          "opttree24": {
+            "baseline": 0.2900783149904743,
+            "score": 0.2900783149904743,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          }
+        }
+      },
+      "squad": {
+        "f1": {
+          "opttree24": {
+            "baseline": 0.8368783068783069,
+            "score": 0.8368783068783069,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "opttree6": {
+            "baseline": 0.8368783068783069,
+            "score": 0.8368783068783069,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "drafter": {
+            "baseline": 0.8368783068783069,
+            "score": 0.8368783068783069,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          }
+        },
+        "exact_match": {
+          "opttree24": {
+            "baseline": 0.6666666666666666,
+            "score": 0.6666666666666666,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "opttree6": {
+            "baseline": 0.6666666666666666,
+            "score": 0.6666666666666666,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "drafter": {
+            "baseline": 0.6666666666666666,
+            "score": 0.6666666666666666,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          }
+        }
+      }
+    },
+    "opttree6": {
+      "mbpp": {
+        "unit_tests": {
+          "opttree6": {
+            "baseline": 0.7666666666666667,
+            "score": 0.7666666666666667,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "drafter": {
+            "baseline": 0.7666666666666667,
+            "score": 0.7666666666666667,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "opttree24": {
+            "baseline": 0.7666666666666667,
+            "score": 0.7666666666666667,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          }
+        }
+      },
+      "svamp": {
+        "exact_number": {
+          "opttree24": {
+            "baseline": 0.9,
+            "score": 0.9,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "opttree6": {
+            "baseline": 0.9,
+            "score": 0.9,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "drafter": {
+            "baseline": 0.9,
+            "score": 0.9,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          }
+        }
+      },
+      "dialogsum": {
+        "rougeL": {
+          "opttree6": {
+            "baseline": 0.29270965616900474,
+            "score": 0.29270965616900474,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "drafter": {
+            "baseline": 0.29270965616900474,
+            "score": 0.29379950199569266,
+            "difference": 0.0010898458266879315,
+            "ci95": [
+              0.0,
+              0.0032695374800637946
+            ],
+            "prompts": 30
+          },
+          "opttree24": {
+            "baseline": 0.29270965616900474,
+            "score": 0.2900783149904743,
+            "difference": -0.002631341178530369,
+            "ci95": [
+              -0.009845448431270633,
+              0.0031951299031702835
+            ],
+            "prompts": 30
+          }
+        }
+      },
+      "squad": {
+        "f1": {
+          "opttree24": {
+            "baseline": 0.8368783068783069,
+            "score": 0.8368783068783069,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "opttree6": {
+            "baseline": 0.8368783068783069,
+            "score": 0.8368783068783069,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "drafter": {
+            "baseline": 0.8368783068783069,
+            "score": 0.8368783068783069,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          }
+        },
+        "exact_match": {
+          "opttree24": {
+            "baseline": 0.6666666666666666,
+            "score": 0.6666666666666666,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "opttree6": {
+            "baseline": 0.6666666666666666,
+            "score": 0.6666666666666666,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          },
+          "drafter": {
+            "baseline": 0.6666666666666666,
+            "score": 0.6666666666666666,
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "prompts": 30
+          }
+        }
+      }
+    }
+  },
+  "request_scores": [
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-481",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-481",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-481",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_115",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.17590865118850194
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_115",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.17590865118850194
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_115",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.17590865118850194
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-734",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-734",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-734",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "squad",
+      "qid": "5725f00938643c19005aced8",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5725f00938643c19005aced8",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5725f00938643c19005aced8",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-926",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-926",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-926",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "squad",
+      "qid": "57269344f1498d1400e8e441",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.7142857142857143,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57269344f1498d1400e8e441",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.7142857142857143,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57269344f1498d1400e8e441",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.7142857142857143,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5730bb522461fd1900a9d013",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.8888888888888888,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5730bb522461fd1900a9d013",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.8888888888888888,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5730bb522461fd1900a9d013",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.8888888888888888,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_312",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2761799026240618
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_312",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.2761799026240618
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_312",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.2761799026240618
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-449",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-449",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-449",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "91",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "91",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "91",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_424",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.32405797101449274
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_424",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.32405797101449274
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_424",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.32405797101449274
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "428",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "428",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "428",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-455",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-455",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-455",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "squad",
+      "qid": "5726f4a0708984140094d6eb",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726f4a0708984140094d6eb",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726f4a0708984140094d6eb",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-234",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-234",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-234",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-509",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-509",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-509",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_114",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.3804878048780488
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_114",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.3804878048780488
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_114",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.3804878048780488
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_243",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.1722155936561899
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_243",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.1722155936561899
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_243",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.1722155936561899
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5730b4282461fd1900a9cfc7",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5730b4282461fd1900a9cfc7",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5730b4282461fd1900a9cfc7",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-685",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-685",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-685",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_196",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.2296561319817134
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_196",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.2296561319817134
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_196",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2296561319817134
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "271",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "271",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "271",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "471",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "471",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "471",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "squad",
+      "qid": "57282036ff5b5019007d9d9f",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57282036ff5b5019007d9d9f",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57282036ff5b5019007d9d9f",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-557",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-557",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-557",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "squad",
+      "qid": "56e0bb9f7aa994140058e6cb",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.2,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e0bb9f7aa994140058e6cb",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.2,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e0bb9f7aa994140058e6cb",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.2,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_290",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.39680851063829786
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_290",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.39680851063829786
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_290",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.39680851063829786
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57377c98c3c5551400e51efb",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57377c98c3c5551400e51efb",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57377c98c3c5551400e51efb",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e0c2bc231d4119001ac389",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.8333333333333334,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e0c2bc231d4119001ac389",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.8333333333333334,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e0c2bc231d4119001ac389",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.8333333333333334,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_288",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2948245965052688
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_288",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.2948245965052688
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_288",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.2948245965052688
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_62",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.36762360446570974
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_62",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.36762360446570974
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_62",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.36762360446570974
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5727f0b1ff5b5019007d98f3",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5727f0b1ff5b5019007d98f3",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5727f0b1ff5b5019007d98f3",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-477",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-477",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-477",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "squad",
+      "qid": "572809ab4b864d19001642ae",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572809ab4b864d19001642ae",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572809ab4b864d19001642ae",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5705e26d75f01819005e76d8",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5705e26d75f01819005e76d8",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5705e26d75f01819005e76d8",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e74d1f00c9c71400d76f70",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e74d1f00c9c71400d76f70",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e74d1f00c9c71400d76f70",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572647d0708984140094c14c",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.4,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572647d0708984140094c14c",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.4,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572647d0708984140094c14c",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.4,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5733f309d058e614000b664a",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5733f309d058e614000b664a",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5733f309d058e614000b664a",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57296fd71d0469140077943f",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57296fd71d0469140077943f",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57296fd71d0469140077943f",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_173",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.5501963501963503
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_173",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.5501963501963503
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_173",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.5501963501963503
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_363",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.28301919359293015
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_363",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.28301919359293015
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_363",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.28301919359293015
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572906e23f37b31900477f91",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572906e23f37b31900477f91",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572906e23f37b31900477f91",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-480",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-480",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-480",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "300",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "300",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "300",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "256",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "256",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "256",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "127",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "127",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "127",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-106",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-106",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-106",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "295",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "295",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "295",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-192",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-192",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-192",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_200",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.24651801448719446
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_200",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.24651801448719446
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_200",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.24651801448719446
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "573776eec3c5551400e51eea",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "573776eec3c5551400e51eea",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "573776eec3c5551400e51eea",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-572",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-572",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-572",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-517",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-517",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-517",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "130",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "130",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "130",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "140",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "140",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "140",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-218",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-218",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-218",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "88",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "88",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "88",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "431",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "431",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "431",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-988",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-988",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-988",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-299",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-299",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-299",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "113",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "113",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "113",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_332",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.26226583407671716
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_332",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.26226583407671716
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_332",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.26226583407671716
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726a3c6f1498d1400e8e5af",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726a3c6f1498d1400e8e5af",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726a3c6f1498d1400e8e5af",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-859",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-859",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-859",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-335",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-335",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-335",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_447",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.3603605068340216
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_447",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.3603605068340216
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_447",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.3603605068340216
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-149",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-149",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-149",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "478",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "478",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "478",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-4",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-4",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-4",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.19992668237758573
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.19992668237758573
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.19992668237758573
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_25",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.2984034809079478
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_25",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2984034809079478
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_25",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.2984034809079478
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "64",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "64",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "64",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-861",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-861",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-861",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_184",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.32675615632529176
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_184",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2567496312999311
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_184",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.32675615632529176
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_116",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.1806486196730099
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_116",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.1806486196730099
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_116",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.1806486196730099
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-50",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "missing_final_line"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-50",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "missing_final_line"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-50",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "missing_final_line"
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "99",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "99",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "99",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "incorrect"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "incorrect"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "incorrect"
+    },
+    {
+      "task": "squad",
+      "qid": "56de0daecffd8e1900b4b595",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56de0daecffd8e1900b4b595",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56de0daecffd8e1900b4b595",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_153",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.3856158406307364
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_153",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.3856158406307364
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_153",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.3856158406307364
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "116",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "116",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "116",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "squad",
+      "qid": "57263ea0271a42140099d7c5",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.13333333333333333,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57263ea0271a42140099d7c5",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.13333333333333333,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57263ea0271a42140099d7c5",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.13333333333333333,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "448",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "448",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "448",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "432",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "432",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "432",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "squad",
+      "qid": "57340b1bd058e614000b6869",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57340b1bd058e614000b6869",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57340b1bd058e614000b6869",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_403",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.4280461140926258
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_403",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.4280461140926258
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_403",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.4280461140926258
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e125b6e3433e1400422c6d",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.2222222222222222,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e125b6e3433e1400422c6d",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.2222222222222222,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e125b6e3433e1400422c6d",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.2222222222222222,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_417",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.3624031007751938
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_417",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.3624031007751938
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_417",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.3624031007751938
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-229",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-229",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-229",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_260",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2372432598847693
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_260",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.25646925436841406
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_260",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.25646925436841406
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "80",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "80",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "80",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "125",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "125",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "125",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "squad",
+      "qid": "56bec6ac3aeaaa14008c9401",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.8571428571428571,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56bec6ac3aeaaa14008c9401",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.8571428571428571,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56bec6ac3aeaaa14008c9401",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.8571428571428571,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "253",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "253",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "253",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "squad",
+      "qid": "571cc8815efbb31900334dee",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.8571428571428571,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "571cc8815efbb31900334dee",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.8571428571428571,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "571cc8815efbb31900334dee",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.8571428571428571,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-680",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "incorrect"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-680",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "incorrect"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-680",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "incorrect"
+    },
+    {
+      "task": "mbpp",
+      "qid": "95",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "95",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "95",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "squad",
+      "qid": "5727ff083acd2414000df1ae",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5727ff083acd2414000df1ae",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5727ff083acd2414000df1ae",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_445",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.2626705653021442
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_445",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2626705653021442
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_445",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.2626705653021442
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "284",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "284",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "284",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "392",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "392",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "392",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_67",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.20680858550316678
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_67",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.15694398926291805
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_67",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.20680858550316678
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56f86966aef2371900626055",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56f86966aef2371900626055",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56f86966aef2371900626055",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_135",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.2987363513679303
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_135",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.33143172616856825
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_135",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.33143172616856825
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726c19add62a815002e8f8a",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726c19add62a815002e8f8a",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726c19add62a815002e8f8a",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_55",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.30537634408602143
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_55",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.30537634408602143
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_55",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.30537634408602143
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "77",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "77",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "77",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-991",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-991",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-991",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.276466264525966
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.276466264525966
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.3039277701186711
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "462",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "462",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "462",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_40",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2992912236814676
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_40",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.2992912236814676
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_40",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.2992912236814676
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-232",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-232",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-232",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "squad",
+      "qid": "5733a45d4776f41900660f27",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5733a45d4776f41900660f27",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5733a45d4776f41900660f27",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "293",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "293",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "293",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_180",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.11374451374451373
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_180",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.11374451374451373
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_180",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.11374451374451373
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-649",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-649",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-649",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_48",
+      "rep": 0,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.25980392156862747
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_48",
+      "rep": 0,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.25980392156862747
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_48",
+      "rep": 0,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.25980392156862747
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57269344f1498d1400e8e441",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.7142857142857143,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57269344f1498d1400e8e441",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.7142857142857143,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57269344f1498d1400e8e441",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.7142857142857143,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "571cc8815efbb31900334dee",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.8571428571428571,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "571cc8815efbb31900334dee",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.8571428571428571,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "571cc8815efbb31900334dee",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.8571428571428571,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-991",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-991",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-991",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "293",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "293",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "293",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_243",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.1722155936561899
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_243",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.1722155936561899
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_243",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.1722155936561899
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-234",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-234",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-234",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "squad",
+      "qid": "5705e26d75f01819005e76d8",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5705e26d75f01819005e76d8",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5705e26d75f01819005e76d8",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "478",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "478",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "478",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.19992668237758573
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.19992668237758573
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_148",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.19992668237758573
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-477",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-477",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-477",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "squad",
+      "qid": "573776eec3c5551400e51eea",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "573776eec3c5551400e51eea",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "573776eec3c5551400e51eea",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "80",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "80",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "80",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-232",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-232",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-232",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-50",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "missing_final_line"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-50",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "missing_final_line"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-50",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "missing_final_line"
+    },
+    {
+      "task": "squad",
+      "qid": "572906e23f37b31900477f91",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572906e23f37b31900477f91",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572906e23f37b31900477f91",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-192",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-192",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-192",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_332",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.26226583407671716
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_332",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.26226583407671716
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_332",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.26226583407671716
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_260",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.25646925436841406
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_260",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.25646925436841406
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_260",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2372432598847693
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "140",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "140",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "140",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "squad",
+      "qid": "57263ea0271a42140099d7c5",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.13333333333333333,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57263ea0271a42140099d7c5",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.13333333333333333,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57263ea0271a42140099d7c5",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.13333333333333333,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_67",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.20680858550316678
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_67",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.15694398926291805
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_67",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.20680858550316678
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "95",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "95",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "95",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "432",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "432",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "432",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-480",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-480",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-480",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-680",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "incorrect"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-680",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "incorrect"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-680",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "incorrect"
+    },
+    {
+      "task": "mbpp",
+      "qid": "64",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "64",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "64",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "squad",
+      "qid": "5726a3c6f1498d1400e8e5af",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726a3c6f1498d1400e8e5af",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726a3c6f1498d1400e8e5af",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e0c2bc231d4119001ac389",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.8333333333333334,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e0c2bc231d4119001ac389",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.8333333333333334,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e0c2bc231d4119001ac389",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.8333333333333334,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "431",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "431",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "431",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "squad",
+      "qid": "56de0daecffd8e1900b4b595",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56de0daecffd8e1900b4b595",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56de0daecffd8e1900b4b595",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "116",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "116",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "116",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "squad",
+      "qid": "572809ab4b864d19001642ae",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572809ab4b864d19001642ae",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572809ab4b864d19001642ae",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_116",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.1806486196730099
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_116",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.1806486196730099
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_116",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.1806486196730099
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_403",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.4280461140926258
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_403",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.4280461140926258
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_403",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.4280461140926258
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_445",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.2626705653021442
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_445",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2626705653021442
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_445",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.2626705653021442
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5725f00938643c19005aced8",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5725f00938643c19005aced8",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5725f00938643c19005aced8",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-299",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-299",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-299",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "incorrect"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "incorrect"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-360",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 0.0
+      },
+      "outcome": "incorrect"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-218",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-218",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-218",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_25",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.2984034809079478
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_25",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2984034809079478
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_25",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.2984034809079478
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5730bb522461fd1900a9d013",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.8888888888888888,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5730bb522461fd1900a9d013",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.8888888888888888,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5730bb522461fd1900a9d013",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.8888888888888888,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57377c98c3c5551400e51efb",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57377c98c3c5551400e51efb",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57377c98c3c5551400e51efb",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.3039277701186711
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.276466264525966
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_414",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.276466264525966
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726c19add62a815002e8f8a",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726c19add62a815002e8f8a",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726c19add62a815002e8f8a",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5733f309d058e614000b664a",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5733f309d058e614000b664a",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5733f309d058e614000b664a",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "462",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "462",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "462",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "88",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "88",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "88",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_114",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.3804878048780488
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_114",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.3804878048780488
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_114",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.3804878048780488
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-649",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-649",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-649",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "300",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "300",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "300",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-449",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-449",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-449",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "squad",
+      "qid": "572647d0708984140094c14c",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.4,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572647d0708984140094c14c",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.4,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572647d0708984140094c14c",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.4,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-861",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-861",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-861",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_290",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.39680851063829786
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_290",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.39680851063829786
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_290",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.39680851063829786
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "448",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "448",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "448",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "471",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "471",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "471",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-509",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-509",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-509",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "125",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "125",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "125",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "squad",
+      "qid": "56f86966aef2371900626055",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56f86966aef2371900626055",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56f86966aef2371900626055",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5727ff083acd2414000df1ae",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5727ff083acd2414000df1ae",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5727ff083acd2414000df1ae",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "256",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "256",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "256",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "435",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-106",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-106",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-106",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-335",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-335",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-335",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-685",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-685",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-685",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-229",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-229",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-229",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_196",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2296561319817134
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_196",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.2296561319817134
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_196",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.2296561319817134
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-572",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-572",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-572",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-557",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-557",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-557",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-455",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-455",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-455",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-481",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-481",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-481",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "113",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "113",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "113",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-4",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-4",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-4",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_424",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.32405797101449274
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_424",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.32405797101449274
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_424",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.32405797101449274
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "141",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "squad",
+      "qid": "5730b4282461fd1900a9cfc7",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5730b4282461fd1900a9cfc7",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5730b4282461fd1900a9cfc7",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5727f0b1ff5b5019007d98f3",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5727f0b1ff5b5019007d98f3",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5727f0b1ff5b5019007d98f3",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "127",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "127",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "127",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_153",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.3856158406307364
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_153",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.3856158406307364
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_153",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.3856158406307364
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_363",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.28301919359293015
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_363",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.28301919359293015
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_363",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.28301919359293015
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_180",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.11374451374451373
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_180",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.11374451374451373
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_180",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.11374451374451373
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_417",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.3624031007751938
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_417",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.3624031007751938
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_417",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.3624031007751938
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_173",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.5501963501963503
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_173",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.5501963501963503
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_173",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.5501963501963503
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-859",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-859",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-859",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_48",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.25980392156862747
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_48",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.25980392156862747
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_48",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.25980392156862747
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_115",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.17590865118850194
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_115",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.17590865118850194
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_115",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.17590865118850194
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_447",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.3603605068340216
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_447",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.3603605068340216
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_447",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.3603605068340216
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-926",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-926",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-926",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "77",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "77",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "77",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "squad",
+      "qid": "56bec6ac3aeaaa14008c9401",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.8571428571428571,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56bec6ac3aeaaa14008c9401",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.8571428571428571,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56bec6ac3aeaaa14008c9401",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.8571428571428571,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_40",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.2992912236814676
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_40",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.2992912236814676
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_40",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2992912236814676
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "271",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "271",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "271",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "squad",
+      "qid": "56e74d1f00c9c71400d76f70",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e74d1f00c9c71400d76f70",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e74d1f00c9c71400d76f70",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "130",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "130",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "130",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_62",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.36762360446570974
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_62",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.36762360446570974
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_62",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.36762360446570974
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-517",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-517",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-517",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "99",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "99",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "99",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_55",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.30537634408602143
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_55",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.30537634408602143
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_55",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.30537634408602143
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-734",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-734",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-734",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "253",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "253",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "253",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "428",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "428",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "428",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "392",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "392",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "392",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_288",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.2948245965052688
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_288",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.2948245965052688
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_288",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2948245965052688
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-149",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-149",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-149",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "572924b53f37b31900478067",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-988",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-988",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "svamp",
+      "qid": "chal-988",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "exact_number": 1.0
+      },
+      "outcome": "correct"
+    },
+    {
+      "task": "mbpp",
+      "qid": "91",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "91",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "91",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "squad",
+      "qid": "5733a45d4776f41900660f27",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5733a45d4776f41900660f27",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5733a45d4776f41900660f27",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57296fd71d0469140077943f",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57296fd71d0469140077943f",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57296fd71d0469140077943f",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57282036ff5b5019007d9d9f",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57282036ff5b5019007d9d9f",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57282036ff5b5019007d9d9f",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_312",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.2761799026240618
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_312",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.2761799026240618
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_312",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2761799026240618
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_184",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.32675615632529176
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_184",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.2567496312999311
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_184",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.32675615632529176
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e125b6e3433e1400422c6d",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.2222222222222222,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e125b6e3433e1400422c6d",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.2222222222222222,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e125b6e3433e1400422c6d",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.2222222222222222,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_200",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.24651801448719446
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_200",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.24651801448719446
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_200",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.24651801448719446
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_135",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "rougeL": 0.33143172616856825
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_135",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "rougeL": 0.33143172616856825
+      },
+      "outcome": null
+    },
+    {
+      "task": "dialogsum",
+      "qid": "test_135",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "rougeL": 0.2987363513679303
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e0bb9f7aa994140058e6cb",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 0.2,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e0bb9f7aa994140058e6cb",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 0.2,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "56e0bb9f7aa994140058e6cb",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 0.2,
+        "exact_match": 0.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "mbpp",
+      "qid": "295",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "295",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "295",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 0.0
+      },
+      "outcome": "failed_test"
+    },
+    {
+      "task": "mbpp",
+      "qid": "284",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "284",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "mbpp",
+      "qid": "284",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "unit_tests": 1.0
+      },
+      "outcome": "pass"
+    },
+    {
+      "task": "squad",
+      "qid": "5726f4a0708984140094d6eb",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726f4a0708984140094d6eb",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "5726f4a0708984140094d6eb",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57340b1bd058e614000b6869",
+      "rep": 1,
+      "policy": "drafter",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57340b1bd058e614000b6869",
+      "rep": 1,
+      "policy": "opttree6",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    },
+    {
+      "task": "squad",
+      "qid": "57340b1bd058e614000b6869",
+      "rep": 1,
+      "policy": "opttree24",
+      "scores": {
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "outcome": null
+    }
+  ]
+}
