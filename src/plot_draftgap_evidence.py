@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from statistics import mean, median
 
 import matplotlib
 
@@ -131,9 +132,43 @@ def baseline(results, size, family, choice):
     return summary["all"], (count, draft, wall - draft, wall)
 
 
-def draw_comparisons(results, out):
+def absolute_reference_rows(results):
+    rows = {}
+    for size, _, _, _ in MODELS:
+        run = results / "tree-followup" / f"draft-mix-{size}"
+        runs = [("Scored random", run, "draft_mix")]
+        for label, family, choice in FAMILIES:
+            run, name, _ = baseline_summary(results, size, family, choice)
+            runs.append((label, run, name))
+        for label, run, name in runs:
+            _, cells = read_rows(run / "observations.jsonl")
+            if len(cells) != 240:
+                raise ValueError(f"expected 240 paired timings in {run}")
+            rows[size, label] = tuple(absolute_metrics(cells, method) for method in (name, "drafter"))
+    return rows
+
+
+def absolute_metrics(cells, method):
+    rows = [cell[method] for cell in cells]
+    wall = [row["wall_s"] for row in rows]
+    return (sum(row["n"] for row in rows) / sum(wall), mean(wall),
+            1000 * median(row["ttft_s"] for row in rows))
+
+
+def write_absolute_rows(rows, output):
+    lines = ["% Regenerate with python src/plot_draftgap_evidence.py --out-dir paper."]
+    for (size, label), (reference, draftgap) in rows.items():
+        if size == "14b" and label == "Scored random":
+            lines.append(r"\midrule")
+        values = [f"{value:.{places}f}" for places, pair in zip((2, 3, 1), zip(reference, draftgap))
+                  for value in pair]
+        lines.append(" & ".join([size.upper(), label, *values]) + r" \\")
+    output.write_text("\n".join([*lines, r"\bottomrule"]) + "\n")
+
+
+def draw_comparisons(results, absolute, out):
     fig = plt.figure(figsize=(7, 2.03))
-    title(fig, 0.005, "(a)  Request speed")
+    title(fig, 0.005, "(a)  Output throughput")
     title(fig, 0.472, "(b)  Where the time goes")
     ax_speed = fig.add_axes([0.192, 0.21, 0.218, 0.54])
     ax_cost = fig.add_axes([0.646, 0.21, 0.332, 0.54])
@@ -144,19 +179,26 @@ def draw_comparisons(results, out):
     handles.append(Line2D([], [], ls="", marker="D", color=INK, markersize=4.0, label="Net"))
     fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(0.99, 0.887), ncol=3,
                frameon=False, borderaxespad=0, handlelength=1.15, columnspacing=0.95, fontsize=8)
-    ratios = []
     cost_rows = []
     for label, family, choice in FAMILIES:
-        values = {}
         for size, size_label, _, _ in MODELS:
-            values[size], parts = baseline(results, size, family, choice)
+            _, parts = baseline(results, size, family, choice)
             cost_rows.append((label, size_label, *parts))
-        ratios.append(values)
-    ratios.append({size: load(results / "tree-robustness" / f"long-{size}" / "summary.json")
-                   ["comparisons"]["wide"]["drafter"]["all"] for size, _, _, _ in MODELS})
-    forest(ax_speed, ratios, ("OPT-Tree", "SVIP", "Static fork\n(IFEval)"),
-           (-6.5, 15.5), (-5, 0, 5, 10, 15))
-    ax_speed.set_xlabel("Speed gain (%)", labelpad=2)
+    labels = ("Scored random", "OPT-Tree", "SVIP")
+    for y, label in zip((2, 1, 0), labels):
+        for offset, (size, _, color, marker) in zip((0.14, -0.14), MODELS):
+            reference, draftgap = absolute[size, label]
+            ax_speed.plot((reference[0], draftgap[0]), (y + offset,) * 2, color=color, lw=1.1)
+            ax_speed.plot(reference[0], y + offset, marker=marker, markersize=4,
+                          markerfacecolor="white", markeredgecolor=color)
+            ax_speed.plot(draftgap[0], y + offset, marker=marker, markersize=3.3, color=color)
+    ax_speed.set(xlim=(30, 42.5), ylim=(-0.4, 2.4), xticks=(30, 34, 38, 42))
+    ax_speed.set_yticks((2, 1, 0), labels)
+    ax_speed.set_xlabel("Output throughput (tokens/s)", labelpad=2)
+    ax_speed.grid(axis="x", color=GRID, linewidth=0.55)
+    ax_speed.tick_params(axis="y", length=0, pad=4)
+    ax_speed.tick_params(axis="x", length=2, pad=2)
+    ax_speed.spines["left"].set_visible(False)
 
     positions = (3.65, 2.7, 1.3, 0.35)
     ax_cost.axvline(0, color=MUTED, linewidth=0.85)
@@ -240,7 +282,9 @@ def main():
     apply_style()
     draw_signal(args.results, args.out_dir / "draftgap-signal.pdf")
     draw_action_share(args.results, args.out_dir / "draftgap-action-share.pdf")
-    draw_comparisons(args.results, args.out_dir / "draftgap-comparisons.pdf")
+    absolute = absolute_reference_rows(args.results)
+    draw_comparisons(args.results, absolute, args.out_dir / "draftgap-comparisons.pdf")
+    write_absolute_rows(absolute, args.out_dir / "draftgap-absolute-rows.tex")
     draw_tasks(args.results, args.out_dir / "draftgap-task-comparisons.pdf")
 
 

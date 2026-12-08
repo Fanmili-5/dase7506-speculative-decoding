@@ -4,7 +4,7 @@ DASE7506 project on speculative decoding during single-GPU inference. DraftGap s
 
 To reproduce the timing tables on CPU, follow the reduction commands in the [transfer archive](results/tree-transfer/README.md) and the [follow-up archive](results/tree-followup/README.md). The report uses the [IEEEtran](https://ctan.org/pkg/ieeetran) conference class. From the repository root, rebuild it with `(cd paper && tectonic adaptive-main.tex)`. Tectonic uses Times New Roman or TeX Gyre Termes, which is available as `fonts-texgyre` on Debian and Ubuntu. TeX Live users can also build with `latexmk -pdf adaptive-main.tex` inside `paper/`.
 
-To rebuild the main-text figures from the archived runs, install `matplotlib==3.9.4` and run the following commands from the repository root. The policy key in the results archive is `drafter`.
+To rebuild the main-text figures and the absolute throughput and latency table from the archived runs, install `matplotlib==3.9.4` and run the following commands from the repository root. The policy key in the results archive is `drafter`.
 
 ```bash
 python src/plot_draftgap_overview.py --out paper/draftgap-overview.pdf
