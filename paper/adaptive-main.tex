@@ -37,7 +37,7 @@ We test the value of matching a shape to a prefix at two levels. A live randomiz
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{draftgap-overview.pdf}
-\caption{\textbf{DraftGap in one round.} (A) The first draft forward produces a margin. The example shows the frozen 8B lookup for a warm cache, with rounded cutoffs and equal-width display bins. (B) A six-token chain takes six draft calls. An early fork covers two paths in three calls. (C) Both layouts occupy seven target rows. The masks show the packed block, with the cached prefix also visible to every row. A four-token chain uses two padding rows.}
+\caption{DraftGap in one decoding round. (a) The first draft forward supplies a margin. The 8B warm-cache example shows rounded cutoffs and categorical bins. (b) With a synchronized draft cache, the six-token chain takes six forwards and the early fork takes three. Squares mark the root. (c) The target uses seven packed rows. Every row also sees the cached prefix. A four-token chain uses two padding rows.}
 \label{fig:draftgap}
 \end{figure*}
 \input{adaptive-tree-method.tex}
@@ -70,19 +70,31 @@ In the timing screen, a seven-row tree verification takes a median of 33.45\,ms 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{draftgap-signal.pdf}
-\caption{\textbf{What the first draft score contributes.} (a) Paired calibration costs with a synchronized draft cache, grouped by first-step margin. Rings mark selected actions. (b) Held-out all-request speed versus equally scored random selection (120 prompts per target) and one-round time-per-token gain versus a count-matched assignment (142 and 140 reachable prefix states at 8B and 14B). Whiskers show 95\% prompt-bootstrap intervals.}
+\caption{Role of the first draft score. (a) Paired calibration costs with a synchronized draft cache, grouped by first-step margin. Rings mark selected actions. (b) Held-out speed relative to equally scored random selection (120 prompts per target) and one-round time-per-token gain relative to a count-matched assignment (142 and 140 reachable prefix states at 8B and 14B). Whiskers show 95\% prompt-bootstrap intervals.}
 \label{fig:draftgap-signal}
 \end{figure*}
 \InputIfFileExists{adaptive-tree-transfer-results.tex}{}{}
 \InputIfFileExists{adaptive-tree-sampling-results.tex}{}{}
 \InputIfFileExists{adaptive-tree-followup-results.tex}{}{}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{draftgap-action-share.pdf}
+\caption{Realized draft shapes on 120 held-out prompts per target. Each task shows DraftGap above its equally scored randomized control. Counts omit the first fork and target-only rounds.}
+\label{fig:draftgap-action-share}
+\end{figure}
 \InputIfFileExists{adaptive-tree-opttree-results.tex}{}{}
-\InputIfFileExists{adaptive-tree-svip-results.tex}{}{}
-\begin{figure*}[t]
+\begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{draftgap-comparisons.pdf}
-\caption{\textbf{End-to-end speed and execution cost.} (a) Request gains with paired 95\% intervals on 120 greedy prompts for OPT-Tree and SVIP, and 46 IFEval prompts for the static fork. (b) Mean latency changes on token-identical pairs. Diamonds give total changes. Gray bars include prefill, verification, and other time outside the draft path. Negative changes favor DraftGap.}
+\caption{End-to-end speed and execution cost. (a) Request gains with paired 95\% intervals on 120 greedy prompts for OPT-Tree and SVIP, and 46 IFEval prompts for the static fork. (b) Mean latency changes on token-identical pairs. Diamonds give total changes. Gray bars include prefill, verification, and other time outside the draft path. Negative changes favor DraftGap.}
 \label{fig:draftgap-cost}
+\end{figure*}
+\InputIfFileExists{adaptive-tree-svip-results.tex}{}{}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{draftgap-task-comparisons.pdf}
+\caption{Per-task request speed of DraftGap relative to (a) the OPT-Tree adaptation and (b) the SVIP reimplementation. Both panels use the same axis and 30 held-out prompts per task, with two timing repeats per prompt. Whiskers show pointwise 95\% prompt-bootstrap intervals. Positive values favor DraftGap.}
+\label{fig:draftgap-task-comparisons}
 \end{figure*}
 \InputIfFileExists{adaptive-tree-robustness-results.tex}{}{}
 
@@ -107,7 +119,7 @@ We test serial requests on one GPU and one model family, with 30 prompts per tas
 The first draft prediction guides chain-or-fork selection. DraftGap is about 5\% faster than equally scored random routing, and its fixed-prefix advantage persists at matched action counts. On our Qwen3 executor it outpaces adapted OPT-Tree, while estimates against reimplemented SVIP span parity. The static fork is faster on the longer IFEval workload, including length-matched pairs. The tested skip rule yields no end-to-end gain with a cheaper target-only step.
 
 \IfFileExists{contributions.tex}{\input{contributions.tex}}{}
-\IEEEtriggeratref{9}
+\IEEEtriggeratref{4}
 \begin{thebibliography}{99}
 \bibitem{leviathan} Y. Leviathan, M. Kalman, and Y. Matias. \href{https://proceedings.mlr.press/v202/leviathan23a.html}{Fast inference from transformers via speculative decoding}. ICML, 2023.
 \bibitem{opttree} J. Wang et al. \href{https://aclanthology.org/2025.tacl-1.8/}{OPT-Tree: Speculative decoding with adaptive draft tree structure}. TACL 13, 188--199, 2025.
