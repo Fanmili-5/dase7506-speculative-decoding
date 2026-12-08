@@ -4,7 +4,7 @@ DASE7506 project on speculative decoding during single-GPU inference. The select
 
 To reproduce the timing tables on CPU, follow the reduction commands in the [transfer archive](results/tree-transfer/README.md) and the [follow-up archive](results/tree-followup/README.md). Rebuilding the PDF requires Tectonic. From the repository root, run `(cd paper && tectonic adaptive-main.tex)`.
 
-The formal transfer test and follow-up controls contain 17,912 per-request timing records across the two targets, covering 366 distinct evaluation prompts. The records preserve generated token IDs, wall time and draft action counts for each request. Detailed `steps` sequences are archived for 702 pilot and smoke-test requests under [original measurements](results/adaptive-tree). The [8B](results/adaptive-tree/tree-frozen-probe-8b) and [14B](results/adaptive-tree/tree-frozen-probe-14b) fixed-prefix experiments record each tested action and its one-round timing. For a fresh diagnostic run, `src/adaptive_tree_study.py --trace` also saves the complete draft-round sequence.
+The formal transfer test and follow-up controls contain 18,872 per-request timing records across the two targets, covering 366 distinct evaluation prompts. The records preserve generated token IDs, wall time and draft action counts for each request. Detailed `steps` sequences are archived for 702 pilot and smoke-test requests under [original measurements](results/adaptive-tree). The [8B](results/adaptive-tree/tree-frozen-probe-8b) and [14B](results/adaptive-tree/tree-frozen-probe-14b) fixed-prefix experiments record each tested action and its one-round timing. For a fresh diagnostic run, `src/adaptive_tree_study.py --trace` also saves the complete draft-round sequence.
 
 ## Reproduce the dataset-transfer experiment
 
@@ -136,6 +136,18 @@ for size in 8b 14b; do
     --prompts runs/followup-cohorts/test.jsonl --tokenizer "$model/tokenizer.json" \
     --reference "$chosen" --native opttree6 --out "$run/quality.json"
 done
+```
+
+## Reproduce the SVIP comparison
+
+The [SVIP protocol](paper/adaptive-tree-svip-protocol.md) implements the
+published entropy stopping rule from Zhang et al. (EMNLP 2025) using the
+same pretrained models and CUDA Graph draft backend. The comparison uses
+the shared follow-up calibration and test cohorts. The [SVIP archive](results/tree-svip)
+includes calibration timings, held-out timings, token agreement and quality.
+
+```bash
+bash src/run_tree_svip.sh runs/followup-cohorts
 ```
 
 The earlier RTX 4080 SUPER study measures when a small drafter repays its runtime cost. It includes fixed widths, target-side logit and hidden-state controls, a warmed CUDA Graph crossover, and the fixed-verifier-shape experiment. [Earlier setup and protocol](paper/adaptive-protocol.md) · [Earlier adaptive measurements](results/adaptive-4080)

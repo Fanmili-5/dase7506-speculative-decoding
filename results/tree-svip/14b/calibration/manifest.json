@@ -1,0 +1,185 @@
+{
+  "target": "models/target14",
+  "draft": "models/draft",
+  "draft_graph": 4096,
+  "cap": 192,
+  "max_draft": 40,
+  "threshold_candidates": [
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "route": {
+    "cutoffs": [
+      2.2916666666666665,
+      9.791666666666666
+    ],
+    "actions": [
+      [
+        "wide",
+        "wide",
+        "wide"
+      ],
+      [
+        "chain6",
+        "chain6",
+        "wide"
+      ],
+      [
+        "chain6",
+        "chain6",
+        "wide"
+      ]
+    ],
+    "pooled_actions": [
+      "chain6",
+      "chain6",
+      "wide"
+    ],
+    "cells": [
+      [
+        {
+          "prefixes": 21,
+          "cost_ms_token": {
+            "chain4": 40.162158431485295,
+            "chain6": 40.82201642851378,
+            "wide": 33.92983342592533,
+            "wide_late": 39.09671016037464
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 21,
+          "cost_ms_token": {
+            "chain4": 45.66409372879813,
+            "chain6": 45.42702115301428,
+            "wide": 39.20831096072037,
+            "wide_late": 44.279498513787985
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 12,
+          "cost_ms_token": {
+            "chain4": 63.678940339013934,
+            "chain6": 69.24603794786063,
+            "wide": 38.09183814953412,
+            "wide_late": 64.54388368874788
+          },
+          "used_pooled": false
+        }
+      ],
+      [
+        {
+          "prefixes": 25,
+          "cost_ms_token": {
+            "chain4": 22.898458810523152,
+            "chain6": 22.635180653343276,
+            "wide": 23.843055869313492,
+            "wide_late": 22.846695291353207
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 25,
+          "cost_ms_token": {
+            "chain4": 26.715371208265424,
+            "chain6": 26.110934326425195,
+            "wide": 28.27749756732206,
+            "wide_late": 26.544299743631306
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 3,
+          "cost_ms_token": {
+            "chain4": 54.002219904214144,
+            "chain6": 56.85140362338108,
+            "wide": 35.01622658222914,
+            "wide_late": 55.32944475611051
+          },
+          "used_pooled": true
+        }
+      ],
+      [
+        {
+          "prefixes": 27,
+          "cost_ms_token": {
+            "chain4": 19.22744941111887,
+            "chain6": 17.732557482444324,
+            "wide": 21.124762961907045,
+            "wide_late": 19.294596757390536
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 27,
+          "cost_ms_token": {
+            "chain4": 22.277099764323793,
+            "chain6": 20.064034940090757,
+            "wide": 24.84558355950174,
+            "wide_late": 22.6421417464735
+          },
+          "used_pooled": false
+        },
+        {
+          "prefixes": 0,
+          "cost_ms_token": {
+            "chain4": 54.002219904214144,
+            "chain6": 56.85140362338108,
+            "wide": 35.01622658222914,
+            "wide_late": 55.32944475611051
+          },
+          "used_pooled": true
+        }
+      ]
+    ]
+  },
+  "route_sha256": "975452f9b4ff3216f9aa0c76b423025fde86f79fa97272ed0f07c9c0112770c9",
+  "device": "NVIDIA GeForce RTX 4080 SUPER",
+  "device_uuid": "9a138bf9-42c8-38bf-ef62-61b50f63b386",
+  "provenance": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "transformers": "4.57.1",
+    "source_sha256": {
+      "adaptive_tree.py": "9ef6001bc730b6964057ededcdb5bcc3cc11071cdb86d20cf1e1fd4edc94ec6f",
+      "adaptive_tree_study.py": "acd7f810cc31a5743420a609117a0216ecbecf06df0ec98bdea60e53862d541d",
+      "adaptive_tree_profile.py": "83ee0e753244a6b43dceebfb5427a71b842b733720577e1d8b897bee2516d29b",
+      "adaptive_decode.py": "fbbabfc201f85a323bf6f54e1b8f998342c632f2f18e65cd0b2251ebbfafaa98",
+      "adaptive_graph_draft.py": "621ed9a620e4e5b0c6906710fe315f3d6180b6f46b5f2a2f78482ce146834fb5",
+      "adaptive_study.py": "451c1b7f2974f8fc9d4f3318642981ea642cf6607a7ec0f0dda6f0b3365822b9",
+      "benchmark.py": "09d2503f8242416f35a06898591c43796f20c91087e0c388c5e7d97cb7b37cd3",
+      "extension.py": "e9f83235e1670716528c5df1215b1cf72f0dd9b124f18145e26a67365c23141e",
+      "run_svip_comparison.py": "de7b0a19f9c92c25cd69ca99f09978f7ea14644e4f7bffb9211752a9f6a3752f",
+      "run_opttree_comparison.py": "5028d7606ca7e90a19814216dda2964912c6c0611f73a45fe45af9cbb1ddd4e6"
+    }
+  },
+  "prompts_sha256": "e6faec4e9c544b48bfaf7b52a710b3bfb56db32df25772bf9836fdddeb633ea1",
+  "selected": [
+    "mbpp::57",
+    "mbpp::408",
+    "mbpp::453",
+    "mbpp::11",
+    "svamp::chal-665",
+    "svamp::chal-626",
+    "svamp::chal-754",
+    "svamp::chal-117",
+    "dialogsum::test_464",
+    "dialogsum::test_352",
+    "dialogsum::test_429",
+    "dialogsum::test_293",
+    "squad::5727efabff5b5019007d98e6",
+    "squad::57094a79efce8f15003a7dc7",
+    "squad::572fc41f947a6a140053cc82",
+    "squad::57284d484b864d1900164900"
+  ],
+  "policies": [
+    "svip0.2",
+    "svip0.3",
+    "svip0.4",
+    "svip0.5"
+  ],
+  "reps": 2
+}
