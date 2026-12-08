@@ -13,7 +13,7 @@ from matplotlib.ticker import MaxNLocator
 
 POLICIES = ("wide", "wide_late", "feedback", "feedback_locus", "target", "pooled", "drafter")
 LABELS = ("Early fork", "Delayed fork", "Feedback", "Feedback + fork position", "Target-gap policy",
-          "Cache-only policy", "Draft-gap policy")
+          "Cache-only policy", "DraftGap")
 
 
 def plot(configs, output):

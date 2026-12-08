@@ -1,9 +1,9 @@
 \subsection{Comparison with OPT-Tree}
-Calibration selects 24 nodes at 8B and 60 nodes at 14B. On the same 120 follow-up prompts, draft-gap is 11.5\% and 7.6\% faster than these settings. With a seven-row verifier for both methods, the gains are 21.8\% and 17.4\% (Table~\ref{tab:opttree}). The 14B DialogSum interval spans parity against tuned OPT-Tree, while the other tuned per-task intervals favor draft-gap.
+Calibration selects 24 nodes at 8B and 60 nodes at 14B. On the same 120 follow-up prompts, DraftGap is 11.5\% and 7.6\% faster than these settings. With a seven-row verifier for both methods, the gains are 21.8\% and 17.4\% (Table~\ref{tab:opttree}). The 14B DialogSum interval spans parity against tuned OPT-Tree, while the other tuned per-task intervals favor DraftGap.
 
 \begin{table}[t]
 \centering
-\caption{Draft-gap speed over OPT-Tree on shared Qwen3 infrastructure. Each target has 240 pairs from 120 prompts. Brackets give pointwise 95\% intervals.}
+\caption{DraftGap speed over OPT-Tree on shared Qwen3 infrastructure. Each target has 240 pairs from 120 prompts. Brackets give pointwise 95\% intervals.}
 \label{tab:opttree}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -18,4 +18,4 @@ Six nodes & $1.218\;[1.194,1.239]$ & $1.174\;[1.154,1.193]$ \\
 \end{tabular}
 \end{table}
 
-Against tuned OPT-Tree, outputs agree on 208 and 214 of 240 pairs. On those identical continuations, draft-gap makes more verifier calls while reducing measured draft time by 28.8\% and 27.3\%. At 8B the calls rise from 1,410 to 2,172 and draft time falls from 146.5 to 104.2 seconds. At 14B the changes are 1,446 to 2,334 calls and 169.5 to 123.2 seconds. The timings include tree search and the respective cache reuse strategies. At 8B only DialogSum ROUGE-L changes against tuned OPT-Tree ($+0.0037$). At 14B the paired changes include $-3.3$ percentage points in MBPP pass rate and $+3.3$ in SQuAD exact match. The intervals include zero for all quality differences against tuned OPT-Tree.
+Against tuned OPT-Tree, outputs agree on 208 and 214 of 240 pairs. On those identical continuations, DraftGap makes more verifier calls while reducing measured draft time by 28.8\% and 27.3\%. At 8B the calls rise from 1,410 to 2,172 and draft time falls from 146.5 to 104.2 seconds. At 14B the changes are 1,446 to 2,334 calls and 169.5 to 123.2 seconds. The timings include tree search and the respective cache reuse strategies. At 8B only DialogSum ROUGE-L changes against tuned OPT-Tree ($+0.0037$). At 14B the paired changes include $-3.3$ percentage points in MBPP pass rate and $+3.3$ in SQuAD exact match. The intervals include zero for all quality differences against tuned OPT-Tree.

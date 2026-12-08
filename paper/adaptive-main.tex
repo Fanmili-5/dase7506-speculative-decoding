@@ -4,35 +4,46 @@
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{1em}
 \setlength{\emergencystretch}{1.2em}
+\hyphenation{draftgap}
 \raggedbottom
 \newcommand{\teamname}{DASE7506 project team}
 \InputIfFileExists{team.tex}{}{}
-\newcommand{\papertitle}{Chain or Fork? An Adaptive Draft-Shape Selector for Speculative Decoding}
-\title{Chain or Fork?\\An Adaptive Draft-Shape Selector for Speculative Decoding}
+\newcommand{\papertitle}{Chain or Fork? Adaptive Speculative Decoding with DraftGap}
+\title{Chain or Fork?\\Adaptive Speculative Decoding with DraftGap}
 \hypersetup{pdftitle={\papertitle}}
 \author{\teamname}
 \date{DASE7506 course project}
 
+\makeatletter
+\newcommand{\makeoverviewtitle}{%
+  \twocolumn[{%
+    \@maketitle
+    \begin{minipage}{\textwidth}
+      \begin{abstract}
+      \input{adaptive-tree-headline.tex}
+      Code, pinned inputs, and measurements are available at \url{https://github.com/Fanmili-5/dase7506-speculative-decoding}.
+      \end{abstract}
+    \end{minipage}\par\medskip
+    \begin{minipage}{\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{draftgap-overview.pdf}
+      \def\@captype{figure}%
+      \caption{\textbf{DraftGap.} The first draft step supplies a logit margin. On warm rounds, a frozen table combines the margin with the starting cache lag to select a chain or an early fork. The target verifies either shape in seven packed rows. The right panel shows all-request speed ratios and paired 95\% intervals on 120 held-out greedy prompts against the equally scored randomized selector, adapted OPT-Tree, and reimplemented SVIP.}
+      \label{fig:draftgap}
+    \end{minipage}\par\vspace{0.85em}%
+  }]%
+}
+\makeatother
+
 \begin{document}
-\maketitle
-\begin{abstract}
-\input{adaptive-tree-headline.tex}
-Code, pinned inputs, and measurements are available at \url{https://github.com/Fanmili-5/dase7506-speculative-decoding}.
-\end{abstract}
+\makeoverviewtitle
 
 \section{Introduction}
 Speculative decoding trades small-model drafting for fewer large-model verification steps \cite{leviathan}. A chain spends its proposal budget on depth. A fork covers an alternative path and can advance both branches in parallel. This choice trades drafting time against the number of tokens committed per target call. Existing methods search over trees, reallocate nodes during expansion, or stop a chain based on draft entropy \cite{opttree,talon,svip}. With one frozen drafter and a fixed verifier width, can the first draft prediction select a faster shape at each prefix?
 
-We present \emph{draft-gap}, a selector that reads the top-two logit margin from the first draft forward, which also supplies the initial proposal. A frozen calibration table combines this margin with the round's starting cache lag and chooses a chain or an early fork. On warm rounds, a small margin favors an early fork, which can cover two continuations in fewer serial draft forwards. A large margin favors a deeper chain, which can commit more tokens per target call. The target verifies both shapes through the same seven-row interface and determines every token committed.
+We present \emph{DraftGap}, a selector that reads the top-two logit margin from the first draft forward, which also supplies the initial proposal (Fig.~\ref{fig:draftgap}). A frozen table combines this margin with the round's starting cache lag. On warm rounds, a small margin favors an early fork, which can cover two continuations in fewer serial draft forwards. A large margin favors a deeper chain, which can commit more tokens per target call. The target verifies both shapes through the same seven-row interface and determines every token committed.
 
 We test the value of matching a shape to a prefix at two levels. A live randomized control pays the same scoring overhead over full requests. At fixed prefixes, we also hold the action counts constant. Comparing calibrated OPT-Tree and SVIP on the same Qwen3 models, GPU, and prompts shows how the selector shifts time between drafting and verification. Separate tests examine whether the benefit carries to another generation setting and whether a simple pre-draft skip rule saves time.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{adaptive-tree-shapes.pdf}
-\caption{Six-node templates studied. Each verifier call also reads the committed root. The live selector uses the early fork or a chain of four or six tokens. The delayed fork is a control.}
-\label{fig:topologies}
-\end{figure}
 
 \section{Decoding algorithm}
 \input{adaptive-tree-method.tex}
@@ -42,7 +53,7 @@ We test the value of matching a shape to a prefix at two levels. A live randomiz
 We use the frozen Qwen3-0.6B drafter and Qwen3-8B and Qwen3-14B targets with pinned BF16 weights and matching token IDs \cite{qwen}. We measure batch-size-one greedy decoding on an RTX 4080 SUPER reporting 32,760 MiB with PyTorch 2.8.0, CUDA 12.8, and Transformers 4.57.1. The target uses SDPA, with a causal mask for ordinary decoding or a branch-ancestor mask for the packed modes. We use HumanEvalFix Python repair, GSM8K arithmetic, and Spec-Bench summarization \cite{octo,gsm,specbench}, with a 192-token output limit and standard stop tokens for confirmation. Request time includes prefill, cache maintenance, draft proposals and verification. Model loading, graph capture and tokenization precede timing. Each method runs twice per prompt in reversed order, with method rotations across prompts.
 
 \paragraph{Calibration, controls and comparisons.}
-Five hashed examples per task are reserved for calibration. We select the best native draft width among 2, 4, 6 and 8 by total wall time per generated token. To fit the target-gap and draft-gap controls, we intervene at 0, 6, 14, 28, 48 and 76 tokens along the shaped target continuation. Each candidate round starts from the same committed prefix under a specified draft-cache lag. The timer includes catch-up. We fit one-step cost tables on probes whose emitted tokens agree with that continuation, and use pooled actions for sparse score bins. The confirmation uses fresh prompts from positions 24 onward in the original confirmation pool, with 20 per task for 8B and the first 12 of those for 14B. The question identities and all controls are fixed before timing.
+Five hashed examples per task are reserved for calibration. We select the best native draft width among 2, 4, 6 and 8 by total wall time per generated token. To fit the target-gap and DraftGap controls, we intervene at 0, 6, 14, 28, 48 and 76 tokens along the shaped target continuation. Each candidate round starts from the same committed prefix under a specified draft-cache lag. The timer includes catch-up. We fit one-step cost tables on probes whose emitted tokens agree with that continuation, and use pooled actions for sparse score bins. The confirmation uses fresh prompts from positions 24 onward in the original confirmation pool, with 20 per task for 8B and the first 12 of those for 14B. The question identities and all controls are fixed before timing.
 
 Ordinary target-only decoding provides the unconditional reference. A seven-row target-only control measures the influence of sharing the verifier shape. Fixed chains, static early and delayed forks, the fork with its alternative acceptance disabled, the feedback policy and its fork-position variant isolate the sources of any improvement. The cost-calibrated policy uses a target score before drafting. Its pooled comparison uses the same cache costs and action set. A separate control uses the draft score after the first draft forward. In the 14B run, a four-token eager drafter shares the same target and requests as its CUDA Graph counterpart.
 
@@ -77,7 +88,7 @@ Raptor uses acceptance length, frontier gap and deep waste from the last verific
 We test one request at a time, on one GPU and one model family. The published-baseline comparisons use 30 prompts per task. OPT-Tree uses the authors' search in a Qwen3 adapter. SVIP is evaluated using its published threshold grid on our short-output workload. Mask and query shapes can change BF16 arithmetic and the resulting text \cite{vega}. The original 8B native and padded target-only variants agree on 82 of 120 pairs, and the padded variant runs at $0.866\times$ native wall speed. Conditioning on exact agreement selects a subset of prompts. IFEval changes both task and cap, may truncate answers, and measures timing and token agreement. First-token latency measures first-round completion in our Python executor. Production executors and continuous batching require separate measurements.
 
 \section{Conclusion}
-Reading the first draft prediction once can guide the choice between a chain and a fork. Draft-gap improves request speed by about 5\% over an equally scored randomized selector, and fixed-prefix tests favor the score at matched action counts. On our Qwen3 executor, draft-gap outpaces adapted OPT-Tree search with less draft time. Against the SVIP reimplementation the speed estimates are close to one. The static fork is faster on the longer IFEval workload, including length-matched pairs. The tested pre-draft skip rule yields no end-to-end gain, even with a cheaper target-only step.
+Reading the first draft prediction once can guide the choice between a chain and a fork. DraftGap improves request speed by about 5\% over an equally scored randomized selector, and fixed-prefix tests favor the score at matched action counts. On our Qwen3 executor, DraftGap outpaces adapted OPT-Tree search with less draft time. Against the SVIP reimplementation the speed estimates are close to one. The static fork is faster on the longer IFEval workload, including length-matched pairs. The tested pre-draft skip rule yields no end-to-end gain, even with a cheaper target-only step.
 
 \IfFileExists{contributions.tex}{\input{contributions.tex}}{}
 \begin{thebibliography}{99}
