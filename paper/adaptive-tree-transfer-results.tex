@@ -20,6 +20,8 @@ Feedback over static early fork & $1.010\;[0.998,1.022]$ & $1.024\;[1.010,1.038]
 Target-gap over tuned native chain & $1.053\;[1.040,1.065]$ & $1.064\;[1.049,1.079]$ \\
 Draft-gap over feedback & $1.032\;[1.022,1.043]$ & $1.032\;[1.018,1.046]$ \\
 Draft-gap over target-gap & $1.027\;[1.017,1.038]$ & $1.018\;[1.006,1.030]$ \\
+Draft-gap over static early fork & $1.042\;[1.032,1.052]$ & $1.056\;[1.043,1.070]$ \\
+Draft-gap over native confidence stopping & $1.057\;[1.044,1.071]$ & $1.045\;[1.029,1.060]$ \\
 \midrule
 Feedback over tuned native chain on MBPP & $1.023\;[1.005,1.041]$ & $1.049\;[1.030,1.066]$ \\
 \hspace{1em}on SVAMP & $1.050\;[1.027,1.073]$ & $1.040\;[1.017,1.064]$ \\
@@ -29,14 +31,14 @@ Feedback over tuned native chain on MBPP & $1.023\;[1.005,1.041]$ & $1.049\;[1.0
 \end{tabular}
 \end{table*}
 
-The draft-gap advantage over basic feedback persists on identical outputs at both sizes ($1.031\times$ on 390 pairs per target). On these 8B pairs its proposal-path time is 204.7 seconds versus 214.4 and it takes 4,254 verifier calls versus 4,340. On 14B the proposal-path time rises slightly from 227.3 to 229.3 seconds, and verifier calls fall from 4,668 to 4,324. This mirrors the original work breakdown. The action menu and the information available when each policy decides both contribute to the comparison.
+The draft-gap advantage over basic feedback persists on identical outputs ($1.031\times$ on 390 pairs per target). Proposal-path time falls from 214.4 to 204.7 seconds at 8B, while at 14B it rises from 227.3 to 229.3 seconds and verifier calls fall from 4,668 to 4,324. The draft-gap comparisons to the static fork and confidence stopping are post-hoc contrasts on the same archived transfer runs. Both fitted target-gap tables selected a draft action on every eligible transfer round, so their speed ratios do not measure successful draft avoidance.
 
 \subsection{Which action produces the gain?}
 Table~\ref{tab:factorial} isolates the switching and skipping toggles. With skipping disabled, the shape toggle improves all-request speed by 8.7\% on 8B and 7.3\% on 14B over the shared-shape six-token chain. On the four-way identical cohort, the corresponding ratios are $1.080\times$ ($[1.064,1.097]$, 194 prompts) and $1.067\times$ ($[1.048,1.086]$, 191 prompts). In this cohort, the shape toggle adds 300 verifier calls on 8B and 258 on 14B. Proposal-path time drops from 253.0 to 212.7 seconds on 8B and from 258.7 to 214.8 on 14B, offsetting the extra target work. The full controller's advantage over the static early fork is clearer at 14B. A secondary comparison with the skip disabled gives $1.012\times$ against the static early fork on 8B ($[0.9998,1.0237]$) and $1.031\times$ on 14B ($[1.018,1.044]$).
 
 \begin{table}[t]
 \centering
-\caption{All-request factorial contrasts at the same verifier shape. The 95\% intervals for the four-way exact cohort show the same pattern.}
+\caption{All-request factorial contrasts with a seven-row verifier. The shape reference is a fixed six-token chain with the same skip setting. The skip reference is the same shape policy with skipping disabled. Table~\ref{tab:transfer} uses a separately tuned native four-token chain.}
 \label{tab:factorial}
 \scriptsize
 \begin{tabular}{@{}lcc@{}}

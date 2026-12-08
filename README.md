@@ -37,6 +37,15 @@ cd paper && tectonic adaptive-main.tex
 
 The original confirmation manifests pin their historical source. To use the same source that generated the original runs, check out commit `842692e94285066c6fe4c777e338f6b703367f65`. The original observations also work with the current analysis scripts.
 
+The direct comparisons of draft-gap with the static early fork and native confidence stopping use the archived 200-prompt transfer data. In the output of the commands below, read `comparisons.wide.drafter.all` and `comparisons.confidence_chain.drafter.all` for the all-request ratios and intervals.
+
+```bash
+for size in 8b 14b; do
+  python src/adaptive_tree_summary.py "results/tree-transfer/test-$size/observations.jsonl" \
+    --baselines wide confidence_chain --out "/tmp/dase7506-static-controls-$size.json"
+done
+```
+
 ## Reproduce the routing controls
 
 The [follow-up protocol](paper/adaptive-tree-followup-protocol.md) uses 120 new
