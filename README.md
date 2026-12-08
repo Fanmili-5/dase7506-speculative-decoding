@@ -1,6 +1,8 @@
 # Can a small draft model speed up a larger language model?
 
-DASE7506 project on speculative decoding during single-GPU inference. The final study asks when the target should call an external drafter and how it should spend six draft nodes. The target can skip a round, use a deep chain, or explore two branches in one verification pass. [Report PDF](paper/adaptive-main.pdf) · [Report source](paper/adaptive-main.tex) · [Original tree study](paper/adaptive-tree-protocol.md) · [Original measurements](results/adaptive-tree) · [Dataset-transfer protocol](paper/adaptive-tree-transfer-protocol.md) · [Dataset-transfer measurements](results/tree-transfer) · [Follow-up measurements](results/tree-followup)
+DASE7506 project on speculative decoding during single-GPU inference. The report separately tests a rule that skips an external drafter before a round and a confidence rule that chooses the draft shape after the first forward. [Report PDF](paper/adaptive-main.pdf) · [Report source](paper/adaptive-main.tex) · [Original tree study](paper/adaptive-tree-protocol.md) · [Original measurements](results/adaptive-tree) · [Dataset-transfer protocol](paper/adaptive-tree-transfer-protocol.md) · [Dataset-transfer measurements](results/tree-transfer) · [Follow-up measurements](results/tree-followup)
+
+To reproduce the timing tables on CPU, follow the reduction commands in the [transfer archive](results/tree-transfer/README.md) and the [follow-up archive](results/tree-followup/README.md). Rebuilding the PDF requires Tectonic. From the repository root, run `(cd paper && tectonic adaptive-main.tex)`.
 
 ## Reproduce the dataset-transfer experiment
 
@@ -32,7 +34,6 @@ for size in 8b 14b; do
     --native "$(cat "runs/tree-transfer/native-width-$size.txt")" --out "$result/quality.json"
 done
 python src/adaptive_tree_tradeoff.py results/adaptive-tree > /tmp/dase7506-routing-tradeoff.json
-cd paper && tectonic adaptive-main.tex
 ```
 
 The original confirmation manifests pin their historical source. To use the same source that generated the original runs, check out commit `842692e94285066c6fe4c777e338f6b703367f65`. The original observations also work with the current analysis scripts.
