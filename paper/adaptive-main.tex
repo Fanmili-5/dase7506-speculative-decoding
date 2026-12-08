@@ -7,8 +7,8 @@
 \raggedbottom
 \newcommand{\teamname}{DASE7506 project team}
 \InputIfFileExists{team.tex}{}{}
-\newcommand{\papertitle}{Chain, Fork, or Skip? Speculative Decoding with a Fixed-Shape Verifier}
-\title{\papertitle}
+\newcommand{\papertitle}{Chain or Fork? An Adaptive Draft-Shape Selector for Speculative Decoding}
+\title{Chain or Fork?\\An Adaptive Draft-Shape Selector for Speculative Decoding}
 \hypersetup{pdftitle={\papertitle}}
 \author{\teamname}
 \date{DASE7506 course project}
@@ -16,12 +16,12 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We test two decisions in speculative decoding with a frozen external drafter. Before its first forward, can the target use prior verification feedback to save time by skipping it? After that forward, can draft confidence guide the choice of proposal shape? \input{adaptive-tree-headline.tex}
+We study an adaptive draft-shape selector for speculative decoding with a frozen external drafter. After its first forward in each round, the selector uses draft confidence and cache lag to choose a chain or a fork. The target verifies both shapes through the same seven-row interface. \input{adaptive-tree-headline.tex}
 Source, pinned inputs, setup instructions and per-request data are in the \href{https://github.com/Fanmili-5/dase7506-speculative-decoding}{public Git repository}.
 \end{abstract}
 
 \section{Research question}
-Can the target's recent acceptance history identify rounds where skipping an external drafter saves time? When a draft round does start, can its first-step confidence improve the allocation of the remaining proposal work? Before drafting, the skip rule sees only completed verification rounds. After the first draft forward, the confidence rule chooses a chain or a fork for the current round. The target's verifier determines which tokens to commit in either case. Holding the verifier shape fixed lets us distinguish savings from the proposal shape itself, gains from selecting a shape at a particular prefix, and the cost of omitting a draft. We measure request latency, exact token agreement and task quality.
+Can one external drafter use its first prediction to select a faster proposal shape for each decoding round? Our selector chooses a chain or a fork after the first draft forward. The target determines which tokens to commit. Holding its verification shape fixed lets us separate the cost of a draft shape from the benefit of choosing that shape at a particular prefix. A separate experiment tests whether recent target acceptance history can identify rounds where skipping the draft entirely saves time. We measure request latency, exact token agreement and task quality.
 
 The payoff depends on draft runtime. An eager four-token drafter achieved $0.839\times$ target-only speed at 8B and $1.166\times$ at 14B. At 8B, capturing draft forwards in CUDA Graphs brought the ratio to $1.276\times$. In a separate warmed crossover, graph drafting reached $1.497\times$ eager drafting on 36 equal-output pairs. We therefore use tuned CUDA Graph chains as our reference.
 
@@ -67,7 +67,7 @@ Raptor directly precedes feedback-driven topology adaptation. It takes acceptanc
 The main experiments cover one active request at a time, one GPU type, and one model family. Per-task estimates have 50 transfer and 30 follow-up prompts, which gives limited precision for short responses. Different mask and query shapes can change BF16 arithmetic and therefore change the continuation \cite{vega}. For the two original 8B target-only executions, the native and padded variants share 82 of 120 continuations. The padded variant runs at $0.866\times$ native wall speed across all pairs. An exact-token subset conditions on agreement and can favor particular tasks or texts. All-request timing can include different continuations. Our first-token metric measures completion of the first round in our Python executor. Comparisons with learned routers and variable-budget tree search require a shared implementation. Serving-level streaming and continuous batching require their own measurements.
 
 \section{Conclusion}
-The two-rejection skip rule shows no end-to-end gain from withholding a draft call, even with a cheaper one-row target step. Using acceptance feedback to switch shapes improves on a tuned chain. Its benefit over a randomized chain--fork mixture remains uncertain. Once the draft has started, the first forward's confidence improves end-to-end speed by about 5\% over computing and discarding that score. It also improves one-round throughput when action counts are held fixed. These results support using current draft confidence to allocate proposal work. Finding a reliable decision rule for when to start a draft call remains open under our setup.
+The draft-shape selector improves end-to-end speed by about 5\% over computing and discarding draft confidence. It also improves one-round throughput when action counts are held fixed. Switching shapes from prior acceptance alone improves on a tuned chain, with uncertain benefit over a randomized chain--fork mixture. The two-rejection skip rule shows no end-to-end gain, even with a cheaper one-row target step. Finding a reliable decision rule for when to start a draft call remains open under our setup.
 
 \IfFileExists{contributions.tex}{\input{contributions.tex}}{}
 \begin{thebibliography}{99}

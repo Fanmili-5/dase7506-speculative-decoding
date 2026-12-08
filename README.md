@@ -1,8 +1,10 @@
-# Can a small draft model speed up a larger language model?
+# Chain or Fork? An Adaptive Draft-Shape Selector for Speculative Decoding
 
-DASE7506 project on speculative decoding during single-GPU inference. The report separately tests a rule that skips an external drafter before a round and a confidence rule that chooses the draft shape after the first forward. [Report PDF](paper/adaptive-main.pdf) · [Report source](paper/adaptive-main.tex) · [Original tree study](paper/adaptive-tree-protocol.md) · [Original measurements](results/adaptive-tree) · [Dataset-transfer protocol](paper/adaptive-tree-transfer-protocol.md) · [Dataset-transfer measurements](results/tree-transfer) · [Follow-up measurements](results/tree-followup)
+DASE7506 project on speculative decoding during single-GPU inference. The selector chooses a chain or a fork after the first draft forward using draft confidence and cache lag. A separate experiment tests whether skipping a draft before that forward saves time. [Report PDF](paper/adaptive-main.pdf) · [Report source](paper/adaptive-main.tex) · [Original tree study](paper/adaptive-tree-protocol.md) · [Original measurements](results/adaptive-tree) · [Dataset-transfer protocol](paper/adaptive-tree-transfer-protocol.md) · [Dataset-transfer measurements](results/tree-transfer) · [Follow-up measurements](results/tree-followup)
 
 To reproduce the timing tables on CPU, follow the reduction commands in the [transfer archive](results/tree-transfer/README.md) and the [follow-up archive](results/tree-followup/README.md). Rebuilding the PDF requires Tectonic. From the repository root, run `(cd paper && tectonic adaptive-main.tex)`.
+
+The transfer and follow-up archives contain 12,320 per-request timing records across the two targets. These records preserve generated token IDs, wall time and draft action counts for each request. Detailed `steps` sequences are archived for 702 pilot and smoke-test requests under [original measurements](results/adaptive-tree). The [8B](results/adaptive-tree/tree-frozen-probe-8b) and [14B](results/adaptive-tree/tree-frozen-probe-14b) fixed-prefix experiments record each tested action and its one-round timing. For a fresh diagnostic run, `src/adaptive_tree_study.py --trace` also saves the complete draft-round sequence.
 
 ## Reproduce the dataset-transfer experiment
 
