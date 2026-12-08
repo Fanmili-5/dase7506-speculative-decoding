@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study an adaptive draft-shape selector for speculative decoding with a frozen external drafter. After its first forward in each round, the selector uses draft confidence and cache lag to choose a chain or a fork. The target verifies both shapes through the same seven-row interface. \input{adaptive-tree-headline.tex}
+We study an adaptive draft-shape selector for speculative decoding with a frozen external drafter. The selector starts with a fork. In subsequent rounds it uses the first draft prediction's confidence to choose a chain or a fork. The target verifies both shapes through the same seven-row interface. \input{adaptive-tree-headline.tex}
 Source, pinned inputs, setup instructions and per-request data are in the \href{https://github.com/Fanmili-5/dase7506-speculative-decoding}{public Git repository}.
 \end{abstract}
 
@@ -58,16 +58,17 @@ In the timing screen, the median condition-level cost of one seven-row tree veri
 \InputIfFileExists{adaptive-tree-transfer-results.tex}{}{}
 \InputIfFileExists{adaptive-tree-sampling-results.tex}{}{}
 \InputIfFileExists{adaptive-tree-followup-results.tex}{}{}
+\InputIfFileExists{adaptive-tree-robustness-results.tex}{}{}
 
 \section{Related work and limitations}
 Speculative decoding amortizes multiple target steps through greedy verification or an acceptance rule that preserves the target's sampling distribution \cite{leviathan}. BanditSpec adapts settings from observed feedback, while CurveK models throughput over widths \cite{bandit,curvek}. TurboSpec adjusts proposal and verification lengths at the batch level and can disable speculation when serving load makes it costly \cite{turbo}. OPT-Tree allocates a draft tree using predicted acceptance. TALON uses draft confidence during tree expansion to reallocate a fixed node budget \cite{opttree,talon}. Our confidence rule uses only the first draft forward to select from a fixed menu of shapes. AdaptiveSpec combines draft confidence and acceptance history to vary tree budgets and includes a strict-match dynamic-only setting \cite{adaptivespec}.
 
 Raptor directly precedes feedback-driven topology adaptation. It takes acceptance length, frontier gap and deep waste from the last verification to adjust tree depth, width and budget in vision-language decoding \cite{raptor}. SpecRouter routes over target-only execution, chains and trees with learned estimates of each action's payoff and cost \cite{specrouter}. We use one frozen external drafter and a fixed seven-row verifier to test a discrete skip, chain, or fork rule. Static forks, randomized mixtures with the same scoring cost, and fixed-prefix action swaps distinguish gains from the shape itself and gains from choosing that shape at a particular state. A native single-row intervention isolates the verification cost of skipping. Woo and Kim verify packed trees and repair KV within a static NPU graph \cite{woo}. The original graph-versus-eager effect is an execution control consistent with Kim et al.\ \cite{runtime}.
 
-The main experiments cover one active request at a time, one GPU type, and one model family. Per-task estimates have 50 transfer and 30 follow-up prompts, which gives limited precision for short responses. Different mask and query shapes can change BF16 arithmetic and therefore change the continuation \cite{vega}. For the two original 8B target-only executions, the native and padded variants share 82 of 120 continuations. The padded variant runs at $0.866\times$ native wall speed across all pairs. An exact-token subset conditions on agreement and can favor particular tasks or texts. All-request timing can include different continuations. Our first-token metric measures completion of the first round in our Python executor. Comparisons with learned routers and variable-budget tree search require a shared implementation. Serving-level streaming and continuous batching require their own measurements.
+The main experiments cover one active request at a time, one GPU type, and one model family. Per-task estimates have 50 transfer and 30 follow-up prompts, which gives limited precision for short responses. Different mask and query shapes can change BF16 arithmetic and therefore change the continuation \cite{vega}. The original 8B native and padded target-only variants share 82 of 120 continuations. The padded variant runs at $0.866\times$ native wall speed across all pairs. An exact-token subset conditions on agreement and can favor particular tasks or texts. The IFEval test changes both task and output cap and can truncate answers. Its timings and token comparisons do not score instruction following. Our first-token metric measures completion of the first round in our Python executor. Comparisons with learned routers and variable-budget tree search require a shared implementation. Serving-level streaming and continuous batching require their own measurements.
 
 \section{Conclusion}
-The draft-shape selector improves end-to-end speed by about 5\% over equally scored randomized choice. It also improves speed over an equally scored cache-only policy and improves one-round throughput when action counts are held fixed. Switching shapes from prior acceptance alone improves on a tuned chain, with uncertain benefit over a randomized chain--fork mixture. The two-rejection skip rule shows no end-to-end gain, even with a cheaper one-row target step. Finding a reliable decision rule for when to start a draft call remains open under our setup.
+The draft-shape selector improves end-to-end speed by about 5\% over equally scored randomized choice and by 4.2\% and 9.1\% over a cache-only policy that omits the score. It improves on the static fork at temperature 0.7. The static fork is faster at both target sizes on the longer-answer workload, including when both policies reach 512 tokens. The two-rejection skip rule shows no end-to-end gain, even with a cheaper one-row target step. Finding a reliable decision rule for when to start a draft call remains open under our setup.
 
 \IfFileExists{contributions.tex}{\input{contributions.tex}}{}
 \begin{thebibliography}{99}
@@ -98,6 +99,7 @@ The draft-shape selector improves end-to-end speed by about 5\% over equally sco
 \bibitem{squad} P. Rajpurkar et al. \href{https://aclanthology.org/D16-1264/}{SQuAD: 100,000+ questions for machine comprehension of text}. EMNLP, 2016.
 \bibitem{dynamic} Hugging Face. \href{https://huggingface.co/blog/dynamic_speculation_lookahead}{Faster assisted generation with dynamic speculation}, 2024.
 }{}
+\bibitem{ifeval} J. Zhou et al. \href{https://arxiv.org/abs/2311.07911}{Instruction-following evaluation for large language models}. arXiv:2311.07911, 2023.
 \end{thebibliography}
 \clearpage
 \appendix

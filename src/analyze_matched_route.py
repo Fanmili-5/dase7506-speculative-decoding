@@ -103,8 +103,11 @@ def bootstrap(task_groups, measure, draws):
     return result
 
 
-def analyze(directory, draws):
+def analyze(directory, draws, omit_seeded_long_lag=False):
     prompts, total = prefix_blocks(directory / "observations.jsonl")
+    if omit_seeded_long_lag:
+        prompts = {key: [state for state in states if state[0][1] != 1] for key, states in prompts.items()}
+        prompts = {key: states for key, states in prompts.items() if states}
     route = json.loads((directory / "manifest.json").read_text())["frozen_route"]
     results = {}
     for signal in ("target", "drafter"):
@@ -118,12 +121,32 @@ def analyze(directory, draws):
             "prompts": len(prompts), "comparisons": results}
 
 
+def cutoff_sensitivity(directory, draws):
+    prompts, _ = prefix_blocks(directory / "observations.jsonl")
+    table = json.loads((directory / "manifest.json").read_text())["frozen_route"]["drafter"]
+    results = []
+    for factor in (0.8, 1.0, 1.2):
+        cutoffs = [factor * value for value in table["cutoffs"]]
+        groups = assignments(prompts, {**table, "cutoffs": cutoffs}, "drafter")
+        contrast = bootstrap(groups, lambda sample: compare_cache_only(sample, table["pooled_actions"]), draws)
+        results.append({"factor": factor, "cutoffs": cutoffs, **contrast})
+    return {"prompts": len(prompts), "eligible_prefix_states": sum(map(len, prompts.values())),
+            "over_cache_only": results}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="Directory containing the archived frozen-probe runs")
     parser.add_argument("--out", type=Path, required=True)
+    analysis = parser.add_mutually_exclusive_group()
+    analysis.add_argument("--cutoff-sensitivity", action="store_true")
+    analysis.add_argument("--omit-seeded-long-lag", action="store_true")
     args = parser.parse_args()
-    result = {size: analyze(args.root / f"tree-frozen-probe-{size}", 4000) for size in ("8b", "14b")}
+    result = {}
+    for size in ("8b", "14b"):
+        directory = args.root / f"tree-frozen-probe-{size}"
+        result[size] = (cutoff_sensitivity(directory, 4000) if args.cutoff_sensitivity
+                        else analyze(directory, 4000, args.omit_seeded_long_lag))
     args.out.write_text(json.dumps(result, indent=2) + "\n")
 
 

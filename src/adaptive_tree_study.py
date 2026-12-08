@@ -21,7 +21,7 @@ from benchmark import append, digest
 NATIVE = {"ar": 0, "fixed2": 2, "fixed4": 4, "fixed6": 6, "fixed8": 8, "fixed16": 16}
 PACKED = ("ar-shaped", "chain2", "chain4", "chain6", "chain6_skip", "wide", "wide_top1", "wide_late",
           "feedback", "feedback_locus", "feedback_shape", "feedback_skip_native", "shape_mix",
-          "target", "pooled", "drafter")
+          "target", "pooled", "drafter", "cache_lag", "cache_lag_scored")
 EAGER = {"eager4": 4, "eager8": 8}
 CONFIDENCE_CHAIN = "confidence_chain"
 
@@ -86,7 +86,8 @@ def main():
     if not math.isfinite(args.temperature) or args.temperature < 0 or (args.temperature and greedy_only.intersection(args.policies)):
         parser.error("temperature must be finite and nonnegative, and eager and confidence-chain baselines are greedy only")
     route = json.loads(args.route.read_text()) if args.route else None
-    if {"target", "pooled", "drafter"}.intersection(args.policies) and not route:
+    calibrated = {"target", "pooled", "drafter", "cache_lag", "cache_lag_scored"}
+    if calibrated.intersection(args.policies) and not route:
         parser.error("calibrated policies need a frozen profile")
     examples = select_examples(args)
     mix = json.loads(args.mix_profile.read_text()) if args.mix_profile else {}
@@ -132,14 +133,22 @@ def main():
             finally:
                 decoder.graph_draft = graph
         kwargs = {}
+        topology = "ar" if mode == "ar-shaped" else mode
         if mode in {"target", "pooled"}:
             kwargs["cutoffs"] = route["cutoffs"]
             kwargs["actions"] = route["actions"] if mode == "target" else [route["pooled_actions"]] * 3
-        elif mode == "drafter":
-            kwargs = {"cutoffs": route["drafter"]["cutoffs"], "actions": route["drafter"]["actions"]}
+        elif mode in {"drafter", "cache_lag", "cache_lag_scored"}:
+            profile = route["drafter"]
+            if mode == "cache_lag":
+                kwargs["actions"] = profile["pooled_actions"]
+            else:
+                topology = "drafter"
+                kwargs["cutoffs"] = profile["cutoffs"]
+                kwargs["actions"] = (profile["actions"] if mode == "drafter"
+                                     else [profile["pooled_actions"]] * len(profile["actions"]))
         elif mode == "shape_mix":
             kwargs["mix_probability"] = mix[task]
-        return packed.run_topology(tokens, cap=cap, mode="ar" if mode == "ar-shaped" else mode,
+        return packed.run_topology(tokens, cap=cap, mode=topology,
                                    temperature=args.temperature, seed=seed, **kwargs)
 
     for mode in args.policies:

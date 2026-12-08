@@ -1,0 +1,78 @@
+{
+  "pairs": 92,
+  "cap": 512,
+  "details": {
+    "drafter": {
+      "median_tokens": 512.0,
+      "cap_requests": 72
+    },
+    "wide": {
+      "median_tokens": 512.0,
+      "cap_requests": 68
+    },
+    "cache_lag": {
+      "median_tokens": 512.0,
+      "cap_requests": 68
+    }
+  },
+  "comparisons": {
+    "wide": {
+      "capped_pairs": 68,
+      "capped_timing": {
+        "speedup": 0.983435004528263,
+        "ci95": [
+          0.9728269288582708,
+          0.9944570411748609
+        ],
+        "pairs": 68,
+        "prompts": 34
+      },
+      "capped_work": {
+        "wide": {
+          "n": 34816,
+          "rounds": 13304,
+          "draft_ms": 493600.07691569626,
+          "wall_s": 940.4332811068743
+        },
+        "drafter": {
+          "n": 34816,
+          "rounds": 12816,
+          "draft_ms": 521119.76293846965,
+          "wall_s": 956.2739548385143
+        }
+      },
+      "median_common_prefix_tokens": 170.0,
+      "pairs_sharing_first_192_tokens": 44,
+      "exact_pairs": 6
+    },
+    "cache_lag": {
+      "capped_pairs": 68,
+      "capped_timing": {
+        "speedup": 0.9875285551107057,
+        "ci95": [
+          0.9767128588116178,
+          0.998397622449649
+        ],
+        "pairs": 68,
+        "prompts": 34
+      },
+      "capped_work": {
+        "cache_lag": {
+          "n": 34816,
+          "rounds": 13304,
+          "draft_ms": 494250.38344599307,
+          "wall_s": 944.3478369116783
+        },
+        "drafter": {
+          "n": 34816,
+          "rounds": 12816,
+          "draft_ms": 521119.76293846965,
+          "wall_s": 956.2739548385143
+        }
+      },
+      "median_common_prefix_tokens": 170.0,
+      "pairs_sharing_first_192_tokens": 44,
+      "exact_pairs": 6
+    }
+  }
+}

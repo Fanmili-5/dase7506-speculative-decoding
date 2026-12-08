@@ -24,7 +24,8 @@ in each follow-up test summary.
   in those manifests is available at commit `ad30858`.
 - `cache-control-*` pairs the complete selector with a policy that chooses
   by cache lag alone. Both compute confidence, start from the same cold-cache
-  fork, and use the actions calibrated before either runs.
+  fork, and use the actions calibrated before either runs. The source pinned
+  by these timing manifests is available at commit `eccdb0a`.
 
 Recompute the timing tables on CPU from the repository root. The checks leave
 the archived results unchanged.

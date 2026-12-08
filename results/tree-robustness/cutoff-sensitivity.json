@@ -1,0 +1,104 @@
+{
+  "8b": {
+    "prompts": 24,
+    "eligible_prefix_states": 260,
+    "over_cache_only": [
+      {
+        "factor": 0.8,
+        "cutoffs": [
+          1.6333333333333333,
+          7.5
+        ],
+        "speedup": 1.082408610940194,
+        "routed_ms_per_token": 22.788549571802875,
+        "pooled_ms_per_token": 24.666522287356905,
+        "states_with_different_actions": 181,
+        "ci95": [
+          1.0367608974621074,
+          1.1261905403337498
+        ]
+      },
+      {
+        "factor": 1.0,
+        "cutoffs": [
+          2.0416666666666665,
+          9.375
+        ],
+        "speedup": 1.0790137962477966,
+        "routed_ms_per_token": 22.86024736025916,
+        "pooled_ms_per_token": 24.666522287356905,
+        "states_with_different_actions": 167,
+        "ci95": [
+          1.036005426335081,
+          1.12237791947719
+        ]
+      },
+      {
+        "factor": 1.2,
+        "cutoffs": [
+          2.4499999999999997,
+          11.25
+        ],
+        "speedup": 1.0722129362265507,
+        "routed_ms_per_token": 23.005245930128428,
+        "pooled_ms_per_token": 24.666522287356905,
+        "states_with_different_actions": 155,
+        "ci95": [
+          1.0357267227020936,
+          1.109480949159934
+        ]
+      }
+    ]
+  },
+  "14b": {
+    "prompts": 24,
+    "eligible_prefix_states": 256,
+    "over_cache_only": [
+      {
+        "factor": 0.8,
+        "cutoffs": [
+          1.8333333333333333,
+          7.833333333333333
+        ],
+        "speedup": 1.0428816281125923,
+        "routed_ms_per_token": 24.1077374045011,
+        "pooled_ms_per_token": 25.14151643451695,
+        "states_with_different_actions": 45,
+        "ci95": [
+          1.0111512861841108,
+          1.080683432033995
+        ]
+      },
+      {
+        "factor": 1.0,
+        "cutoffs": [
+          2.2916666666666665,
+          9.791666666666666
+        ],
+        "speedup": 1.0609146378531562,
+        "routed_ms_per_token": 23.69796356603466,
+        "pooled_ms_per_token": 25.14151643451695,
+        "states_with_different_actions": 60,
+        "ci95": [
+          1.0219154521174267,
+          1.1027063883663601
+        ]
+      },
+      {
+        "factor": 1.2,
+        "cutoffs": [
+          2.7499999999999996,
+          11.749999999999998
+        ],
+        "speedup": 1.0584179277106835,
+        "routed_ms_per_token": 23.753864873488176,
+        "pooled_ms_per_token": 25.14151643451695,
+        "states_with_different_actions": 65,
+        "ci95": [
+          1.020184588930844,
+          1.101417464130785
+        ]
+      }
+    ]
+  }
+}

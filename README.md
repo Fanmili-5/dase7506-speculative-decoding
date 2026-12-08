@@ -1,10 +1,10 @@
 # Chain or Fork? An Adaptive Draft-Shape Selector for Speculative Decoding
 
-DASE7506 project on speculative decoding during single-GPU inference. The selector chooses a chain or a fork after the first draft forward using draft confidence and cache lag. A separate experiment tests whether skipping a draft before that forward saves time. [Report PDF](paper/adaptive-main.pdf) · [Report source](paper/adaptive-main.tex) · [Original tree study](paper/adaptive-tree-protocol.md) · [Original measurements](results/adaptive-tree) · [Dataset-transfer protocol](paper/adaptive-tree-transfer-protocol.md) · [Dataset-transfer measurements](results/tree-transfer) · [Follow-up measurements](results/tree-followup)
+DASE7506 project on speculative decoding during single-GPU inference. The selector starts with an early fork. In later rounds, it uses the confidence from the first draft forward to choose a chain or a fork. A separate experiment tests whether skipping a draft before that forward saves time. [Report PDF](paper/adaptive-main.pdf) · [Report source](paper/adaptive-main.tex) · [Original tree study](paper/adaptive-tree-protocol.md) · [Original measurements](results/adaptive-tree) · [Dataset-transfer protocol](paper/adaptive-tree-transfer-protocol.md) · [Dataset-transfer measurements](results/tree-transfer) · [Follow-up measurements](results/tree-followup)
 
 To reproduce the timing tables on CPU, follow the reduction commands in the [transfer archive](results/tree-transfer/README.md) and the [follow-up archive](results/tree-followup/README.md). Rebuilding the PDF requires Tectonic. From the repository root, run `(cd paper && tectonic adaptive-main.tex)`.
 
-The transfer and follow-up archives contain 13,280 per-request timing records across the two targets. These records preserve generated token IDs, wall time and draft action counts for each request. Detailed `steps` sequences are archived for 702 pilot and smoke-test requests under [original measurements](results/adaptive-tree). The [8B](results/adaptive-tree/tree-frozen-probe-8b) and [14B](results/adaptive-tree/tree-frozen-probe-14b) fixed-prefix experiments record each tested action and its one-round timing. For a fresh diagnostic run, `src/adaptive_tree_study.py --trace` also saves the complete draft-round sequence.
+The formal transfer test and follow-up controls contain 16,472 per-request timing records across the two targets, covering 366 distinct evaluation prompts. The records preserve generated token IDs, wall time and draft action counts for each request. Detailed `steps` sequences are archived for 702 pilot and smoke-test requests under [original measurements](results/adaptive-tree). The [8B](results/adaptive-tree/tree-frozen-probe-8b) and [14B](results/adaptive-tree/tree-frozen-probe-14b) fixed-prefix experiments record each tested action and its one-round timing. For a fresh diagnostic run, `src/adaptive_tree_study.py --trace` also saves the complete draft-round sequence.
 
 ## Reproduce the dataset-transfer experiment
 
@@ -40,12 +40,12 @@ python src/adaptive_tree_tradeoff.py results/adaptive-tree > /tmp/dase7506-routi
 
 The original confirmation manifests pin their historical source. To use the same source that generated the original runs, check out commit `842692e94285066c6fe4c777e338f6b703367f65`. The original observations also work with the current analysis scripts.
 
-The direct comparisons of draft-gap with the static early fork and native confidence stopping use the archived 200-prompt transfer data. In the output of the commands below, read `comparisons.wide.drafter.all` and `comparisons.confidence_chain.drafter.all` for the all-request ratios and intervals.
+The direct comparisons of draft-gap with the ordinary target, tuned native chain, static early fork and native confidence stopping use the archived 200-prompt transfer data. Read `comparisons.<baseline>.drafter.all` for the all-request ratios and intervals.
 
 ```bash
 for size in 8b 14b; do
   python src/adaptive_tree_summary.py "results/tree-transfer/test-$size/observations.jsonl" \
-    --baselines wide confidence_chain --out "/tmp/dase7506-static-controls-$size.json"
+    --baselines ar fixed4 wide confidence_chain --out "/tmp/dase7506-static-controls-$size.json"
 done
 ```
 
@@ -86,6 +86,33 @@ for size in 8b 14b; do
 done
 python src/analyze_matched_route.py results/adaptive-tree --out /tmp/dase7506-prefix-matched.json
 ```
+
+## Reproduce the score-cost, sampling and longer-answer tests
+
+The [robustness archive](results/tree-robustness) records the extra three-policy
+greedy control, coupled sampling tests and the longer-output IFEval workload.
+Use the same model checkpoints and runtime as the transfer tests. These
+experiments keep the draft selector and its calibration frozen.
+
+```bash
+bash src/run_tree_robustness.sh runs/followup-cohorts/test.jsonl
+mkdir -p runs/ifeval
+curl -fL 'https://huggingface.co/datasets/google/IFEval/resolve/966cd89545d6b6acfd7638bc708b98261ca58e84/ifeval_input_data.jsonl' \
+  -o runs/ifeval/input.jsonl
+python src/prepare_tree_long.py runs/ifeval/input.jsonl --out runs/ifeval/long.jsonl
+bash src/run_tree_long.sh runs/ifeval/long.jsonl
+for size in 8b 14b; do
+  model=models/target
+  if [[ "$size" == 14b ]]; then model=models/target14; fi
+  run="runs/tree-robustness/sampling-$size"
+  python src/score_tree_transfer.py "$run/observations.jsonl" \
+    --prompts runs/tree-robustness/sampling-prompts.jsonl \
+    --tokenizer "$model/tokenizer.json" --native fixed4 --out "$run/quality.json"
+done
+```
+
+The long-answer test uses the original instructions and checks timing and
+token agreement. Its output length cap can truncate a response.
 
 The earlier RTX 4080 SUPER study measures when a small drafter repays its runtime cost. It includes fixed widths, target-side logit and hidden-state controls, a warmed CUDA Graph crossover, and the fixed-verifier-shape experiment. [Earlier setup and protocol](paper/adaptive-protocol.md) · [Earlier adaptive measurements](results/adaptive-4080)
 

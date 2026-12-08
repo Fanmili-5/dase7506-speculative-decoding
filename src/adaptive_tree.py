@@ -201,6 +201,8 @@ class TreeDecoder(Decoder):
             elif mode in {"target", "pooled"}:
                 regime = 1 if margin is None else sum(margin >= cutoff for cutoff in cutoffs)
                 action = actions[regime][lag_bin]
+            elif mode == "cache_lag":
+                action = actions[lag_bin]
             elif mode == "drafter" and remaining > 1:
                 prepared = self._prepare_draft(committed, draft_cache)
                 gap = logit_gap(prepared[0])
