@@ -18,6 +18,8 @@ Native single-row skip over shape-only feedback & $0.992\;[0.979,1.004]$ & $0.99
 \midrule
 Draft-gap over equally scored random mixture & $1.049\;[1.034,1.064]$ & $1.051\;[1.040,1.063]$ \\
 \hspace{1em}on identical token sequences & $1.046\;[1.034,1.058]$ & $1.051\;[1.039,1.062]$ \\
+Draft-gap over equally scored cache-only selection & $1.045\;[1.034,1.057]$ & $1.091\;[1.076,1.106]$ \\
+\hspace{1em}on identical token sequences & $1.046\;[1.034,1.057]$ & $1.087\;[1.072,1.103]$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -41,3 +43,5 @@ A retrospective comparison removes the confidence score and uses the lowest-cost
 The corresponding live-feedback intervention retains 118 and 119 prefixes, but none of its 18 and 19 strata contain both routed actions. The cache explains this coupling. In a continuing round of depth $d$ with $h$ accepted proposals, the target commits $h+1$ tokens, while the drafter retains $\min(h+1,d)$ cached rows from that round. The one-row lag therefore identifies full acceptance for this policy. Permuting the actions at a fixed lag leaves their assignment unchanged, so this check provides no independent estimate of the binary feedback benefit. The live randomized mixture is the relevant end-to-end comparison for that policy.
 
 Draft-gap retains its advantage on live requests when both policies pay to read the score (Table~\ref{tab:followup}). Three of the four tasks favor draft-gap on both targets, with SQuAD intervals spanning parity. On the 234 and 238 exact-output pairs, it reduces 8B verification rounds from 2,724 to 2,602 and measured draft time from 130.9 to 124.1 seconds. For 14B, the changes are 2,883 to 2,748 rounds and 154.4 to 145.6 seconds. Realized per-task action shares differ by up to 10.5 and 8.3 percentage points, so the request-level comparison includes the policy's effect on action frequencies. The fixed-prefix result supplies the separate equal-count check.
+
+In the separate cache-only rerun on the same 120 prompts, draft-gap improves aggregate speed at both sizes (Table~\ref{tab:followup}). The speed advantage persists on 238 and 236 exact-output pairs at 8B and 14B. At 8B, verification rounds fall from 3,094 to 2,714 on identical outputs, while measured draft time rises from 126.1 to 128.5 seconds. At 14B, draft time falls from 168.3 to 144.2 seconds. The per-task intervals include parity for DialogSum at 8B and for MBPP and SQuAD at 14B.

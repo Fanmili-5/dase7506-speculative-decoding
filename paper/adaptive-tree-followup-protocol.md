@@ -55,3 +55,12 @@ fork and otherwise uses a frozen randomized assignment. Interleave this with the
 rule on two repeats per prompt. Report the action frequencies actually used,
 all-request speed and agreement-conditioned speed. This tests whether the
 usefulness of the draft signal extends from a fixed prefix to a live request.
+
+For an end-to-end cache-only ablation, use the same 120 prompts, cap, and
+paired two-repeat order. Both policies execute the first draft forward and
+calculate the confidence score in every draft round. The cache-only policy uses the
+pooled actions calibrated within each cache bucket, with the same action
+menu and cold-cache fork as draft-gap. This follow-up was specified after
+the single-round cache-only results and before these request-level timings.
+Use all-request timing as the main estimate and report the exact-token
+subset separately. Bootstrap over prompts within task with repeats paired.

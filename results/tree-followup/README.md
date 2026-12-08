@@ -20,7 +20,11 @@ in each follow-up test summary.
   with the cache-only action pooled over confidence in each calibration lag
   bucket. This comparison measures one-round throughput at fixed prefixes.
 - `draft-mix-*` compares live draft confidence to a task-specific random
-  mixture with the same confidence-computation overhead.
+  mixture with the same confidence-computation overhead. The source recorded
+  in those manifests is available at commit `ad30858`.
+- `cache-control-*` pairs the complete selector with a policy that chooses
+  by cache lag alone. Both compute confidence, start from the same cold-cache
+  fork, and use the actions calibrated before either runs.
 
 Recompute the timing tables on CPU from the repository root. The checks leave
 the archived results unchanged.
@@ -30,14 +34,16 @@ the archived results unchanged.
 work=$(mktemp -d)
 for size in 8b 14b; do
   test_dir="results/tree-followup/test-$size"
-  mix_dir="results/tree-followup/draft-mix-$size"
   prefix="results/tree-followup/feedback-assignment-$size.json"
   python src/analyze_tree_followup.py test "$test_dir/observations.jsonl" \
     --out "$work/test-$size.json"
   cmp "$test_dir/summary.json" "$work/test-$size.json"
-  cp -R "$mix_dir" "$work/"
-  python src/run_draft_mix_control.py --out "$work/draft-mix-$size" --reduce-only
-  cmp "$mix_dir/summary.json" "$work/draft-mix-$size/summary.json"
+  for control in draft-mix cache-control; do
+    run_dir="results/tree-followup/$control-$size"
+    cp -R "$run_dir" "$work/"
+    python src/run_draft_mix_control.py --out "$work/$control-$size" --reduce-only
+    cmp "$run_dir/summary.json" "$work/$control-$size/summary.json"
+  done
   cp "$prefix" "$work/"
   python src/profile_feedback_assignment.py --out "$work/feedback-assignment-$size.json" --reduce-only
   cmp "$prefix" "$work/feedback-assignment-$size.json"

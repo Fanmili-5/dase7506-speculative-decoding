@@ -4,7 +4,7 @@ DASE7506 project on speculative decoding during single-GPU inference. The select
 
 To reproduce the timing tables on CPU, follow the reduction commands in the [transfer archive](results/tree-transfer/README.md) and the [follow-up archive](results/tree-followup/README.md). Rebuilding the PDF requires Tectonic. From the repository root, run `(cd paper && tectonic adaptive-main.tex)`.
 
-The transfer and follow-up archives contain 12,320 per-request timing records across the two targets. These records preserve generated token IDs, wall time and draft action counts for each request. Detailed `steps` sequences are archived for 702 pilot and smoke-test requests under [original measurements](results/adaptive-tree). The [8B](results/adaptive-tree/tree-frozen-probe-8b) and [14B](results/adaptive-tree/tree-frozen-probe-14b) fixed-prefix experiments record each tested action and its one-round timing. For a fresh diagnostic run, `src/adaptive_tree_study.py --trace` also saves the complete draft-round sequence.
+The transfer and follow-up archives contain 13,280 per-request timing records across the two targets. These records preserve generated token IDs, wall time and draft action counts for each request. Detailed `steps` sequences are archived for 702 pilot and smoke-test requests under [original measurements](results/adaptive-tree). The [8B](results/adaptive-tree/tree-frozen-probe-8b) and [14B](results/adaptive-tree/tree-frozen-probe-14b) fixed-prefix experiments record each tested action and its one-round timing. For a fresh diagnostic run, `src/adaptive_tree_study.py --trace` also saves the complete draft-round sequence.
 
 ## Reproduce the dataset-transfer experiment
 
@@ -79,6 +79,10 @@ for size in 8b 14b; do
     --route "results/adaptive-tree/tree-profile-$size/route.json" \
     --calibration "results/tree-transfer/test-$size/observations.jsonl" \
     --out "runs/tree-followup/draft-mix-$size"
+  python src/run_draft_mix_control.py --control cache_only --target "$model" \
+    --prompts runs/followup-cohorts/test.jsonl \
+    --route "results/adaptive-tree/tree-profile-$size/route.json" \
+    --out "runs/tree-followup/cache-control-$size"
 done
 python src/analyze_matched_route.py results/adaptive-tree --out /tmp/dase7506-prefix-matched.json
 ```

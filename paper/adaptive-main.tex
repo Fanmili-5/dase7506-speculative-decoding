@@ -67,12 +67,12 @@ Raptor directly precedes feedback-driven topology adaptation. It takes acceptanc
 The main experiments cover one active request at a time, one GPU type, and one model family. Per-task estimates have 50 transfer and 30 follow-up prompts, which gives limited precision for short responses. Different mask and query shapes can change BF16 arithmetic and therefore change the continuation \cite{vega}. For the two original 8B target-only executions, the native and padded variants share 82 of 120 continuations. The padded variant runs at $0.866\times$ native wall speed across all pairs. An exact-token subset conditions on agreement and can favor particular tasks or texts. All-request timing can include different continuations. Our first-token metric measures completion of the first round in our Python executor. Comparisons with learned routers and variable-budget tree search require a shared implementation. Serving-level streaming and continuous batching require their own measurements.
 
 \section{Conclusion}
-The draft-shape selector improves end-to-end speed by about 5\% over computing and discarding draft confidence. It also improves one-round throughput when action counts are held fixed. Switching shapes from prior acceptance alone improves on a tuned chain, with uncertain benefit over a randomized chain--fork mixture. The two-rejection skip rule shows no end-to-end gain, even with a cheaper one-row target step. Finding a reliable decision rule for when to start a draft call remains open under our setup.
+The draft-shape selector improves end-to-end speed by about 5\% over equally scored randomized choice. It also improves speed over an equally scored cache-only policy and improves one-round throughput when action counts are held fixed. Switching shapes from prior acceptance alone improves on a tuned chain, with uncertain benefit over a randomized chain--fork mixture. The two-rejection skip rule shows no end-to-end gain, even with a cheaper one-row target step. Finding a reliable decision rule for when to start a draft call remains open under our setup.
 
 \IfFileExists{contributions.tex}{\input{contributions.tex}}{}
 \begin{thebibliography}{99}
-\small
-\setlength{\itemsep}{0.75pt}
+\footnotesize
+\setlength{\itemsep}{0.5pt}
 \raggedright
 \bibitem{leviathan} Y. Leviathan, M. Kalman, and Y. Matias. \href{https://proceedings.mlr.press/v202/leviathan23a.html}{Fast inference from transformers via speculative decoding}. ICML, 2023.
 \bibitem{qwen} A. Yang et al. \href{https://arxiv.org/abs/2505.09388}{Qwen3 technical report}. arXiv:2505.09388, 2025.
