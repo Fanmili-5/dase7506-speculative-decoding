@@ -1,0 +1,79 @@
+\onecolumn
+\section{Detailed transfer and robustness results}
+\label{app:extra-results}
+Tables~\ref{tab:transfer}--\ref{tab:robustness} give the full timing and task-quality breakdowns for the transfer and robustness runs.
+
+\begin{table}[!ht]
+\centering
+\caption{End-to-end transfer speed ratios and pointwise 95\% prompt-bootstrap intervals. Each target has 200 distinct prompts (400 pairs) across tasks, including 50 prompts (100 pairs) per task. The dagger selects token-identical pairs.}
+\label{tab:transfer}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Comparison & Qwen3-8B & Qwen3-14B \\
+\midrule
+Feedback over tuned native chain & $1.047\;[1.035,1.061]$ & $1.050\;[1.035,1.064]$ \\
+Feedback over tuned native chain$^\dagger$ & $1.047\;[1.034,1.060]$ & $1.046\;[1.031,1.062]$ \\
+Feedback over ordinary target & $1.172\;[1.147,1.199]$ & $1.542\;[1.501,1.585]$ \\
+Feedback over native confidence stopping & $1.024\;[1.010,1.039]$ & $1.013\;[0.995,1.030]$ \\
+Feedback over static early fork & $1.010\;[0.998,1.022]$ & $1.024\;[1.010,1.038]$ \\
+Target-gap over tuned native chain & $1.053\;[1.040,1.065]$ & $1.064\;[1.049,1.079]$ \\
+DraftGap over feedback & $1.032\;[1.022,1.043]$ & $1.032\;[1.018,1.046]$ \\
+DraftGap over target-gap & $1.027\;[1.017,1.038]$ & $1.018\;[1.006,1.030]$ \\
+DraftGap over ordinary target & $1.210\;[1.186,1.235]$ & $1.591\;[1.549,1.633]$ \\
+DraftGap over tuned native chain & $1.081\;[1.068,1.094]$ & $1.083\;[1.069,1.098]$ \\
+DraftGap over static early fork & $1.042\;[1.032,1.052]$ & $1.056\;[1.043,1.070]$ \\
+DraftGap over native confidence stopping & $1.057\;[1.044,1.071]$ & $1.045\;[1.029,1.060]$ \\
+\midrule
+Feedback over tuned native chain on MBPP & $1.023\;[1.005,1.041]$ & $1.049\;[1.030,1.066]$ \\
+\hspace{1em}on SVAMP & $1.050\;[1.027,1.073]$ & $1.040\;[1.017,1.064]$ \\
+\hspace{1em}on DialogSum & $1.069\;[1.043,1.096]$ & $1.060\;[1.026,1.092]$ \\
+\hspace{1em}on SQuAD & $1.029\;[0.993,1.062]$ & $1.042\;[0.995,1.091]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Transfer quality on 50 prompts per task and target, averaged over both repeats. DialogSum uses stemmed ROUGE-L. SQuAD reports normalized token F1 and exact match.}
+\label{tab:transfer-quality}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Target & Policy & MBPP & SVAMP & Dialog & F1 & EM \\
+\midrule
+8B & Target only & .78 & .96 & .2921 & .7629 & .60 \\
+   & Tuned chain & .78 & .96 & .2899 & .7690 & .60 \\
+   & Feedback    & .78 & .96 & .2909 & .7690 & .60 \\
+   & DraftGap   & .78 & .96 & .2899 & .7690 & .60 \\
+\addlinespace[2pt]
+14B & Target only & .84 & .96 & .2681 & .7112 & .46 \\
+    & Tuned chain & .84 & .96 & .2676 & .7092 & .44 \\
+    & Feedback    & .84 & .96 & .2678 & .7088 & .44 \\
+    & DraftGap   & .84 & .96 & .2676 & .7092 & .44 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{DraftGap end-to-end speed relative to each reference, with pointwise 95\% prompt-bootstrap intervals. Sampling uses 60 prompts and 120 prompt--seed pairs per target. IFEval uses 46 prompts and 92 pairs per target.}
+\label{tab:robustness}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Setting & Reference & Qwen3-8B & Qwen3-14B \\
+\midrule
+Greedy follow-up & Cache lag without scoring & $1.042\;[1.032,1.054]$ & $1.091\;[1.075,1.106]$ \\
+\midrule
+Temperature 0.7 & Ordinary target & $1.290\;[1.229,1.352]$ & $1.629\;[1.567,1.684]$ \\
+ & Native four-token chain & $1.062\;[1.038,1.088]$ & $1.075\;[1.033,1.105]$ \\
+ & Static early fork & $1.046\;[1.020,1.072]$ & $1.068\;[1.045,1.089]$ \\
+ & Cache lag without scoring & $1.047\;[1.028,1.066]$ & $1.089\;[1.068,1.111]$ \\
+\midrule
+IFEval, 512-token cap & Static early fork & $0.983\;[0.972,0.996]$ & $0.954\;[0.943,0.965]$ \\
+ & Cache lag without scoring & $0.987\;[0.976,0.999]$ & $1.212\;[1.172,1.242]$ \\
+\bottomrule
+\end{tabular}
+\end{table}

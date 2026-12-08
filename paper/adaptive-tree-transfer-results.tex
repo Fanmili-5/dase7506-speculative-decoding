@@ -3,36 +3,6 @@ The independent calibration selects a native four-token chain for each target. T
 
 Aggregate throughput rises from 38.69 to 40.53 tokens/s at 8B and from 31.16 to 32.67 at 14B. Median request latency falls from 1.013 to 0.943 seconds at 8B and from 1.232 to 1.177 seconds at 14B. Median first-round latency falls from 125 to 117 milliseconds at 8B and from 162 to 154 milliseconds at 14B. The ordinary target completes the first round in 65 and 103 milliseconds, respectively. Of the four task-wise comparisons to the tuned chain, SQuAD has intervals spanning parity for both targets. Its median continuations have six and eight tokens, respectively.
 
-\begin{table*}[t]
-\centering
-\caption{End-to-end transfer speed ratios and pointwise 95\% prompt-bootstrap intervals. Each target has 200 distinct prompts (400 pairs) across tasks, including 50 prompts (100 pairs) per task. The dagger selects token-identical pairs.}
-\label{tab:transfer}
-\small
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Comparison & Qwen3-8B & Qwen3-14B \\
-\midrule
-Feedback over tuned native chain & $1.047\;[1.035,1.061]$ & $1.050\;[1.035,1.064]$ \\
-Feedback over tuned native chain$^\dagger$ & $1.047\;[1.034,1.060]$ & $1.046\;[1.031,1.062]$ \\
-Feedback over ordinary target & $1.172\;[1.147,1.199]$ & $1.542\;[1.501,1.585]$ \\
-Feedback over native confidence stopping & $1.024\;[1.010,1.039]$ & $1.013\;[0.995,1.030]$ \\
-Feedback over static early fork & $1.010\;[0.998,1.022]$ & $1.024\;[1.010,1.038]$ \\
-Target-gap over tuned native chain & $1.053\;[1.040,1.065]$ & $1.064\;[1.049,1.079]$ \\
-DraftGap over feedback & $1.032\;[1.022,1.043]$ & $1.032\;[1.018,1.046]$ \\
-DraftGap over target-gap & $1.027\;[1.017,1.038]$ & $1.018\;[1.006,1.030]$ \\
-DraftGap over ordinary target & $1.210\;[1.186,1.235]$ & $1.591\;[1.549,1.633]$ \\
-DraftGap over tuned native chain & $1.081\;[1.068,1.094]$ & $1.083\;[1.069,1.098]$ \\
-DraftGap over static early fork & $1.042\;[1.032,1.052]$ & $1.056\;[1.043,1.070]$ \\
-DraftGap over native confidence stopping & $1.057\;[1.044,1.071]$ & $1.045\;[1.029,1.060]$ \\
-\midrule
-Feedback over tuned native chain on MBPP & $1.023\;[1.005,1.041]$ & $1.049\;[1.030,1.066]$ \\
-\hspace{1em}on SVAMP & $1.050\;[1.027,1.073]$ & $1.040\;[1.017,1.064]$ \\
-\hspace{1em}on DialogSum & $1.069\;[1.043,1.096]$ & $1.060\;[1.026,1.092]$ \\
-\hspace{1em}on SQuAD & $1.029\;[0.993,1.062]$ & $1.042\;[0.995,1.091]$ \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
 The DraftGap advantage over basic feedback persists on identical outputs ($1.031\times$ on 390 pairs per target). Proposal-path time falls from 214.4 to 204.7 seconds at 8B, while at 14B it rises from 227.3 to 229.3 seconds and verifier calls fall from 4,668 to 4,324. The DraftGap comparisons to the static fork and confidence stopping are post-hoc contrasts on the same archived transfer runs. Both fitted target-gap tables selected a draft action on every eligible transfer round, so their speed ratios do not measure successful draft avoidance.
 
 In direct contrasts with ordinary target-only decoding, the selector is faster on 151 of 200 prompts at 8B and 190 of 200 at 14B by summed paired repeats. The exact-output ratios are $1.215\times$ and $1.611\times$ on 354 and 342 pairs. On 8B DialogSum, it slows to $0.964\times$ ($[0.931,0.997]$). Median first-round latency rises from 65 to 117\,ms at 8B and from 103 to 154\,ms at 14B.
@@ -62,26 +32,3 @@ Skipping has near-parity effects on 8B and slows 14B in both shape conditions. T
 
 \subsection{Task quality on transfer outputs}
 Table~\ref{tab:transfer-quality} reports output scores over the full paired requests. All 50 reference programs pass the MBPP scoring controls. MBPP pass rates and SVAMP accuracy are unchanged across the four policies within each target size. Feedback's paired change in DialogSum ROUGE-L relative to the tuned chain is $+0.0010$ ($[-0.0002,0.0031]$) at 8B and $+0.0002$ ($[-0.0009,0.0013]$) at 14B. Relative to ordinary 14B decoding, all three speculative policies give a two-point lower SQuAD exact match rate. For feedback the paired interval is $[-6,0]$ percentage points. Testing quality equivalence would require a task-specific tolerance and a larger test.
-
-\begin{table}[t]
-\centering
-\caption{Transfer quality on 50 prompts per task and target, averaged over both repeats. DialogSum uses stemmed ROUGE-L. SQuAD reports normalized token F1 and exact match.}
-\label{tab:transfer-quality}
-\scriptsize
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}llrrrrr@{}}
-\toprule
-Target & Policy & MBPP & SVAMP & Dialog & F1 & EM \\
-\midrule
-8B & Target only & .78 & .96 & .2921 & .7629 & .60 \\
-   & Tuned chain & .78 & .96 & .2899 & .7690 & .60 \\
-   & Feedback    & .78 & .96 & .2909 & .7690 & .60 \\
-   & DraftGap   & .78 & .96 & .2899 & .7690 & .60 \\
-\addlinespace[2pt]
-14B & Target only & .84 & .96 & .2681 & .7112 & .46 \\
-    & Tuned chain & .84 & .96 & .2676 & .7092 & .44 \\
-    & Feedback    & .84 & .96 & .2678 & .7088 & .44 \\
-    & DraftGap   & .84 & .96 & .2676 & .7092 & .44 \\
-\bottomrule
-\end{tabular}
-\end{table}

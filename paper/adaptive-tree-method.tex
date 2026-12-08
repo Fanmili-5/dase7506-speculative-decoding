@@ -1,7 +1,15 @@
 \subsection{Draft shapes and verification}
 We compare three ways to spend six proposal slots. The chain proposes six successive top-one tokens. The early fork proposes the two leading tokens at the first position and extends each branch to depth three. The delayed fork follows the top-one proposal for two positions, then proposes two branches of depth two. Both forks therefore use the same verification shape as the chain. The drafter reuses its prefix cache and computes the two branch updates together in a two-row CUDA Graph. With a synchronized draft cache the early fork uses one single-row and two two-row draft forwards, the delayed fork uses three single-row and one two-row forward, and the chain uses six single-row forwards.
 
-Let $L$ be the target cache length before verification. Node $j$ uses rotary position $L+d_j$, where $d_j$ is its logical depth from the current root. The target mask exposes the committed cache, the node and its ancestors. By induction through the model layers, those inputs give the same node score as evaluating its branch separately in exact arithmetic. The verifier follows a child only if it matches the target's top token at its parent. When no child matches, it emits the target token directly. It then compacts cached states of the retained branch by depth and discards the other states. The final committed token serves as the input to the next round. We test finite-precision token agreement separately.
+Let $L$ be the target cache length before verification. Node $u$ has rotary position $L+d_u$ for logical depth $d_u$. With cached prefix rows $K$ and strict ancestors $\operatorname{Anc}(u)$, its additive attention mask is
+\begin{equation}
+M_{uv}=\begin{cases}
+0,&v\in K\cup\{u\}\cup\operatorname{Anc}(u),\\
+-\infty,&\text{otherwise}.
+\end{cases}
+\label{eq:target-mask}
+\end{equation}
+This gives the same node score as evaluating its branch separately in exact arithmetic, by induction through the model layers. The verifier follows a child only when its token matches the target's top token at its parent. At the first unmatched prediction it emits the target token. It keeps the retained branch's cached states in depth order and discards the rest. The final committed token starts the next round. We test finite-precision token agreement separately.
 
 \subsection{Selection and calibration}
 The feedback baseline chooses a long chain after full acceptance or an early fork after a rejection. Its fork-position variant delays the fork when at least two tokens were accepted before rejection. In configurations with skipping enabled, two zero-acceptance rounds trigger a target-only step.
@@ -14,4 +22,9 @@ DraftGap computes $\Delta_t = z_{t,(1)}-z_{t,(2)}$ from the first draft forward 
 \end{equation}
 Here $S$ contains the matched calibration trials in cell $(i,j)$, and $T_r$ and $N_r$ are the round time and emitted token count. The action set $\mathcal A$ contains four- and six-token chains and both forks. Cells with fewer than eight distinct prefixes pool over the margin within the same cache bucket. Target-gap also considers a target-only round and prefers it within 2\% of the fastest action. Table~\ref{tab:frozen-draft-gap} gives the frozen DraftGap actions. It starts with an early fork, and the cache then stays at most one row behind on its drafting path. This leaves the early fork and chains active in live requests. Four-token chains pad two verifier rows. The delayed fork is exercised in the fixed-prefix and feedback controls.
 
-For action $a$ at cache lag $\ell$, let $C_a(\ell)$ be the measured wall cost and $A_a$ its accepted proposal count. Its local throughput is estimated by $[1+\mathrm{E}(A_a)]/C_a(\ell)$. A shorter tree can win even if a chain emits more verified tokens per round. It needs to retain a sufficiently large fraction of those tokens to offset the ratio of the round costs. The pooled control fits the same measured tradeoff without the target score. The branch-coverage control runs the early-fork proposal and verifier with the same shape and excludes the second branch from the final acceptance walk.
+At runtime DraftGap applies $a_t=\pi(b(\Delta_t),g(\ell_t))$ using the margin bin $b$ and cache bucket $g$. For a fixed calibration bin, write $\bar T_a$ and $\bar N_a$ for mean round time and mean emitted tokens. A fork $F$ beats a chain $C$ when
+\begin{equation}
+\frac{\bar T_F}{\bar T_C}<\frac{\bar N_F}{\bar N_C}.
+\label{eq:break-even}
+\end{equation}
+The fork can therefore win with fewer emitted tokens if its time falls by a larger fraction. The pooled control fits the same tradeoff without the confidence score. The branch-coverage control excludes the second branch from acceptance while keeping the same proposal and verifier computations.

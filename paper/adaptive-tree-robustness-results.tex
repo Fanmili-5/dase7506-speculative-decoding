@@ -1,28 +1,6 @@
 \subsection{Score overhead and robustness}
 The two cache-only implementations have identical tokens, round counts and action counts in all 240 pairs at each size. The pooled rule always drafts a fork at 8B. At 14B it forks initially and then drafts six-token chains. Omitting the score changes cache-only speed by 0.24\% at 8B and 0.01\% at 14B in point estimates, with both intervals spanning parity. Against the unscored cache rule, DraftGap reaches $1.042\times$ ($[1.032,1.054]$) and $1.091\times$ ($[1.075,1.106]$), with gains of 4.2\% and 8.7\% on the 238 and 236 identical-output pairs. On 8B DialogSum the unscored cache rule is faster ($0.977\times$ for DraftGap, $[0.962,0.994]$).
 
-\begin{table*}[t]
-\centering
-\caption{DraftGap end-to-end speed relative to each reference, with pointwise 95\% prompt-bootstrap intervals. Sampling uses 60 prompts and 120 prompt--seed pairs per target. IFEval uses 46 prompts and 92 pairs per target.}
-\label{tab:robustness}
-\small
-\begin{tabular}{@{}llcc@{}}
-\toprule
-Setting & Reference & Qwen3-8B & Qwen3-14B \\
-\midrule
-Greedy follow-up & Cache lag without scoring & $1.042\;[1.032,1.054]$ & $1.091\;[1.075,1.106]$ \\
-\midrule
-Temperature 0.7 & Ordinary target & $1.290\;[1.229,1.352]$ & $1.629\;[1.567,1.684]$ \\
- & Native four-token chain & $1.062\;[1.038,1.088]$ & $1.075\;[1.033,1.105]$ \\
- & Static early fork & $1.046\;[1.020,1.072]$ & $1.068\;[1.045,1.089]$ \\
- & Cache lag without scoring & $1.047\;[1.028,1.066]$ & $1.089\;[1.068,1.111]$ \\
-\midrule
-IFEval, 512-token cap & Static early fork & $0.983\;[0.972,0.996]$ & $0.954\;[0.943,0.965]$ \\
- & Cache lag without scoring & $0.987\;[0.976,0.999]$ & $1.212\;[1.172,1.242]$ \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
 Under coupled sampling, the selector is faster than the static fork on 41 of 60 prompts at 8B and 44 of 60 at 14B by summed paired seeds. On identical trajectories it reaches $1.050\times$ ($[1.025,1.075]$, 119 pairs) and $1.074\times$ ($[1.054,1.093]$, 117 pairs). Verifier calls fall by 12.7\% and 18.5\% on these pairs, while measured draft time rises. Against ordinary target sampling, outputs agree on 104 and 105 of 120 pairs, with exact-output ratios of $1.277\times$ and $1.667\times$. The paired MBPP, SVAMP and SQuAD metric means match ordinary sampling in this cohort. DialogSum ROUGE-L changes by $-0.0003$ and $+0.0006$, with intervals spanning zero.
 
 The static fork is faster on IFEval at both sizes. The 14B selector still outpaces the cache-only rule, whose warm action is a six-token chain (Table~\ref{tab:robustness}). Median output length is 512 tokens for every method. On the 68 and 64 pairs where both the selector and static fork reach the cap, the speed ratios are $0.983\times$ ($[0.973,0.994]$) and $0.960\times$ ($[0.950,0.971]$). Draft time rises by 5.6\% and 18.2\% on these pairs despite fewer verifier calls. Only 6 and 14 of 92 continuations are identical to the static fork. The median common prefixes are 170 and 211 tokens. Equal-budget comparisons hold token count fixed while allowing answer content to vary.

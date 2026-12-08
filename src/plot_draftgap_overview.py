@@ -1,4 +1,4 @@
-"""Draw the DraftGap decoding round and its held-out speed comparisons."""
+"""Draw the DraftGap routing rule, proposals, and packed verifier masks."""
 
 import argparse
 import json
@@ -8,120 +8,113 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import FancyArrowPatch, Rectangle
 
 
-INK = "#182C3C"
-SECONDARY = "#3E5667"
-BLUE = "#0072B2"
-ORANGE = "#B94E11"
-TEAL = "#096E66"
+INK = "#152B3B"
+MUTED = "#425D70"
+GRID = "#D9E3EB"
+TEAL = "#08766C"
+BLUE = "#325F9E"
+AMBER = "#AE5218"
+PURPLE = "#68558B"
 
 
-def draw_round(ax):
-    ax.set(xlim=(0, 345), ylim=(0, 122))
+def plot(results, output, preview):
+    manifest = results / "tree-opttree" / "8b" / "test" / "manifest.json"
+    route = json.loads(manifest.read_text())["route"]
+    cutoff_low, cutoff_high = route["cutoffs"]
+    labels = {"wide": "Early fork", "chain4": "Chain · 4", "chain6": "Chain · 6"}
+    warm_actions = [labels[row[0]] for row in route["actions"]]
+
+    plt.rcParams.update({"font.family": "DejaVu Sans", "pdf.fonttype": 42, "text.color": INK})
+    fig = plt.figure(figsize=(7, 2.06), facecolor="white")
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set(xlim=(0, 504), ylim=(0, 148.32))
     ax.axis("off")
 
-    def box(x, y, width, height, fill, border):
-        ax.add_patch(FancyBboxPatch((x, y), width, height, boxstyle="round,pad=0,rounding_size=4",
-                                    facecolor=fill, edgecolor=border, linewidth=0.85))
+    def text(x, y, label, *, size=7.5, color=INK, weight="normal", align="left"):
+        ax.text(x, y, label, fontsize=size, color=color, fontweight=weight,
+                ha=align, va="center")
 
-    def arrow(start, end, color=SECONDARY):
-        ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=7.5,
-                                     color=color, linewidth=0.95, shrinkA=0, shrinkB=0))
+    def line(xs, ys, color=GRID, width=0.85, style="-"):
+        ax.plot(xs, ys, color=color, linewidth=width, linestyle=style,
+                solid_capstyle="round", zorder=2)
 
-    def center(x, y, label, size=7.4, weight="normal", color=INK):
-        ax.text(x, y, label, ha="center", va="center", fontsize=size, fontweight=weight, color=color)
+    def arrow(x1, y1, x2, y2):
+        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>",
+                                     mutation_scale=7.8, color=MUTED, linewidth=0.85))
 
-    ax.text(2, 114, "(a)  One decoding round", fontsize=9.6, fontweight="semibold", color=INK)
-    box(3, 35, 74, 55, "#F0F5FA", "#B5CBDA")
-    center(40, 100, "Committed prefix", color=SECONDARY)
-    arrow((40, 95), (40, 90))
-    center(40, 77, "First draft step", 7.8, "semibold")
-    center(40, 64, "Qwen3-0.6B", color=SECONDARY)
-    center(40, 48, r"$\Delta = z_{(1)} - z_{(2)}$", 8.7, color=BLUE)
+    def node(x, y, color, marker="o"):
+        ax.scatter(x, y, s=21, color=color, edgecolor="white", linewidth=0.55,
+                   marker=marker, zorder=4)
 
-    arrow((77, 62), (96, 62))
-    box(96, 38, 66, 49, "#E5F4F0", TEAL)
-    center(129, 72, "DraftGap", 9.6, "bold", TEAL)
-    center(129, 54, "Frozen lookup", 7.3)
-    center(129, 18, "Starting cache lag", color=SECONDARY)
-    arrow((129, 24), (129, 38), TEAL)
+    for left, right, tag, title in ((5, 152, "A", "Read the first draft step"),
+                                    (172, 324, "B", "Spend the proposal slots"),
+                                    (344, 499, "C", "Verify in one target call")):
+        line([left, right], [144, 144], TEAL, 1.7)
+        text(left, 133, tag, size=8.6, weight="bold", color=TEAL)
+        text(left + 16, 133, title, size=8.7, weight="bold")
+    for x in (161, 334):
+        line([x, x], [9, 136])
 
-    arrow((162, 64), (179, 83), BLUE)
-    arrow((162, 57), (179, 37), ORANGE)
-    box(179, 63, 91, 40, "#EEF5FB", "#B5CBDA")
-    box(179, 13, 91, 41, "#FDF3EB", "#DFC1AD")
-    center(224.5, 93, "Chain · 4 or 6", 7.6, "semibold", BLUE)
-    center(224.5, 46, "Early fork · 2 × 3", 7.6, "semibold", ORANGE)
+    text(5, 113, "Committed prefix", color=MUTED)
+    arrow(74, 113, 92, 113)
+    text(97, 113, "Qwen3-0.6B", size=7.2, weight="semibold")
+    ax.add_patch(Rectangle((5, 77), 147, 24, facecolor="#E8F3F1", edgecolor="none"))
+    text(12, 89, "DraftGap", color=TEAL, size=9.4, weight="bold")
+    text(142, 89, r"$\Delta=z_{(1)}-z_{(2)}$", size=9.3, align="right")
+    text(5, 66, "Frozen lookup · 8B, warm cache", size=7.3, color=MUTED)
+    for left, width, action, color in zip((5, 54, 103), (48, 48, 49), warm_actions,
+                                          (AMBER, BLUE, BLUE)):
+        ax.add_patch(Rectangle((left, 36), width, 17, facecolor=color, linewidth=0))
+        text(left + width / 2, 44.5, action, size=6.75, color="white", align="center", weight="bold")
+    text(54, 26, f"{cutoff_low:.2f}", align="center", color=MUTED)
+    text(103, 26, f"{cutoff_high:.2f}", align="center", color=MUTED)
+    text(5, 12, "Smaller margin", size=7.0, color=MUTED)
+    text(152, 12, "Larger margin", size=7.0, color=MUTED, align="right")
 
-    chain = [191 + 11 * step for step in range(7)]
-    ax.plot(chain, [75] * len(chain), color=BLUE, linewidth=1.1)
-    ax.scatter(chain[1:], [75] * 6, s=13, color=BLUE, edgecolors="white", linewidths=0.45, zorder=3)
-    ax.scatter([chain[0]], [75], s=15, color=INK, marker="s", zorder=3)
+    text(172, 111, "Six-token chain", weight="bold", color=BLUE)
+    text(324, 111, "6 single-row calls", size=7.2, align="right", color=MUTED)
+    xs = [179 + i * 23 for i in range(7)]
+    line(xs, [88] * len(xs), BLUE, 1.3)
+    for slot in xs[1:]:
+        node(slot, 88, BLUE)
+    node(xs[0], 88, INK, "s")
+    line([172, 324], [72, 72])
+    text(172, 60, "Early fork", weight="bold", color=AMBER)
+    text(324, 60, "1 single + 2 two-row calls", size=7.2, align="right", color=MUTED)
+    xs = [179, 228, 269, 310]
+    for height, color, style in ((42, BLUE, "-"), (18, AMBER, "--")):
+        line(xs, [30, height, height, height], color, 1.3, style)
+        for slot in xs[1:]:
+            node(slot, height, color)
+    node(xs[0], 30, INK, "s")
 
-    fork = [197, 218, 234, 250]
-    for height, color, style in ((36, BLUE, "-"), (23, ORANGE, "--")):
-        ax.plot(fork, [29.5, height, height, height], color=color, linestyle=style, linewidth=1.05)
-        ax.scatter(fork[1:], [height] * 3, s=13, color=color, edgecolors="white", linewidths=0.45, zorder=3)
-    ax.scatter([fork[0]], [29.5], s=15, color=INK, marker="s", zorder=3)
+    text(344, 113, "Root + six proposal rows", weight="semibold")
+    text(499, 113, "7 × 7", size=8.1, align="right", weight="bold", color=TEAL)
+    masks = ((350, "Chain", (-1, 0, 1, 2, 3, 4, 5)),
+             (430, "Early fork", (-1, 0, 1, 2, 0, 4, 5)))
+    tile = 7.7
+    for left, label, parents in masks:
+        text(left + 3.5 * tile, 99, label, align="center", size=7.4, weight="semibold")
+        for row in range(7):
+            visible = {row}
+            parent = parents[row]
+            while parent >= 0:
+                visible.add(parent)
+                parent = parents[parent]
+            for col in range(7):
+                shade = (TEAL if col == 0 else BLUE if left == 350 or row < 4 else AMBER)
+                ax.add_patch(Rectangle((left + col * tile, 89 - (row + 1) * tile), tile, tile,
+                                       facecolor=shade if col in visible else "#EDF2F6",
+                                       edgecolor="white", linewidth=0.65))
+    text(420, 23, "Self and ancestor attention", align="center", size=7.4, color=MUTED)
+    text(420, 10, "Commit along the target's path", align="center", size=7.4, weight="semibold")
 
-    arrow((270, 83), (285, 72), BLUE)
-    arrow((270, 34), (285, 55), ORANGE)
-    box(285, 37, 57, 50, "#F0F3F5", "#B7C3CA")
-    center(313.5, 71, "Target", 8.8, "semibold")
-    center(313.5, 53, "7 packed rows", 7.1)
-    arrow((313.5, 37), (313.5, 24))
-    center(313.5, 18, "Commit tokens", 7.1, color=SECONDARY)
-
-
-def comparison_rows(results, size):
-    mixture = results / "tree-followup" / f"draft-mix-{size}" / "summary.json"
-    rows = [json.loads(mixture.read_text())["comparison"]["all"]]
-    for archive, selection in (("tree-opttree", "selected_opt_tree"), ("tree-svip", "selected_svip")):
-        directory = results / archive / size / "test"
-        baseline = json.loads((directory / "manifest.json").read_text())[selection]
-        summary = json.loads((directory / "summary.json").read_text())
-        rows.append(summary["comparisons"][baseline]["drafter"]["all"])
-    return rows
-
-
-def draw_speed(ax, results):
-    levels = (2, 1, 0)
-    styles = (("8b", "8B", BLUE, "o", 0.13), ("14b", "14B", ORANGE, "s", -0.13))
-    for size, _, color, marker, offset in styles:
-        for level, row in zip(levels, comparison_rows(results, size)):
-            point = row["speedup"]
-            lower, upper = row["ci95"]
-            ax.errorbar(point, level + offset, xerr=[[point - lower], [upper - point]],
-                        fmt=marker, color=color, markersize=3.8, linewidth=1.15, capsize=2, zorder=3)
-    ax.axvline(1, color="#526776", linewidth=0.95, linestyle=(0, (3, 2)), zorder=2)
-    ax.set(xlim=(0.958, 1.152), ylim=(-0.38, 2.42), xticks=(1, 1.05, 1.10, 1.15))
-    ax.set_yticks(levels, ("Scored random", "OPT-Tree", "SVIP"))
-    ax.set_xlabel("Request speedup", fontsize=7.3, labelpad=2)
-    ax.tick_params(axis="y", length=0, pad=3, labelsize=7.3, labelcolor=INK)
-    ax.tick_params(axis="x", length=2, pad=2, labelsize=6.9, colors=SECONDARY)
-    ax.grid(axis="x", color="#DCE5EB", linewidth=0.65)
-    for spine in ("left", "top", "right"):
-        ax.spines[spine].set_visible(False)
-    ax.spines["bottom"].set_color("#9AACB8")
-    handles = [Line2D([], [], color=color, marker=marker, markersize=4, linewidth=1, label=label)
-               for _, label, color, marker, _ in styles]
-    ax.legend(handles=handles, loc="lower left", bbox_to_anchor=(0, 1.025), borderaxespad=0,
-              frameon=False, ncol=2, fontsize=7.1, handlelength=1.35, columnspacing=1.15)
-
-
-def plot(results, out, preview):
-    plt.rcParams.update({"font.family": "DejaVu Sans", "pdf.fonttype": 42, "text.color": INK})
-    fig = plt.figure(figsize=(7.0, 1.83), facecolor="white")
-    draw_round(fig.add_axes([0.006, 0.045, 0.672, 0.94]))
-    fig.add_artist(Line2D([0.687, 0.687], [0.10, 0.95], color="#D6E0E6", linewidth=0.85))
-    fig.text(0.702, 0.925, "(b)  Held-out comparison", fontsize=9.6, fontweight="semibold")
-    draw_speed(fig.add_axes([0.808, 0.235, 0.169, 0.53]), results)
-    fig.savefig(out, metadata={"Title": "DraftGap: adaptive draft shapes and held-out speed"})
+    fig.savefig(output, metadata={"Title": "DraftGap: first-step routing and packed verification"})
     if preview is not None:
-        fig.savefig(preview, dpi=230)
+        fig.savefig(preview, dpi=250)
     plt.close(fig)
 
 

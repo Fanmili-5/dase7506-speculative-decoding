@@ -42,7 +42,7 @@ A retrospective comparison removes the confidence score and uses the lowest-cost
 
 Keeping the action table fixed and scaling both cutoffs to 80\% or 120\% yields speed ratios of $1.072$--$1.082$ at 8B and $1.043$--$1.061$ at 14B across all three settings. Each pointwise interval exceeds parity. These are fixed-prefix comparisons, with the original cutoffs used for live requests.
 
-Dropping artificially seeded four-row lag leaves 142 and 140 cold or zero-lag prefix states. With action counts matched, DraftGap reaches $1.029\times$ ($[1.003,1.048]$) and $1.045\times$ ($[1.019,1.060]$) in these reachable buckets.
+Dropping artificially seeded four-row lag leaves 142 and 140 cold or zero-lag prefix states. With action counts matched, DraftGap reaches $1.029\times$ ($[1.003,1.048]$) and $1.045\times$ ($[1.019,1.060]$). Figure~\ref{fig:draftgap-signal} connects these controls to the measured switch from favoring the early fork in the lowest calibration bin to favoring a chain in the highest.
 
 The corresponding live-feedback intervention retains 118 and 119 prefixes, but none of its 18 and 19 strata contain both routed actions. The cache explains this coupling. In a continuing round of depth $d$ with $h$ accepted proposals, the target commits $h+1$ tokens, while the drafter retains $\min(h+1,d)$ cached rows from that round. The one-row lag therefore identifies full acceptance for this policy. Permuting the actions at a fixed lag leaves their assignment unchanged, so this check provides no independent estimate of the binary feedback benefit. The live randomized mixture is the relevant end-to-end comparison for that policy.
 

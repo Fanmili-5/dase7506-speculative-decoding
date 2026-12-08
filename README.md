@@ -4,7 +4,12 @@ DASE7506 project on speculative decoding during single-GPU inference. DraftGap s
 
 To reproduce the timing tables on CPU, follow the reduction commands in the [transfer archive](results/tree-transfer/README.md) and the [follow-up archive](results/tree-followup/README.md). Rebuilding the PDF requires Tectonic. From the repository root, run `(cd paper && tectonic adaptive-main.tex)`.
 
-To rebuild Figure 1 from the archived summaries, install `matplotlib==3.9.4` and run `python src/plot_draftgap_overview.py --out paper/draftgap-overview.pdf` from the repository root. The policy key in the results archive is `drafter`.
+To rebuild Figures 1--3 from the archived runs, install `matplotlib==3.9.4` and run the following commands from the repository root. The policy key in the results archive is `drafter`.
+
+```bash
+python src/plot_draftgap_overview.py --out paper/draftgap-overview.pdf
+python src/plot_draftgap_evidence.py --out-dir paper
+```
 
 The formal transfer test and follow-up controls contain 18,872 per-request timing records across the two targets, covering 366 distinct evaluation prompts. The records preserve generated token IDs, wall time and draft action counts for each request. Detailed `steps` sequences are archived for 702 pilot and smoke-test requests under [original measurements](results/adaptive-tree). The [8B](results/adaptive-tree/tree-frozen-probe-8b) and [14B](results/adaptive-tree/tree-frozen-probe-14b) fixed-prefix experiments record each tested action and its one-round timing. For a fresh diagnostic run, `src/adaptive_tree_study.py --trace` also saves the complete draft-round sequence.
 
