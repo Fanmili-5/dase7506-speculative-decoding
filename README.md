@@ -2,7 +2,7 @@
 
 DASE7506 project on speculative decoding during single-GPU inference. DraftGap starts with an early fork. In later rounds, it uses the confidence from the first draft forward to choose a chain or a fork. A separate experiment tests whether skipping a draft before that forward saves time. [Report PDF](paper/adaptive-main.pdf) · [Report source](paper/adaptive-main.tex) · [Overview figure](paper/draftgap-overview.pdf) · [Original tree study](paper/adaptive-tree-protocol.md) · [Original measurements](results/adaptive-tree) · [Dataset-transfer protocol](paper/adaptive-tree-transfer-protocol.md) · [Dataset-transfer measurements](results/tree-transfer) · [Follow-up measurements](results/tree-followup)
 
-To reproduce the timing tables on CPU, follow the reduction commands in the [transfer archive](results/tree-transfer/README.md) and the [follow-up archive](results/tree-followup/README.md). Rebuilding the PDF requires Tectonic. From the repository root, run `(cd paper && tectonic adaptive-main.tex)`.
+To reproduce the timing tables on CPU, follow the reduction commands in the [transfer archive](results/tree-transfer/README.md) and the [follow-up archive](results/tree-followup/README.md). The report uses the [IEEEtran](https://ctan.org/pkg/ieeetran) conference class. From the repository root, rebuild it with `(cd paper && tectonic adaptive-main.tex)`. Tectonic uses Times New Roman or TeX Gyre Termes, which is available as `fonts-texgyre` on Debian and Ubuntu. TeX Live users can also build with `latexmk -pdf adaptive-main.tex` inside `paper/`.
 
 To rebuild Figures 1--3 from the archived runs, install `matplotlib==3.9.4` and run the following commands from the repository root. The policy key in the results archive is `drafter`.
 
